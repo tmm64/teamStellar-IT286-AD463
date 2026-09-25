@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TEST
+public class TEST : MonoBehaviour
 {
- "HELLO"   
+ 
 }
