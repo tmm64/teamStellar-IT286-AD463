@@ -21,7 +21,7 @@ public class Chronolocket : MonoBehaviour
         {
             if (SceneManager.GetActiveScene().name == "testSceneTANIB-1")
             {
-                SceneManager.LoadScene("testSceneTanib-2");
+                SceneManager.LoadScene("testSceneTANIB-2");
             }
             else 
             {
