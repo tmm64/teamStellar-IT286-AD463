@@ -1,6 +1,7 @@
 using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class Chronolocket : MonoBehaviour
 {
@@ -16,11 +17,11 @@ public class Chronolocket : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             if (SceneManager.GetActiveScene().name == "testSceneTANIB-1")
             {
-                SceneManager.LoadScene("testSceneTanib-2");
+                SceneManager.LoadScene("testSceneTANIB-2");
             }
             else 
             {
