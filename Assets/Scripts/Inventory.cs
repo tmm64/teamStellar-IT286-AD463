@@ -6,7 +6,7 @@ using System;
 
 public class Inventory : MonoBehaviour
 {
-    public static Inventory Instance { get; private set; }; //Singleton instance, whatever item scripts or anything that needs to interact with the inventory will use this instance.
+    public static Inventory Instance { get; private set; } //Singleton instance, whatever item scripts or anything that needs to interact with the inventory will use this instance.
 
     private InputAction inputInventory;
     public GameObject InventoryMenu;
