@@ -54,4 +54,14 @@ public class Inventory : MonoBehaviour
             menuOpened = false;
         }
     }
+
+    void addItem(GameObject item)
+    {
+        //Method can be used in other item scripts so that it can be added to the inventory
+    }
+
+    void removeItem(GameObject item)
+    {
+        //Method can be used when the item needs to be removed from the inventory
+    }
 }
