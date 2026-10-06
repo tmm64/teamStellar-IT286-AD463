@@ -12,7 +12,7 @@ public class Inventory : MonoBehaviour
     public GameObject InventoryMenu;
     private bool menuOpened; // is the menu opened?
 
-    //public List<Item> items = new List<Item>(); No idea what im doing with this yet - Tanib
+    public List<Item> items = new List<Item>(); 
 
     private void Awake()
     {
@@ -39,7 +39,7 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inputInventory.IsPressed() && !menuOpened)
+        if (inputInventory.WasPressedThisFrame() && !menuOpened)
         {
             // open the menu
             Debug.Log("Inventory opened !");
@@ -55,13 +55,8 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void addItem(GameObject item)
+    void updateInventory(GameObject item, string name, string description, bool addOrDelete)
     {
-        //Method can be used in other item scripts so that it can be added to the inventory
-    }
-
-    void removeItem(GameObject item)
-    {
-        //Method can be used when the item needs to be removed from the inventory
+        // This is going to communicate with the addItem and removeItem function in the Item script somehow. 
     }
 }
