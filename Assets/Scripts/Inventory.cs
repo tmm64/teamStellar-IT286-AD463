@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
+using Unity.VisualScripting;
 
 public class Inventory : MonoBehaviour
 {   //This is a part of the InventoryCanvas prefab, make sure theres an EventSystem in the scene!!!
@@ -12,7 +13,19 @@ public class Inventory : MonoBehaviour
     public GameObject inventoryMenu;
     private bool menuOpened; // is the menu opened?
 
-    public List<Item> items = new List<Item>(); 
+
+    public enum ItemType
+    {
+        Key,
+        Clue,
+        Profile,
+        Interactable
+    }
+
+    //public List<Item> inventoryList = new List<Item>();
+    //public Dictionary<int, GameObject> prefabs;
+    //public Dictionary<int, Item> items;
+
 
     private void Awake()
     {
@@ -62,8 +75,5 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void updateInventory(GameObject item, string name, string description, bool addOrDelete)
-    {
-        // This is going to communicate with the addItem and removeItem function in the Item script somehow. 
-    }
+    
 }

@@ -117,7 +117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   inventoryMenu: {fileID: 7274502040734834464}
-  items: []
+  inventoryList: []
 --- !u!1 &6087698058474712497
 GameObject:
   m_ObjectHideFlags: 0
