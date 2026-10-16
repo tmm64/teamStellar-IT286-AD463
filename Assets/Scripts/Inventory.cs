@@ -13,19 +13,7 @@ public class Inventory : MonoBehaviour
     public GameObject inventoryMenu;
     private bool menuOpened; // is the menu opened?
 
-
-    public enum ItemType
-    {
-        Key,
-        Clue,
-        Profile,
-        Interactable
-    }
-
-    //public List<Item> inventoryList = new List<Item>();
-    //public Dictionary<int, GameObject> prefabs;
-    //public Dictionary<int, Item> items;
-
+   
 
     private void Awake()
     {
