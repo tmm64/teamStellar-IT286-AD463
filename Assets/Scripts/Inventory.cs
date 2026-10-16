@@ -4,17 +4,24 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
 using Unity.VisualScripting;
+using UnityEngine.UI;
+using TMPro;
 
 public class Inventory : MonoBehaviour
 {   //This is a part of the InventoryCanvas prefab, make sure theres an EventSystem in the scene!!!
-    public static Inventory Instance { get; private set; } //Singleton instance, whatever item scripts or anything that needs to interact with the inventory will use this instance.
+   // public static Inventory Instance { get; private set; } // might not need this anymore if we're instancing the Database
 
     private InputAction inputInventory;
     public GameObject inventoryMenu;
+    public Image itemSprite;
+    public Image itemSpriteButBigger;
+    public TextMeshProUGUI itemName;
+    public TextMeshProUGUI itemDescription;
+
     private bool menuOpened; // is the menu opened?
 
    
-
+    /*
     private void Awake()
     {
         // If there is an instance, and it's not me, delete myself.
@@ -25,17 +32,14 @@ public class Inventory : MonoBehaviour
             Debug.Log("Instance destroyed!");
             return;
         }
-        /*else
-        {
-            Instance = this;
-            Debug.Log("Instance kept!");
-        }*/
+       
 
         Instance = this;
         Debug.Log("Instance kept!");
         DontDestroyOnLoad(gameObject); //Inventory doesn't get destroyed after changing scenes.
         
-    } 
+    }  
+     */
         // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -53,6 +57,7 @@ public class Inventory : MonoBehaviour
             Debug.Log("Inventory opened !");
             inventoryMenu.SetActive(true);
             menuOpened = true;
+            Time.timeScale = 0;
         }
         else if (inputInventory.WasPressedThisFrame() && menuOpened)
         {
@@ -60,8 +65,11 @@ public class Inventory : MonoBehaviour
             Debug.Log("Inventory closed !");
             inventoryMenu.SetActive(false);
             menuOpened = false;
+            Time.timeScale = 1;
         }
     }
+
+
 
     
 }
