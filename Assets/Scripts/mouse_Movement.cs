@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class mouse_Movement : MonoBehaviour
 {
     [SerializeField] private float mouseLook = 0.0f;
-    [SerializeField] private float mouseSens = 25.0f;
+    [SerializeField] private float mouseSens = 8.0f;
     [SerializeField] private float mouseLimit = 88.0f;
 
     private Camera mainCamera;
@@ -12,11 +12,8 @@ public class mouse_Movement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        mainCamera = GetComponentInChildren<Camera>();
-
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
+        mainCamera = GetComponentInChildren<Camera>();
     }
 
     // Update is called once per frame
