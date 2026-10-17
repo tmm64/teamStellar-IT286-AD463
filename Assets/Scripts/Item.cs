@@ -8,4 +8,6 @@ public class Item : ScriptableObject
     public string itemDescription;
     public int itemID;
     public Sprite itemSprite;
+
+    
 }

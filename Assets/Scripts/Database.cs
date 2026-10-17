@@ -1,4 +1,3 @@
-using UnityEditor.Search;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -6,19 +5,18 @@ public class Database : MonoBehaviour
 {
 
     public ItemDatabase items;
-
-    private static Database Instance;
+    public static Database Instance { get; private set; }
 
     private void Awake()
     {
-        if (Instance == null)
+        if (Instance != null && Instance != this)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            Destroy(gameObject);
         }
         else
         {
-            Destroy(gameObject);
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
     }
 
