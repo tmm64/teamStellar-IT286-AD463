@@ -14,38 +14,22 @@ public class Inventory : MonoBehaviour
     private InputAction inputInventory;
     public GameObject inventoryMenu;
     public Image itemSprite;
-    public Image itemSpriteButBigger;
+    public Image itemSpriteChosen;
     public TextMeshProUGUI itemName;
     public TextMeshProUGUI itemDescription;
-
+    
     private bool menuOpened; // is the menu opened?
 
-   
-    /*
-    private void Awake()
-    {
-        // If there is an instance, and it's not me, delete myself.
 
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            Debug.Log("Instance destroyed!");
-            return;
-        }
-       
-
-        Instance = this;
-        Debug.Log("Instance kept!");
-        DontDestroyOnLoad(gameObject); //Inventory doesn't get destroyed after changing scenes.
-        
-    }  
-     */
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
+        Item testItem = Database.GetItemByID(0);
+        Debug.Log("obtained Item");
+        SetUI(testItem);
+        Debug.Log("UI set");
     }
 
     // Update is called once per frame
@@ -69,7 +53,12 @@ public class Inventory : MonoBehaviour
         }
     }
 
-
+    private void SetUI(Item i)
+    {
+        itemName.text = i.itemName;
+        itemDescription.text = i.itemDescription;
+        itemSprite.sprite = i.itemSprite;
+    }
 
     
 }
