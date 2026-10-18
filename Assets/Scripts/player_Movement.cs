@@ -12,14 +12,17 @@ public class player_Movement : MonoBehaviour
     [SerializeField] private float speedCrawl = 1.5f;
     [SerializeField] private float speedCurrent = 0.0f;
 
-    [SerializeField] private float jumpForce = 8.0f;
+    [SerializeField] private float jumpForce = 4.0f;
     [SerializeField] private float Gravity = -15f;
 
-    [SerializeField] private float crouchHeight = 1.2f;
-    [SerializeField] private float crawlHeight = 0.54f;
-    [SerializeField] private float standingHeight = 2.2f;
+    [SerializeField] private float crouchHeight = 1.0f;
+    [SerializeField] private float crawlHeight = 0.50f;
+    [SerializeField] private float standingHeight = 2.0f;
 
     [SerializeField] private Transform cameraHeight;
+    [SerializeField] private Transform visualModel;
+
+    [SerializeField] private LayerMask standClear = ~0;
     private float cameraTopOffset, standingTop;
 
     private CharacterController controller;
@@ -41,7 +44,7 @@ public class player_Movement : MonoBehaviour
     }
     // Subscribe when the component is enabled
     void OnEnable()
-    {
+    { 
         if (inputJump != null) inputJump.started += jumpingCurrent;
         if (inputCrouch != null) inputCrouch.started += crouchingCurrent;
         if (inputCrawl != null) inputCrawl.started += crawlingCurrent;
@@ -75,6 +78,9 @@ public class player_Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if (inputMove == null || inputSprint == null)
+            return;
         Vector2 moveVector = inputMove.ReadValue<Vector2>();
 
         if (!controller.isGrounded)
@@ -115,7 +121,8 @@ public class player_Movement : MonoBehaviour
 
     private void jumpingCurrent(InputAction.CallbackContext _)
     {
-        jumping = true;
+        if (controller.isGrounded && stance == Stance.Standing)
+            jumping = true;
     }
     private void crouchingCurrent(InputAction.CallbackContext _)
     {
@@ -125,13 +132,15 @@ public class player_Movement : MonoBehaviour
             controller.height = crouchHeight;
             controller.center = centerCrouch;
             speedCurrent = speedCrouch;
+            ApplyStance(crouchHeight, centerCrouch, speedCrouch);
         }
-        else if (stance == Stance.Crouching)
+        else if (stance == Stance.Crouching && CanStand())
         {
             stance = Stance.Standing;
             controller.height = standingHeight;
             controller.center = centerNormal;
             speedCurrent = speedWalk;
+            ApplyStance(standingHeight, centerNormal, speedWalk);
         }
     }
 
@@ -143,13 +152,15 @@ public class player_Movement : MonoBehaviour
             controller.height = crawlHeight;
             controller.center = centerCrawl;
             speedCurrent = speedCrawl;
+            ApplyStance(crawlHeight, centerCrawl, speedCrawl);
         }
-        else if (stance == Stance.Crawling)
+        else if (stance == Stance.Crawling && CanStand())
         {
             stance = Stance.Standing;
             controller.height = standingHeight;
             controller.center = centerNormal;
             speedCurrent = speedWalk;
+            ApplyStance(standingHeight, centerNormal, speedWalk);
         }
     }
     private void UpdateCameraHeight()
@@ -158,8 +169,35 @@ public class player_Movement : MonoBehaviour
         float targetY = top + cameraTopOffset;
 
         Vector3 pos = cameraHeight.localPosition;
-        pos.y = Mathf.Lerp(pos.y, targetY, 1.0f * Time.deltaTime);
+        pos.y = Mathf.Lerp(pos.y, targetY, 7.0f * Time.deltaTime);
         cameraHeight.localPosition = pos;
     }
 
+    private void ApplyStance(float height, Vector3 center, float speed)
+    {
+        controller.height = height;
+        controller.center = center;
+        speedCurrent = speed;
+
+        if (visualModel != null)
+        {
+            
+            float scaleY = height / standingHeight;
+            visualModel.localScale = new Vector3(visualModel.localScale.x, scaleY, visualModel.localScale.z);
+            visualModel.localPosition = new Vector3(visualModel.localPosition.x, center.y, visualModel.localPosition.z);
+        }
+    }
+    private bool CanStand()
+    {
+        Vector3 capsuleCenter = transform.TransformPoint(centerNormal);
+        Vector3 capsuleTop = capsuleCenter + transform.up * (standingHeight / 2f - controller.radius);
+        Vector3 capsuleBottom = capsuleCenter - transform.up * (standingHeight / 2f - controller.radius);
+
+        int layerMask = standClear & ~(1 << gameObject.layer);
+
+        bool isBlocked = Physics.CheckCapsule(capsuleBottom, capsuleTop, controller.radius,layerMask ,QueryTriggerInteraction.Ignore
+        );
+
+        return !isBlocked; // Return true if there's space to stand
+    }
 }
