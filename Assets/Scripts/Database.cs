@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class Database : MonoBehaviour
 {
@@ -22,23 +23,30 @@ public class Database : MonoBehaviour
 
     public static Item GetItemByID(int ID)
     {
-        if (Instance.items.allItems.TryGetValue(ID, out Item foundItem))
-        {
-            return foundItem;
-        }
-        
-        Debug.LogWarning($"Item ID {ID} not found in database.");
-        return null;
+        return Instance.items.playerItems.FirstOrDefault(i => i.itemID == ID);
     }
 
-    public static bool RemoveItemByID(int ID)
+    public static Item RemoveItemByID(int ID)
     {
-        if (Instance.items.allItems.Remove(ID))
+        Item item = Instance.items.playerItems.FirstOrDefault(i => i.itemID == ID);
+        if (item != null)
         {
-            Debug.Log($"Successfully removed item with ID {ID}");
-            return true;
+            Instance.items.playerItems.Remove(item);
         }
-        Debug.LogWarning($"Couldn't remove item ID {ID}.");
-        return false;
+        return item;
     }
+
+    public static void AddItem(Item item)
+    {
+        if (item == null) return;
+
+        if (Instance.items.playerItems.Contains(item))
+        {
+            Debug.Log($"{item.itemName} is already in the inventory.");
+            return;
+        }
+
+        Instance.items.playerItems.Add(item);
+    }
+
 }
