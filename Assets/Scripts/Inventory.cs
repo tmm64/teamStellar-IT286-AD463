@@ -26,8 +26,7 @@ public class Inventory : MonoBehaviour
         inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
-        Item testItem = Database.GetItemByID(0);
-        Debug.Log("obtained Item");
+        Item testItem = Database.GetItemByID(2);
         SetUI(testItem);
         Debug.Log("UI set");
     }
@@ -55,9 +54,14 @@ public class Inventory : MonoBehaviour
 
     private void SetUI(Item i)
     {
+        if (i == null)
+        {
+            Debug.LogWarning("THERES NO ITEM !!!!");
+        }
+        
         itemName.text = i.itemName;
         itemDescription.text = i.itemDescription;
-        itemSprite.sprite = i.itemSprite;
+        itemSpriteChosen.sprite = i.itemSprite;
     }
 
     
