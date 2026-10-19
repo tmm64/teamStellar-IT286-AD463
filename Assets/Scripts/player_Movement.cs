@@ -1,23 +1,62 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 
-public class mouse_Control : MonoBehaviour
+public class player_Movement : MonoBehaviour
 {
+    private enum Stance { Standing, Crouching, Crawling };
     [SerializeField] private float speedWalk = 5.5f;
-    [SerializeField] private float speedRun = 9.25f;
+    [SerializeField] private float speedSprint = 9.25f;
     [SerializeField] private float speedCrouch = 2.8f;
-    [SerializeField] private float jumpForce = 8.0f;
-    [SerializeField] private float Gravity = -15f;
+    [SerializeField] private float speedCrawl = 1.5f;
     [SerializeField] private float speedCurrent = 0.0f;
-    //[SerializeField] private float crouchHeight = 1.0f;
-    //[SerializeField] private float standingHeight = 2.0f;
-    //[SerializeField] private float currentHeight; // How tall the player is when standing
-    
+
+    [SerializeField] private float jumpForce = 4.0f;
+    [SerializeField] private float Gravity = -15f;
+
+    [SerializeField] private float crouchHeight = 1.0f;
+    [SerializeField] private float crawlHeight = 0.50f;
+    [SerializeField] private float standingHeight = 2.0f;
+
+    [SerializeField] private Transform cameraHeight;
+    [SerializeField] private Transform visualModel;
+
+    [SerializeField] private LayerMask standClear = ~0;
+    private float cameraTopOffset, standingTop;
+
     private CharacterController controller;
-    private InputAction inputMove, inputJump, inputRun, inputCrouch;
+    private InputAction inputMove, inputJump, inputSprint, inputCrouch, inputCrawl;
     private bool jumping = false;
-    private Vector3 moveDirection, centerNormal, centerCrouch;
+    private Vector3 moveDirection, centerNormal, centerCrouch, centerCrawl;
+
+    private Stance stance = Stance.Standing;
+
+    void Awake()
+    {
+        controller = GetComponent<CharacterController>();
+
+        inputMove = InputSystem.actions.FindAction("Move");
+        inputSprint = InputSystem.actions.FindAction("Sprint");
+        inputCrouch = InputSystem.actions.FindAction("Crouch");
+        inputCrawl = InputSystem.actions.FindAction("Crawl");
+        inputJump = InputSystem.actions.FindAction("Jump");
+    }
+    // Subscribe when the component is enabled
+    void OnEnable()
+    { 
+        if (inputJump != null) inputJump.started += jumpingCurrent;
+        if (inputCrouch != null) inputCrouch.started += crouchingCurrent;
+        if (inputCrawl != null) inputCrawl.started += crawlingCurrent;
+    }
+
+    // Unsubscribe when disabled or destroyed
+    void OnDisable()
+    {
+        if (inputJump != null) inputJump.started -= jumpingCurrent;
+        if (inputCrouch != null) inputCrouch.started -= crouchingCurrent;
+        if (inputCrawl != null) inputCrawl.started -= crawlingCurrent;
+    }
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,38 +64,39 @@ public class mouse_Control : MonoBehaviour
     {
 
         controller = GetComponent<CharacterController>();
+        standingHeight = controller.height;
+        centerNormal = controller.center;
+        centerCrouch = new Vector3(controller.center.x, controller.center.y - (controller.height - crouchHeight) / 2, controller.center.z);
+        centerCrawl = new Vector3(controller.center.x, controller.center.y - (controller.height - crawlHeight) / 2, controller.center.z);
 
-        
-
-        //input actions
-        inputMove = InputSystem.actions.FindAction("Move");
-        inputRun = InputSystem.actions.FindAction("Run");
-        inputCrouch = InputSystem.actions.FindAction("Crouch");
-
-        inputJump = InputSystem.actions.FindAction("Jump");
-        inputJump.started += jumpingCurrent; 
+        standingTop = centerNormal.y + standingHeight / 2f;
+        cameraTopOffset = cameraHeight.localPosition.y - standingTop;
 
         speedCurrent = speedWalk;
-        //currentHeight = standingHeight;
-        //centerNormal = controller.center;
-        //centerCrouch = new Vector3(controller.center.x, controller.center.y - (standingHeight - crouchHeight) / 2, controller.center.z);
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        if (inputMove == null || inputSprint == null)
+            return;
         Vector2 moveVector = inputMove.ReadValue<Vector2>();
 
-        if(!controller.isGrounded)
+        if (!controller.isGrounded)
         {
             jumping = false;
         }
+        if (stance == Stance.Standing && inputSprint.IsPressed() && moveVector.y > 0.1f)
+        {
+            speedCurrent = speedSprint;
+        }else if (stance == Stance.Standing && !inputSprint.IsPressed())
+        {
+            speedCurrent = speedWalk;
+        }
 
-       //speedCurrent = inputRun.IsPressed() ? speedRun : speedWalk;
-       //speedCurrent = inputCrouch.IsPressed() ? speedCrouch : speedWalk;
-       //currentHeight = inputCrouch.IsPressed() ? crouchHeight : standingHeight;
-       //controller.center = inputCrouch.IsPressed() ? centerCrouch : centerNormal;
         HandleMovement(moveVector);
+        UpdateCameraHeight();
     }
 
     // HandleMovement method to process movement input to move the character
@@ -65,7 +105,7 @@ public class mouse_Control : MonoBehaviour
         Vector3 fwd = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
         float oldy = moveDirection.y;
-        
+
         Vector2 newSpeed = new Vector2(moveVector.y * speedCurrent, moveVector.x * speedCurrent);
         moveDirection = (fwd * newSpeed.x) + (right * newSpeed.y);
         if (jumping && controller.isGrounded)
@@ -73,7 +113,7 @@ public class mouse_Control : MonoBehaviour
         else
             moveDirection.y = oldy;
 
-        if(!controller.isGrounded)
+        if (!controller.isGrounded)
             moveDirection.y += Gravity * Time.deltaTime;
 
         controller.Move(moveDirection * Time.deltaTime);
@@ -81,6 +121,83 @@ public class mouse_Control : MonoBehaviour
 
     private void jumpingCurrent(InputAction.CallbackContext _)
     {
-        jumping = true;
+        if (controller.isGrounded && stance == Stance.Standing)
+            jumping = true;
+    }
+    private void crouchingCurrent(InputAction.CallbackContext _)
+    {
+        if (stance == Stance.Standing)
+        {
+            stance = Stance.Crouching;
+            controller.height = crouchHeight;
+            controller.center = centerCrouch;
+            speedCurrent = speedCrouch;
+            ApplyStance(crouchHeight, centerCrouch, speedCrouch);
+        }
+        else if (stance == Stance.Crouching && CanStand())
+        {
+            stance = Stance.Standing;
+            controller.height = standingHeight;
+            controller.center = centerNormal;
+            speedCurrent = speedWalk;
+            ApplyStance(standingHeight, centerNormal, speedWalk);
+        }
+    }
+
+    private void crawlingCurrent(InputAction.CallbackContext _)
+    {
+        if (stance == Stance.Standing)
+        {
+            stance = Stance.Crawling;
+            controller.height = crawlHeight;
+            controller.center = centerCrawl;
+            speedCurrent = speedCrawl;
+            ApplyStance(crawlHeight, centerCrawl, speedCrawl);
+        }
+        else if (stance == Stance.Crawling && CanStand())
+        {
+            stance = Stance.Standing;
+            controller.height = standingHeight;
+            controller.center = centerNormal;
+            speedCurrent = speedWalk;
+            ApplyStance(standingHeight, centerNormal, speedWalk);
+        }
+    }
+    private void UpdateCameraHeight()
+    {
+        float top = controller.center.y + controller.height / 2f;
+        float targetY = top + cameraTopOffset;
+
+        Vector3 pos = cameraHeight.localPosition;
+        pos.y = Mathf.Lerp(pos.y, targetY, 7.0f * Time.deltaTime);
+        cameraHeight.localPosition = pos;
+    }
+
+    private void ApplyStance(float height, Vector3 center, float speed)
+    {
+        controller.height = height;
+        controller.center = center;
+        speedCurrent = speed;
+
+        if (visualModel != null)
+        {
+            
+            float scaleY = height / standingHeight;
+            visualModel.localScale = new Vector3(visualModel.localScale.x, scaleY, visualModel.localScale.z);
+            visualModel.localPosition = new Vector3(visualModel.localPosition.x, center.y, visualModel.localPosition.z);
+        }
+    }
+    private bool CanStand()
+    {
+        Vector3 capsuleCenter = transform.TransformPoint(centerNormal);
+        Vector3 capsuleTop = capsuleCenter + transform.up * (standingHeight / 2f - controller.radius);
+        Vector3 capsuleBottom = capsuleCenter - transform.up * (standingHeight / 2f - controller.radius);
+
+        int layerMask = standClear & ~(1 << gameObject.layer);
+
+        bool isBlocked = Physics.CheckCapsule(capsuleBottom, capsuleTop, controller.radius,layerMask ,QueryTriggerInteraction.Ignore
+        );
+
+        return !isBlocked; // Return true if there's space to stand
     }
 }

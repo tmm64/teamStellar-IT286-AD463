@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: New Item
+  m_Name: key205
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Test Object
-  itemDescription: This is a test object, taken from the container Item.
-  itemID: 0
-  itemSprite: {fileID: 3197998635365230619, guid: 09811beb3ea8f864f9c1ac255b6e3d8e, type: 3}
+  itemName: Room Key 205
+  itemDescription: Hotel key for room 205. What could be in there?
+  itemID: 2
+  itemSprite: {fileID: -109252817597619728, guid: 74947ce7c5b9ad64f98aadc712a1091a, type: 3}
