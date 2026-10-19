@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class mouse_Movement : MonoBehaviour
 {
     [SerializeField] private float mouseLook = 0.0f;
-    [SerializeField] private float mouseSens = 25.0f;
+    [SerializeField] private float mouseSens = 8.0f;
     [SerializeField] private float mouseLimit = 88.0f;
 
     private Camera mainCamera;
