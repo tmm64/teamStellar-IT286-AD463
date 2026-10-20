@@ -288,17 +288,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7914271868710038845}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 697b74a138f647a45b0cc332336c5c76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Control
   speedWalk: 5.5
-  speedRun: 9.25
+  speedSprint: 9.25
   speedCrouch: 2.8
+  speedCrawl: 1.5
+  speedCurrent: 0
   jumpForce: 8
   Gravity: -15
-  speedCurrent: 0
+  crouchHeight: 1
+  crawlHeight: 0.5
+  standingHeight: 2
+  cameraHeight: {fileID: 0}
+  visualModel: {fileID: 0}
+  standClear:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &3583729704804164450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,7 +315,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7914271868710038845}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 920e794008f634b44bf3bf8405a1d1ec, type: 3}
   m_Name: 
@@ -321,7 +330,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7914271868710038845}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
   m_Name: 
