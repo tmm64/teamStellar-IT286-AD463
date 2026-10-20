@@ -10,6 +10,7 @@ namespace Stellar.Mystery
         [Tooltip("A CHILD panel. Keep the GameObject with this component active.")]
         public GameObject panel;
         public TMP_Text bodyText;
+        public Inventory inventory;
         [Tooltip("Player movement, mouse look, and Chronolocket components. Do not include this component or the interactor.")]
         public Behaviour[] pauseWhileReading;
         public bool IsOpen { get; private set; }
@@ -34,7 +35,7 @@ namespace Stellar.Mystery
             IsOpen = true;
             if (pauseWhileReading != null)
                 foreach (Behaviour behaviour in pauseWhileReading) Pause(behaviour);
-            Pause(Inventory.Instance);
+            Pause(inventory);
             panel.SetActive(true);
             bodyText.text = lines[0];
             return true;

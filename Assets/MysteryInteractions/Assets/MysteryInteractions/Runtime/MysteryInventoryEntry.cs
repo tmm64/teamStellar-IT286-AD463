@@ -1,42 +1,42 @@
-using UnityEngine;
+using System.Collections.Generic;
 
 namespace Stellar.Mystery
 {
-    // Stored beside the team's Item component, underneath their persistent Inventory.
-    public sealed class MysteryInventoryEntry : MonoBehaviour
-    {
-        public MysteryItem definition;
-    }
-
+    // Kept in the original filename so you can replace it in place.
+    // This is a helper, not a component: do not attach it to a GameObject.
     public static class MysteryInventoryBridge
     {
-        public static bool Has(MysteryItem definition)
+        public static bool IsReady =>
+            Database.Instance != null && Database.Instance.items != null;
+
+        public static bool Has(Item item)
         {
-            if (definition == null || string.IsNullOrWhiteSpace(definition.id) || Inventory.Instance == null)
-                return false;
-            foreach (Item item in Inventory.Instance.items)
+            if (item == null || !IsReady) return false;
+
+            List<Item> ownedItems = Database.Instance.items.playerItems;
+            if (ownedItems == null) return false;
+
+            // Compare IDs so two assets with the same ID cannot be awarded twice.
+            // Ignore empty slots in the list instead of calling GetComponent.
+            foreach (Item ownedItem in ownedItems)
             {
-                if (item == null) continue;
-                var entry = item.GetComponent<MysteryInventoryEntry>();
-                if (entry != null && entry.definition != null && entry.definition.id == definition.id)
+                if (ownedItem != null && ownedItem.itemID == item.itemID)
                     return true;
             }
             return false;
         }
 
-        public static bool TryAdd(MysteryItem definition)
+        public static bool TryAdd(Item item)
         {
-            if (definition == null || string.IsNullOrWhiteSpace(definition.id) || Inventory.Instance == null)
-                return false;
-            if (Has(definition)) return true;
+            if (item == null || !IsReady) return false;
+            if (Has(item)) return true;
 
-            // Never store the scene pickup itself: it would be lost on a scene change.
-            var record = new GameObject("Collected: " + definition.displayName);
-            record.SetActive(false);
-            record.transform.SetParent(Inventory.Instance.transform, false);
-            record.AddComponent<MysteryInventoryEntry>().definition = definition;
-            Inventory.Instance.items.Add(record.AddComponent<Item>());
-            return true;
+            // Unity assets normally have a list, but handle an uninitialized one too.
+            if (Database.Instance.items.playerItems == null)
+                Database.Instance.items.playerItems = new List<Item>();
+
+            Database.AddItem(item);
+            return Has(item);
         }
     }
 }

@@ -8,6 +8,8 @@ namespace Stellar.Mystery
     public sealed class MysteryInteractor : MonoBehaviour
     {
         public Camera playerCamera;
+        [Tooltip("Assign the Inventory component on this scene's InventoryCanvas.")]
+        public Inventory inventory;
         public MysteryDialogue dialogue;
         public TMP_Text promptText;
         [Min(0.1f)] public float reach = 3f;
@@ -38,8 +40,8 @@ namespace Stellar.Mystery
                 if (pressed) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
-            if (Inventory.Instance != null && Inventory.Instance.inventoryMenu != null &&
-                Inventory.Instance.inventoryMenu.activeInHierarchy)
+            if (inventory != null && inventory.inventoryMenu != null &&
+                inventory.inventoryMenu.activeInHierarchy)
             { SetPrompt(""); return; }
 
             MysteryInteractable target = null;

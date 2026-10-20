@@ -12,10 +12,10 @@ namespace Stellar.Mystery
         public bool hideAfterCompletion;
         [TextArea(2, 6)] public string[] dialogueLines;
         public string[] requiredFlags;
-        public MysteryItem[] requiredItems;
+        public Item[] requiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
         public string[] flagsToSet;
-        public MysteryItem itemToCollect;
+        public Item itemToCollect;
         public UnityEvent onCompleted = new UnityEvent();
         private bool busy;
         private MysteryProgress progress;
@@ -41,7 +41,7 @@ namespace Stellar.Mystery
         {
             if (!MysteryProgress.Current.HasAll(requiredFlags)) return false;
             if (requiredItems != null)
-                foreach (MysteryItem item in requiredItems)
+                foreach (Item item in requiredItems)
                     if (!MysteryInventoryBridge.Has(item)) return false;
             return true;
         }
@@ -50,9 +50,9 @@ namespace Stellar.Mystery
         {
             if (!CanInteract || dialogue == null) return false;
             if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
-            if (itemToCollect != null && (Inventory.Instance == null || string.IsNullOrWhiteSpace(itemToCollect.id)))
+            if (itemToCollect != null && !MysteryInventoryBridge.IsReady)
             {
-                Debug.LogError("Cannot collect item: add the team's InventoryCanvas and set a non-empty Mystery Item ID.", this);
+                Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);
                 return false;
             }
             busy = true;
