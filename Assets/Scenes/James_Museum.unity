@@ -145,9 +145,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 315029700}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09ec0166b4c51954fb79618d301e8e19, type: 3}
+  m_Script: {fileID: 11500000, guid: 51e9b2defea7944419cfa659705ee67a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Notes
+  m_EditorClassIdentifier: Assembly-CSharp::ReadNotes
   note: 'WIP: work in progess, not enough sufficient materials, textures, and models to produce mock scenes'
 --- !u!4 &315029702
 Transform:
