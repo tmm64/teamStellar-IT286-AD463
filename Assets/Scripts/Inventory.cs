@@ -20,15 +20,7 @@ public class Inventory : MonoBehaviour
 
 
     void Start()
-    {
-        inputInventory = InputSystem.actions != null
-            ? InputSystem.actions.FindAction("Inventory") : null;
-        if (inventoryMenu == null || inputInventory == null)
-        {
-            Debug.LogError("Inventory needs an Inventory Menu and an input action named Inventory.", this);
-            enabled = false;
-            return;
-        }
+{
         inventoryMenu.SetActive(false);
         menuOpened = false;
         Item testItem = Database.GetItemByID(2);
@@ -59,18 +51,6 @@ public class Inventory : MonoBehaviour
 
     private void SetUI(Item i)
     {
-        if (i == null)
-        {
-            if (itemName != null) itemName.text = "";
-            if (itemDescription != null) itemDescription.text = "";
-            if (itemSpriteChosen != null)
-            {
-                itemSpriteChosen.sprite = null;
-                itemSpriteChosen.enabled = false;
-            }
-            return;
-        }
-        
         if (itemName != null) itemName.text = i.itemName;
         if (itemDescription != null) itemDescription.text = i.itemDescription;
         if (itemSpriteChosen != null)
