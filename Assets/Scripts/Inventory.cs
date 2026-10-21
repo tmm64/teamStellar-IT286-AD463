@@ -1,9 +1,7 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using TMPro;
 
@@ -22,8 +20,7 @@ public class Inventory : MonoBehaviour
 
 
     void Start()
-    {
-        inputInventory = InputSystem.actions.FindAction("Inventory");
+{
         inventoryMenu.SetActive(false);
         menuOpened = false;
         Item testItem = Database.GetItemByID(2);
@@ -54,14 +51,13 @@ public class Inventory : MonoBehaviour
 
     private void SetUI(Item i)
     {
-        if (i == null)
+        if (itemName != null) itemName.text = i.itemName;
+        if (itemDescription != null) itemDescription.text = i.itemDescription;
+        if (itemSpriteChosen != null)
         {
-            Debug.LogWarning("THERES NO ITEM !!!!");
+            itemSpriteChosen.sprite = i.itemSprite;
+            itemSpriteChosen.enabled = i.itemSprite != null;
         }
-        
-        itemName.text = i.itemName;
-        itemDescription.text = i.itemDescription;
-        itemSpriteChosen.sprite = i.itemSprite;
     }
 
     
