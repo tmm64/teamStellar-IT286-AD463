@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Items/MysteryNote.asset.meta
-guid: 37051bceb419c44fc8608e477ece4460
-========
 guid: ba2351e023002934d9f34b5cda95a74a
->>>>>>>> alpha:Assets/Animations/AC_HandTest.controller.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 9100000

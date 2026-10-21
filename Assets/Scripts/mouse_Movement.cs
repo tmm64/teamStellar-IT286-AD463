@@ -12,15 +12,52 @@ public class mouse_Movement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
         mainCamera = GetComponentInChildren<Camera>();
+
+        LockCursor();
+    }
+
+    private void OnEnable()
+    {
+        LockCursor();
+    }
+
+    private void OnDisable()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector2 mouseDelta = new Vector2(Mouse.current.delta.x.ReadValue(), Mouse.current.delta.y.ReadValue());
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
+
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+        {
+            LockCursor();
+        }
+
+        if (Cursor.lockState != CursorLockMode.Locked || mouse == null)
+        {
+            return;
+        }
+
+        Vector2 mouseDelta = new Vector2(mouse.delta.x.ReadValue(), mouse.delta.y.ReadValue());
         HandleMouseMovement(mouseDelta);
+    }
+
+    private void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void HandleMouseMovement(Vector2 mouseDelta)

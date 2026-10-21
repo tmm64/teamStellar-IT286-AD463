@@ -1,9 +1,7 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using TMPro;
 
@@ -23,7 +21,14 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-        inputInventory = InputSystem.actions.FindAction("Inventory");
+        inputInventory = InputSystem.actions != null
+            ? InputSystem.actions.FindAction("Inventory") : null;
+        if (inventoryMenu == null || inputInventory == null)
+        {
+            Debug.LogError("Inventory needs an Inventory Menu and an input action named Inventory.", this);
+            enabled = false;
+            return;
+        }
         inventoryMenu.SetActive(false);
         menuOpened = false;
         Item testItem = Database.GetItemByID(2);
@@ -56,12 +61,23 @@ public class Inventory : MonoBehaviour
     {
         if (i == null)
         {
-            Debug.LogWarning("THERES NO ITEM !!!!");
+            if (itemName != null) itemName.text = "";
+            if (itemDescription != null) itemDescription.text = "";
+            if (itemSpriteChosen != null)
+            {
+                itemSpriteChosen.sprite = null;
+                itemSpriteChosen.enabled = false;
+            }
+            return;
         }
         
-        itemName.text = i.itemName;
-        itemDescription.text = i.itemDescription;
-        itemSpriteChosen.sprite = i.itemSprite;
+        if (itemName != null) itemName.text = i.itemName;
+        if (itemDescription != null) itemDescription.text = i.itemDescription;
+        if (itemSpriteChosen != null)
+        {
+            itemSpriteChosen.sprite = i.itemSprite;
+            itemSpriteChosen.enabled = i.itemSprite != null;
+        }
     }
 
     

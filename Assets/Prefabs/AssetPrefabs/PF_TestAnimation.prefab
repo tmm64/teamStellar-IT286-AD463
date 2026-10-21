@@ -136,7 +136,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51e9b2defea7944419cfa659705ee67a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Notes
+  m_EditorClassIdentifier: Assembly-CSharp::ReadNotes
   note: Press "x" for animation
 --- !u!114 &6253840162997716634
 MonoBehaviour:
@@ -149,5 +149,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afafc2a20c31e2448c6d341eb9580ca, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimationTest
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationTester
   animator: {fileID: 3174884509531893544}
