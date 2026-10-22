@@ -19,8 +19,15 @@ public class Inventory : MonoBehaviour
     private bool menuOpened; // is the menu opened?
 
 
-    void Start()
-{
+    void Start() {
+        inputInventory = InputSystem.actions != null
+            ? InputSystem.actions.FindAction("Inventory") : null;
+        if (inventoryMenu == null || inputInventory == null)
+        {
+            Debug.LogError("Inventory needs an Inventory Menu and an input action named Inventory.", this);
+            enabled = false;
+            return;
+        }
         inventoryMenu.SetActive(false);
         menuOpened = false;
         Item testItem = Database.GetItemByID(2);
