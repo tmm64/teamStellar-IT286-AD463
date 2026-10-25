@@ -5,6 +5,10 @@ using System;
 using UnityEngine.UI;
 using TMPro;
 
+/**
+ * Inventory script, responsible for the Inventory UI. 
+ * @author Tanib Momen
+ */
 public class Inventory : MonoBehaviour
 {   //This is a part of the InventoryCanvas prefab, make sure theres an EventSystem in the scene!!!
    // public static Inventory Instance { get; private set; } // might not need this anymore if we're instancing the Database
@@ -20,14 +24,7 @@ public class Inventory : MonoBehaviour
 
 
     void Start() {
-        inputInventory = InputSystem.actions != null
-            ? InputSystem.actions.FindAction("Inventory") : null;
-        if (inventoryMenu == null || inputInventory == null)
-        {
-            Debug.LogError("Inventory needs an Inventory Menu and an input action named Inventory.", this);
-            enabled = false;
-            return;
-        }
+        inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
         Item testItem = Database.GetItemByID(2);
@@ -36,6 +33,9 @@ public class Inventory : MonoBehaviour
     }
 
     // Update is called once per frame
+    /**
+    * Handles input logic, pauses the game and opens inventory when the E key is pressed. 
+    */
     void Update()
     {
         if (inputInventory.WasPressedThisFrame() && !menuOpened)
@@ -56,6 +56,10 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    /**
+    * This function takes the item and uses the information within it's container to populate their description in the inventory. This is mostly for when the item is selected
+    * @param Item that will be displayed in the inventory
+    */
     private void SetUI(Item i)
     {
         if (itemName != null) itemName.text = i.itemName;

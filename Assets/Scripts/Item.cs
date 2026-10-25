@@ -1,5 +1,8 @@
 using UnityEngine;
-
+/**
+ * Generic item container. 
+ * @author Tanib Momen
+ */
 [CreateAssetMenu(fileName = "New Item", menuName = "Assets/Items")]
 public class Item : ScriptableObject
 {

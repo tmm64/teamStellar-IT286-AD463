@@ -2,12 +2,16 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
+/**
+ * Database script that holds methods of manipulating the player list. 
+ * @author Tanib Momen
+ */
 public class Database : MonoBehaviour
 {
-    public ItemDatabase items;
-    public static Database Instance { get; private set; }
+    public ItemDatabase items; //Reference to the list in ItemDatabase.
+    public static Database Instance { get; private set; } //Singleton instance, accessible from any script. 
 
-    private void Awake()
+    private void Awake() //Singleton pattern, makes sure duplicate instances aren't made and if they are, destroy them. 
     {
         if (Instance != null && Instance != this)
         {
@@ -29,13 +33,21 @@ public class Database : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
+    /**
+     * This function returns the item that matches the given ID you enter.
+     *@param ID Checks against the itemID integer variable in an item container.
+     *@return The item whose itemID matches the ID parameter.
+     */
     public static Item GetItemByID(int ID)
     {
-        if (Instance == null || Instance.items == null || Instance.items.playerItems == null)
-            return null;
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
 
+    /**
+     * This function removes the item that matches the given ID in items. 
+     * @param ID Checks against the itemID integer variable in an item container.
+     * @return Item thats removed. 
+     */
     public static Item RemoveItemByID(int ID)
     {
         Item item = GetItemByID(ID);
@@ -43,14 +55,14 @@ public class Database : MonoBehaviour
         return item;
     }
 
+    /**
+     * This function adds a new item to the playerItems list. 
+     * @param Item that is going to be added. 
+     */
     public static void AddItem(Item item)
     {
         if (item == null) return;
-        if (Instance == null || Instance.items == null)
-        {
-            Debug.LogError("Cannot add an item: the scene needs a configured Database component.");
-            return;
-        }
+        
         if (Instance.items.playerItems == null) Instance.items.playerItems = new List<Item>();
         if (GetItemByID(item.itemID) != null)
         {
