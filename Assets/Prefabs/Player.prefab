@@ -294,11 +294,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Control
   speedWalk: 5.5
-  speedRun: 9.25
+  speedSprint: 9.25
   speedCrouch: 2.8
+  speedCrawl: 1.5
+  speedCurrent: 0
   jumpForce: 8
   Gravity: -15
-  speedCurrent: 0
+  crouchHeight: 1
+  crawlHeight: 0.5
+  standingHeight: 2
+  cameraHeight: {fileID: 0}
+  visualModel: {fileID: 0}
+  standClear:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &3583729704804164450
 MonoBehaviour:
   m_ObjectHideFlags: 0

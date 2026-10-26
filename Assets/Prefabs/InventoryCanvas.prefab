@@ -554,8 +554,8 @@ RectTransform:
   m_GameObject: {fileID: 1495099962583089887}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.8700579, y: 0.8700579, z: 0.8700579}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2710918837067300547}
   - {fileID: 6954424998352720018}
@@ -1501,8 +1501,8 @@ RectTransform:
   m_GameObject: {fileID: 3735915874789268396}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.39051443, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.3366625, y: 0.8621, z: 0.8621}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6266870544593278667}
   - {fileID: 6142609487483811651}
@@ -2331,17 +2331,17 @@ RectTransform:
   m_GameObject: {fileID: 7274502040734834464}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75409496, y: 0.74242, z: 1}
+  m_LocalScale: {x: 0.83245724, y: 0.81956905, z: 1.1039156}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 508147589260939182}
   - {fileID: 5315830892268488226}
   m_Father: {fileID: 7076984802042122286}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 32, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -2, y: 0}
+  m_SizeDelta: {x: 1008, y: 620}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7642273780745531005
 CanvasRenderer:
