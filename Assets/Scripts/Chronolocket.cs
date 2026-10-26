@@ -2,7 +2,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Collections;
-
+    /**
+    * Script for the Chronolocket, the main mechanic of this game where you can switch into the past and present.
+    *@author Tanib Momen 
+    */
 public class Chronolocket : MonoBehaviour
 {
     /*
@@ -22,7 +25,11 @@ public class Chronolocket : MonoBehaviour
             StartCoroutine(LoadAsyncScene());
         }
     }
-
+    /**
+    * Coroutine for asynchronous scene loading. The finished game will probably have a lot of objects, so loading it all at once would cause performance issues.
+    * This coroutine alleviates that by loading it by the frame.
+    * TODO: Have it always load after 4 seconds no matter what.
+    */
     IEnumerator LoadAsyncScene()
     {
         AsyncOperation asyncLoad;
