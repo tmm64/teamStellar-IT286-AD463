@@ -992,39 +992,12 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &260113809 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7914271868710038845, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
-  m_PrefabInstance: {fileID: 1786917522}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &260113818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 260113809}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e75802fdfed2c455daa5fb9ff11cf2b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractor
-  playerCamera: {fileID: 1582482110}
-  inventory: {fileID: 1238879935}
-  dialogue: {fileID: 106362122}
-  promptText: {fileID: 216669689}
-  reach: 3.5
-  raycastLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  keyboardBinding: <Keyboard>/f
-  controlLabel: F / gamepad north
 --- !u!114 &260113819 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7020185423840595877, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
   m_PrefabInstance: {fileID: 1786917522}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 260113809}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
@@ -1035,7 +1008,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3583729704804164450, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
   m_PrefabInstance: {fileID: 1786917522}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 260113809}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 920e794008f634b44bf3bf8405a1d1ec, type: 3}
@@ -1046,7 +1019,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2572513253522506424, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
   m_PrefabInstance: {fileID: 1786917522}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 260113809}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 697b74a138f647a45b0cc332336c5c76, type: 3}
@@ -2810,6 +2783,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 423478778794026866, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
   m_PrefabInstance: {fileID: 1786917522}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1582482113 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1127688403774907670, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+  m_PrefabInstance: {fileID: 1786917522}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1595395870
 GameObject:
   m_ObjectHideFlags: 0
@@ -3211,14 +3189,42 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2572513253522506424, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: visualModel
+      value: 
+      objectReference: {fileID: 1582482113}
+    - target: {fileID: 2572513253522506424, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: cameraHeight
+      value: 
+      objectReference: {fileID: 1582482113}
     - target: {fileID: 3583729704804164450, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3583729704804164450, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
       propertyPath: mouseSens
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: reach
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: dialogue
+      value: 
+      objectReference: {fileID: 106362122}
+    - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 1238879935}
+    - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: promptText
+      value: 
+      objectReference: {fileID: 216669689}
+    - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1582482110}
     - target: {fileID: 5357927844499262943, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.4750847
@@ -3270,10 +3276,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7914271868710038845, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 260113818}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
 --- !u!1 &1797475796
 GameObject:
@@ -3362,7 +3365,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 260113818}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Stellar.Mystery.MysteryInteractor, Assembly-CSharp
         m_MethodName: set_enabled
         m_Mode: 6

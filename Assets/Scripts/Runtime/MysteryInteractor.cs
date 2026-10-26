@@ -17,20 +17,20 @@ namespace Stellar.Mystery
         [Min(0.1f)] public float reach = 3f;
         [Tooltip("Include walls as well as interactables, so you cannot interact through walls.")]
         public LayerMask raycastLayers = ~0;
-        public string keyboardBinding = "<Keyboard>/f";
+       // public string keyboardBinding = "<Keyboard>/f";
         public string controlLabel = "F / gamepad north";
         private InputAction interact;
 
         private void Awake()
         {
             if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
-            interact = new InputAction("Mystery Interact", InputActionType.Button, keyboardBinding);
-            interact.AddBinding("<Gamepad>/buttonNorth");
+            //interact = new InputAction("Mystery Interact", InputActionType.Button, keyboardBinding);
+            interact = InputSystem.actions.FindAction("Interact");
         }
 
-        private void OnEnable() { interact?.Enable(); }
+      //  private void OnEnable() { interact?.Enable(); }
         private void OnDisable() { interact?.Disable(); SetPrompt(""); }
-        private void OnDestroy() { interact?.Dispose(); }
+      //  private void OnDestroy() { interact?.Dispose(); }
 
         private void Update()
         {
