@@ -35,8 +35,8 @@ public class Chronolocket : MonoBehaviour
         AsyncOperation asyncLoad;
         if (SceneManager.GetActiveScene().buildIndex == 1)
         {
-            asyncLoad = SceneManager.LoadSceneAsync(2);
-            Debug.Log("loading scene 2...");
+            asyncLoad = SceneManager.LoadSceneAsync(3);
+            Debug.Log("loading scene 3...");
         }
         else
         {
