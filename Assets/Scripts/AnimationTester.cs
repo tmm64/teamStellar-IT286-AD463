@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class AnimationTest : MonoBehaviour
+public class AnimationTester : MonoBehaviour
 {
     public Animator animator;
 
     void Update()
     {
-        if (Keyboard.current.xKey.wasPressedThisFrame)
+        if (Keyboard.current != null && animator != null && Keyboard.current.xKey.wasPressedThisFrame)
         {
             animator.SetTrigger("PlayAnimation");
         }

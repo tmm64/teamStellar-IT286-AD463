@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 2572513253522506424}
   - component: {fileID: 3583729704804164450}
   - component: {fileID: 7020185423840595877}
+  - component: {fileID: 5306535930127361671}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -294,11 +295,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Control
   speedWalk: 5.5
-  speedRun: 9.25
+  speedSprint: 9.25
   speedCrouch: 2.8
+  speedCrawl: 1.5
+  speedCurrent: 0
   jumpForce: 8
   Gravity: -15
-  speedCurrent: 0
+  crouchHeight: 1
+  crawlHeight: 0.5
+  standingHeight: 2
+  cameraHeight: {fileID: 1127688403774907670}
+  visualModel: {fileID: 1127688403774907670}
+  standClear:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &3583729704804164450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,3 +336,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chronolocket
+--- !u!114 &5306535930127361671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7914271868710038845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e75802fdfed2c455daa5fb9ff11cf2b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractor
+  playerCamera: {fileID: 0}
+  inventory: {fileID: 0}
+  dialogue: {fileID: 0}
+  promptText: {fileID: 0}
+  reach: 3
+  raycastLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  keyboardBinding: <Keyboard>/f
+  controlLabel: F / gamepad north

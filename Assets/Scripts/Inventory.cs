@@ -1,12 +1,14 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using TMPro;
 
+/**
+ * Inventory script, responsible for the Inventory UI. 
+ * @author Tanib Momen
+ */
 public class Inventory : MonoBehaviour
 {   //This is a part of the InventoryCanvas prefab, make sure theres an EventSystem in the scene!!!
    // public static Inventory Instance { get; private set; } // might not need this anymore if we're instancing the Database
@@ -21,8 +23,7 @@ public class Inventory : MonoBehaviour
     private bool menuOpened; // is the menu opened?
 
 
-    void Start()
-    {
+    void Start() {
         inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
@@ -32,6 +33,9 @@ public class Inventory : MonoBehaviour
     }
 
     // Update is called once per frame
+    /**
+    * Handles input logic, pauses the game and opens inventory when the E key is pressed. 
+    */
     void Update()
     {
         if (inputInventory.WasPressedThisFrame() && !menuOpened)
@@ -52,16 +56,19 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    /**
+    * This function takes the item and uses the information within it's container to populate their description in the inventory. This is mostly for when the item is selected
+    * @param Item that will be displayed in the inventory
+    */
     private void SetUI(Item i)
     {
-        if (i == null)
+        if (itemName != null) itemName.text = i.itemName;
+        if (itemDescription != null) itemDescription.text = i.itemDescription;
+        if (itemSpriteChosen != null)
         {
-            Debug.LogWarning("THERES NO ITEM !!!!");
+            itemSpriteChosen.sprite = i.itemSprite;
+            itemSpriteChosen.enabled = i.itemSprite != null;
         }
-        
-        itemName.text = i.itemName;
-        itemDescription.text = i.itemDescription;
-        itemSpriteChosen.sprite = i.itemSprite;
     }
 
     

@@ -1,12 +1,14 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using NUnit.Framework.Constraints;
+/**
+ * List that holds the player's items. 
+ * @author Tanib Momen
+ */
+
 [CreateAssetMenu(fileName = "New Item Database", menuName = "Assets/ItemDatabase")]
 public class ItemDatabase : ScriptableObject
 {
-    public List<Item> playerItems; // Doing a list instead, dictionaries are lowkey a headache
+    public List<Item> playerItems = new List<Item>(); // List that holds the items that the player has. 
 
     
 }
