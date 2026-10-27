@@ -42,7 +42,7 @@ public class Database : MonoBehaviour
     {
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
-
+    
     /**
      * This function removes the item that matches the given ID in items. 
      * @param ID Checks against the itemID integer variable in an item container.

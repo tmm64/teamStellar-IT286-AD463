@@ -33,14 +33,14 @@ public class Chronolocket : MonoBehaviour
     IEnumerator LoadAsyncScene()
     {
         AsyncOperation asyncLoad;
-        if (SceneManager.GetActiveScene().buildIndex == 1)
+        if (SceneManager.GetActiveScene().buildIndex == 0)
         {
-            asyncLoad = SceneManager.LoadSceneAsync(2);
-            Debug.Log("loading scene 2...");
+            asyncLoad = SceneManager.LoadSceneAsync(1);
+            Debug.Log("loading scene 3...");
         }
         else
         {
-            asyncLoad = SceneManager.LoadSceneAsync(1);
+            asyncLoad = SceneManager.LoadSceneAsync(0);
             Debug.Log("loading scene 1...");
 
         }
