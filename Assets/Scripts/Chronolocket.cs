@@ -13,6 +13,7 @@ public class Chronolocket : MonoBehaviour
     a button.
      */
     private InputAction inputChronolocket;
+    private bool canUseLocket;
     void Start()
     {
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
@@ -49,6 +50,11 @@ public class Chronolocket : MonoBehaviour
         {
             yield return null;
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        
     }
 }
 
