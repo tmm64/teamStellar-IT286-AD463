@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.001
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       propertyPath: m_LocalRotation.w
@@ -72,6 +72,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2467230941878920314}
+    - targetCorrespondingSourceObject: {fileID: -4833332336730653556, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 88263949307423645}
     - targetCorrespondingSourceObject: {fileID: 9033420294821748471, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2048022837182846507}
@@ -84,12 +87,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8832854160830864130, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1661089578838083314}
-    - targetCorrespondingSourceObject: {fileID: 2640849472032539033, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4658626685820027227}
-    - targetCorrespondingSourceObject: {fileID: 2640849472032539033, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3019724691024730203}
   m_SourcePrefab: {fileID: 100100000, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
 --- !u!1 &1246538545571893007 stripped
 GameObject:
@@ -213,18 +210,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReadNotes
   note: The stairs have very basic coliders, one at the 1st flat area that requires a jump, and you need ot jump to the 2nd flat area, the steps do not work as I have not make a colider for each step
---- !u!1 &8261319105145300365 stripped
+--- !u!1 &7704738361831905432 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 2640849472032539033, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
+  m_CorrespondingSourceObject: {fileID: -4833332336730653556, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
   m_PrefabInstance: {fileID: 6197014036934190100}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &4658626685820027227
-BoxCollider:
+--- !u!64 &88263949307423645
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8261319105145300365}
+  m_GameObject: {fileID: 7704738361831905432}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -236,27 +233,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5, y: 3.1, z: 0.9}
-  m_Center: {x: -6.25, y: 4.4, z: 0.4}
---- !u!65 &3019724691024730203
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8261319105145300365}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5, y: 1.5, z: 0.25}
-  m_Center: {x: -0.5, y: 5, z: 2.8}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 468624559202817094, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
