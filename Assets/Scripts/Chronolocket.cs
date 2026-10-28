@@ -13,14 +13,16 @@ public class Chronolocket : MonoBehaviour
     a button.
      */
     private InputAction inputChronolocket;
+    private bool canUseLocket;
     void Start()
     {
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
+        canUseLocket = false;
     }
 
     void Update()
     {
-        if (inputChronolocket.WasPressedThisFrame())
+        if (inputChronolocket.WasPressedThisFrame() && canUseLocket)
         {
             StartCoroutine(LoadAsyncScene());
         }
@@ -36,18 +38,30 @@ public class Chronolocket : MonoBehaviour
         if (SceneManager.GetActiveScene().buildIndex == 0)
         {
             asyncLoad = SceneManager.LoadSceneAsync(1);
-            Debug.Log("loading scene 3...");
+            Debug.Log("loading scene 1...");
         }
         else
         {
             asyncLoad = SceneManager.LoadSceneAsync(0);
-            Debug.Log("loading scene 1...");
+            Debug.Log("loading scene 0...");
 
         }
 
         while (!asyncLoad.isDone)
         {
             yield return null;
+        }
+    }
+
+    /**
+    * Checks if the player is in an area where they are allowed to use the Chronolocket.
+    * @param Collider with "LocketActive" tag.
+    */
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.CompareTag("LocketActive"))
+        {
+            canUseLocket = true;
         }
     }
 }
