@@ -10,7 +10,7 @@ using TMPro;
  * @author Tanib Momen
  */
 public class Inventory : MonoBehaviour
-{   //This is a part of the InventoryCanvas prefab, make sure theres an EventSystem in the scene!!!
+{   //This is a part of the InventoryCanvas prefab, make sure there is an EventSystem in the scene!!!
    // public static Inventory Instance { get; private set; } // might not need this anymore if we're instancing the Database
 
     private InputAction inputInventory;
@@ -71,5 +71,13 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    
+    /**
+    * Public method to update the displayed item. Called when items are added via Database.
+    * @param item The item to display
+    */
+    public void DisplayItem(Item item)
+    {
+        if (item != null) SetUI(item);
+    }
+
 }

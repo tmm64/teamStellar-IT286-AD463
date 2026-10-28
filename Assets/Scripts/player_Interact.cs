@@ -2,6 +2,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.EventSystems.StandaloneInputModule;
+/**
+ * Interaction script when near an interactable object the player can interact with it whether it be an item or an NPC 
+ * @author Steven Flores Camacho
+ */
 
 public class player_Interact : MonoBehaviour
 {
@@ -38,14 +42,11 @@ public class player_Interact : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
         {
-            Debug.Log("Hit?");
-
-            /*  if (hit.collider.TryGetComponent(enter the item thing here when making it and calling it, react)
-              {
-                 react.Interact();<-- this is for interact to call either npc dialouge or an item in inventory
-              }*/
-
-
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            if (interactable != null)
+            {
+                interactable.Interact();
+            }
         }
     }
 }
