@@ -17,6 +17,7 @@ public class Chronolocket : MonoBehaviour
     void Start()
     {
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
+        canUseLocket = false;
     }
 
     void Update()
@@ -54,7 +55,10 @@ public class Chronolocket : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.gameObject.CompareTag("LocketActive"))
+        {
+            canUseLocket = true;
+        }
     }
 }
 
