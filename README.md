@@ -4,7 +4,6 @@ Members:
 IT286
 Peter Balasis — pb392@njit.edu
 James Campoverde — jc2746@njit.edu
-Franklin Meza — fdm3@njit.edu
 Tanib Momen — tmm64@njit.edu
 Steven Flores Camacho — sf463@njit.edu
 
