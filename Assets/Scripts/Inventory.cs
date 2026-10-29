@@ -75,9 +75,10 @@ public class Inventory : MonoBehaviour
     * Public method to update the displayed item. Called when items are added via Database.
     * @param item The item to display
     */
+    /*
     public void DisplayItem(Item item)
     {
         if (item != null) SetUI(item);
     }
-
+    */
 }

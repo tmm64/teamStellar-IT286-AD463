@@ -34,6 +34,7 @@ public class player_Interact : MonoBehaviour
         }
 
     }
+    // This method checks if the player is near an interactable object and if so, it calls the Interact method on that object
     private void tryInteract()
     {
         mousePos = Mouse.current.position.ReadValue();
