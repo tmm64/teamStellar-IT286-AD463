@@ -169,10 +169,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 710298031787422138}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.04, y: 0.12}
-  m_AnchorMax: {x: 0.96, y: 0.9}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -465, y: 50}
+  m_SizeDelta: {x: 990, y: 135}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4320383221742845747
 CanvasRenderer:
@@ -377,6 +377,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryDialogue
   panel: {fileID: 8537424292637448341}
   bodyText: {fileID: 391970905292480439}
+  inventory: {fileID: 0}
   pauseWhileReading:
   - {fileID: 0}
 --- !u!1 &7755397605707515266
@@ -561,7 +562,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8537424292637448341}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &3621781810397254733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -575,14 +576,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.025, g: 0.04, b: 0.07, a: 0.97}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 3800782402952206127, guid: 41158a342de4f7040a76cb60a56d922a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
