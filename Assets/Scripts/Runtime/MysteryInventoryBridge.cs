@@ -38,7 +38,7 @@ namespace Stellar.Mystery
             if (Database.Instance.items.playerItems == null)
                 Database.Instance.items.playerItems = new List<Item>();
 
-            Database.AddItem(item);
+            Database.Instance.AddItem(item);
             return Has(item);
         }
     }

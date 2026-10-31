@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 /**
  * Database script that holds methods of manipulating the player list. 
@@ -10,6 +11,7 @@ public class Database : MonoBehaviour
 {
     public ItemDatabase items; //Reference to the list in ItemDatabase.
     public static Database Instance { get; private set; } //Singleton instance, accessible from any script. 
+    public event Action inventoryUpdate;
 
     private void Awake() //Singleton pattern, makes sure duplicate instances aren't made and if they are, destroy them. 
     {
@@ -59,7 +61,7 @@ public class Database : MonoBehaviour
      * This function adds a new item to the playerItems list. 
      * @param Item that is going to be added. 
      */
-    public static void AddItem(Item item)
+    public void AddItem(Item item)
     {
         if (item == null) return;
         
@@ -70,5 +72,6 @@ public class Database : MonoBehaviour
             return;
         }
         Instance.items.playerItems.Add(item);
+        inventoryUpdate?.Invoke();
     }
 }
