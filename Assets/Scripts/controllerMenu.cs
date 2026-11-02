@@ -10,8 +10,11 @@ public class controllerMenu : MonoBehaviour
     [Header("Panels")]
     public GameObject panelSettings;
     public GameObject panelAbout;
+    [Header("Loading")]
+    public loadingStart loadingScreen;
     [Header("Audio")]
     public AudioSource clickSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,7 +28,16 @@ public class controllerMenu : MonoBehaviour
     public void PlayGame()
     {
         PlayClickSound();
-        SceneManager.LoadScene("PeterTestScene");
+        Debug.Log("PlayGame called");
+        if (loadingScreen != null)
+        {
+            Debug.Log($"Loading screen found. Starting transition to scene index: {SceneManager.GetActiveScene().buildIndex + 1}");
+            StartCoroutine(loadingScreen.LoadingSequence(SceneManager.GetActiveScene().buildIndex + 1));
+        }
+        else
+        {
+            Debug.LogError("Loading Screen is NOT assigned in the Inspector!");
+        }
     }
     // opens the settings panel when the settings button is clicked
     public void OpenSettings()
