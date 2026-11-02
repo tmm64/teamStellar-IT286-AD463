@@ -88,6 +88,11 @@ public class Inventory : MonoBehaviour
             GameObject slot = Instantiate(slotPrefab, inventoryLayout);
 
             Image slotImage = slot.transform.Find("itemSprite").GetComponent<Image>();
+            if (slotImage != null)
+            {
+                slotImage.sprite = item.itemSprite;
+                slotImage.enabled = item.itemSprite != null;
+            }
         }
     }
     

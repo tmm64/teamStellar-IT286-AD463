@@ -12,10 +12,19 @@ EditorBuildSettings:
     path: Assets/Scenes/testSceneTANIB-1.unity
     guid: 3721de1de120b354caad133134231eec
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
     path: Assets/Scenes/testSceneTANIB-2.unity
     guid: 7ee508cc2576a9947a3409b1c9e89620
+  - enabled: 1
+    path: Assets/Scenes/mainMenu.unity
+    guid: 99133c30262caa74d881fdef598a29e8
+  - enabled: 1
+    path: Assets/Scenes/testingColliders.unity
+    guid: 8b74cd1de73540343b1213b92c7db50a
+  - enabled: 1
+    path: Assets/Scenes/testingColliderPast.unity
+    guid: 9904ed7824cd57d488e45cc488784de9
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
