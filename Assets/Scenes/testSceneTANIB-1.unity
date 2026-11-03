@@ -366,6 +366,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2572513253522506424, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+      propertyPath: visualModel
+      value: 
+      objectReference: {fileID: 1960374978}
     - target: {fileID: 5306535930127361671, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
       propertyPath: inventory
       value: 
@@ -1293,6 +1297,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c524920069f869742a9792f16bcf9e01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!4 &1960374978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5357927844499262943, guid: 8a9e2a4f61b04a54cadf8cc753b1407e, type: 3}
+  m_PrefabInstance: {fileID: 1120892301}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2031029641
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI itemName;
     public TextMeshProUGUI itemDescription;
     public Transform inventoryLayout;
-    public GameObject slotPrefab;
+    public InventorySlot slotPrefab;
     private bool menuOpened; // is the menu opened?
 
 
@@ -31,6 +31,14 @@ public class Inventory : MonoBehaviour
         Database.Instance.inventoryUpdate += UpdateSlots;
         UpdateSlots();
         Debug.Log("UI set");
+    }
+
+    private void OnDestroy()
+    {
+        if (Database.Instance != null)
+        {
+            Database.Instance.inventoryUpdate -= UpdateSlots;
+        }
     }
 
     // Update is called once per frame
@@ -48,6 +56,7 @@ public class Inventory : MonoBehaviour
             Time.timeScale = 0;
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
+           
         }
         else if (inputInventory.WasPressedThisFrame() && menuOpened)
         {
@@ -59,6 +68,7 @@ public class Inventory : MonoBehaviour
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
+
     }
 
     /**
@@ -85,9 +95,11 @@ public class Inventory : MonoBehaviour
 
         foreach (Item item in Database.Instance.items.playerItems)
         {
-            GameObject slot = Instantiate(slotPrefab, inventoryLayout);
+            if (item == null) continue;
+            InventorySlot slot = Instantiate(slotPrefab, inventoryLayout);
+            slot.Set(item);
 
-            Image slotImage = slot.transform.Find("itemSprite").GetComponent<Image>();
+          
         }
     }
     
