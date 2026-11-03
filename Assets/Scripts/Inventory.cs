@@ -21,7 +21,7 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI itemDescription;
     public Transform inventoryLayout;
     public InventorySlot slotPrefab;
-    private bool menuOpened; // is the menu opened?
+    public bool menuOpened; // is the menu opened?
 
 
     void Start() {
@@ -31,6 +31,7 @@ public class Inventory : MonoBehaviour
         Database.Instance.inventoryUpdate += UpdateSlots;
         UpdateSlots();
         Debug.Log("UI set");
+        Time.timeScale = 1;
     }
 
     private void OnDestroy()
