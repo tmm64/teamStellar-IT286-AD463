@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: New Item Database
   m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
   playerItems:
-  - {fileID: 11400000, guid: fa2d20cbeb78703479e70c264c158c46, type: 2}
   - {fileID: 11400000, guid: 1f0fc86456290a84387009ab6c761780, type: 2}
+  - {fileID: 11400000, guid: fa2d20cbeb78703479e70c264c158c46, type: 2}

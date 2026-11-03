@@ -14,6 +14,8 @@ public class Chronolocket : MonoBehaviour
      */
     private InputAction inputChronolocket;
     private bool canUseLocket;
+    // public Animator animatorTransition; var for the animation transition
+    // public float timeTransition = 2f; for the animation transition time 
     void Start()
     {
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
@@ -35,14 +37,14 @@ public class Chronolocket : MonoBehaviour
     IEnumerator LoadAsyncScene()
     {
         AsyncOperation asyncLoad;
-        if (SceneManager.GetActiveScene().buildIndex == 0)
+        if (SceneManager.GetActiveScene().buildIndex == 5)
         {
-            asyncLoad = SceneManager.LoadSceneAsync(1);
+            asyncLoad = SceneManager.LoadSceneAsync(4);
             Debug.Log("loading scene 1...");
         }
         else
         {
-            asyncLoad = SceneManager.LoadSceneAsync(0);
+            asyncLoad = SceneManager.LoadSceneAsync(5);
             Debug.Log("loading scene 0...");
 
         }
@@ -52,7 +54,15 @@ public class Chronolocket : MonoBehaviour
             yield return null;
         }
     }
+    /*
+    IEnumerator LoadLevelAnimator()
+    {
+        animatorTransition.SetTrigger("Start");
+        yield return new WaitForSeconds(timeTransition);
+     this is for an animation transition, when we get to there
 
+    }
+    */
     /**
     * Checks if the player is in an area where they are allowed to use the Chronolocket.
     * @param Collider with "LocketActive" tag.

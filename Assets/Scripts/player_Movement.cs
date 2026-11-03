@@ -2,6 +2,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
+/**
+ * This script handles player movement, including walking, sprinting, crouching, crawling, and jumping.
+ * It uses Unity's CharacterController for movement and InputSystem for input handling.
+ * author: Steven Flores Camacho
+ */
 
 public class player_Movement : MonoBehaviour
 {
@@ -118,12 +123,13 @@ public class player_Movement : MonoBehaviour
 
         controller.Move(moveDirection * Time.deltaTime);
     }
-
+    // jumpingCurrent method to handle the jump input and set the jumping flag
     private void jumpingCurrent(InputAction.CallbackContext _)
     {
         if (controller.isGrounded && stance == Stance.Standing)
             jumping = true;
     }
+    // crouchingCurrent method to handle the transition between standing and crouching stances
     private void crouchingCurrent(InputAction.CallbackContext _)
     {
         if (stance == Stance.Standing)
@@ -143,7 +149,7 @@ public class player_Movement : MonoBehaviour
             ApplyStance(standingHeight, centerNormal, speedWalk);
         }
     }
-
+    // crawlingCurrent method to handle the transition between standing and crawling stances
     private void crawlingCurrent(InputAction.CallbackContext _)
     {
         if (stance == Stance.Standing)
@@ -163,6 +169,7 @@ public class player_Movement : MonoBehaviour
             ApplyStance(standingHeight, centerNormal, speedWalk);
         }
     }
+    // UpdateCameraHeight method to smoothly adjust the camera's height based on the character's stance
     private void UpdateCameraHeight()
     {
         float top = controller.center.y + controller.height / 2f;
@@ -172,7 +179,7 @@ public class player_Movement : MonoBehaviour
         pos.y = Mathf.Lerp(pos.y, targetY, 7.0f * Time.deltaTime);
         cameraHeight.localPosition = pos;
     }
-
+    // ApplyStance method to adjust the character's height, center, and speed based on the current stance
     private void ApplyStance(float height, Vector3 center, float speed)
     {
         controller.height = height;
@@ -187,6 +194,7 @@ public class player_Movement : MonoBehaviour
             visualModel.localPosition = new Vector3(visualModel.localPosition.x, center.y, visualModel.localPosition.z);
         }
     }
+    // CanStand method to check if there's enough space above the character to stand up from crouching or crawling
     private bool CanStand()
     {
         Vector3 capsuleCenter = transform.TransformPoint(centerNormal);

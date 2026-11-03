@@ -1,6 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/**
+ * This script handles mouse movement for a first-person camera in Unity.
+ * It allows the player to look around using the mouse, with sensitivity and limits on vertical rotation.
+ * The cursor is locked to the center of the screen when the game starts or when the left mouse button is clicked.
+ * Pressing the Escape key unlocks the cursor and makes it visible.
+ * author: Steven Flores Camacho
+ */
 public class mouse_Movement : MonoBehaviour
 {
     [SerializeField] private float mouseLook = 0.0f;
@@ -53,13 +60,13 @@ public class mouse_Movement : MonoBehaviour
         Vector2 mouseDelta = new Vector2(mouse.delta.x.ReadValue(), mouse.delta.y.ReadValue());
         HandleMouseMovement(mouseDelta);
     }
-
+    // Lock the cursor to the center of the screen and make it invisible
     private void LockCursor()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
-
+    // Handle mouse movement and apply rotation to the camera and player
     private void HandleMouseMovement(Vector2 mouseDelta)
     {
         mouseLook += -mouseDelta.y * mouseSens * Time.deltaTime;
