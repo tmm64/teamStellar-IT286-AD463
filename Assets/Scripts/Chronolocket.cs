@@ -21,13 +21,15 @@ public class Chronolocket : MonoBehaviour
     {
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
         canUseLocket = false;
+        inventoryRef = FindAnyObjectByType<Inventory>();
     }
 
     void Update()
     {
-        if (inputChronolocket.WasPressedThisFrame() && canUseLocket)
+        if (inputChronolocket.WasPressedThisFrame() && canUseLocket && !inventoryRef.menuOpened)
         {
             StartCoroutine(LoadAsyncScene());
+            Debug.Log("Scene switch start");
         }
     }
     /**
@@ -41,12 +43,12 @@ public class Chronolocket : MonoBehaviour
         if (SceneManager.GetActiveScene().buildIndex == 5)
         {
             asyncLoad = SceneManager.LoadSceneAsync(4);
-            Debug.Log("loading scene 1...");
+            Debug.Log("loading scene 4...");
         }
         else
         {
             asyncLoad = SceneManager.LoadSceneAsync(5);
-            Debug.Log("loading scene 0...");
+            Debug.Log("loading scene 5...");
 
         }
 
@@ -73,6 +75,14 @@ public class Chronolocket : MonoBehaviour
         if (other.gameObject.CompareTag("LocketActive"))
         {
             canUseLocket = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("LocketActive"))
+        {
+            canUseLocket = false;
         }
     }
 }

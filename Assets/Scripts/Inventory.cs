@@ -31,6 +31,7 @@ public class Inventory : MonoBehaviour
         Database.Instance.inventoryUpdate += UpdateSlots;
         UpdateSlots();
         Debug.Log("UI set");
+        Time.timeScale = 1;
     }
 
     private void OnDestroy()
