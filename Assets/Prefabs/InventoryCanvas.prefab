@@ -33,9 +33,9 @@ RectTransform:
   - {fileID: 432588828941883882}
   m_Father: {fileID: 5315830892268488226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 495, y: -180}
   m_SizeDelta: {x: 500, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6649527676568396365
@@ -112,7 +112,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 325, y: 325}
+  m_SizeDelta: {x: 0, y: 325}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3369583546791867551
 CanvasRenderer:
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6118709397900277130, guid: abe81a653c3c02044939880578ad3a90, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -165,17 +165,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
   m_Padding:
-    m_Left: 25
+    m_Left: 110
     m_Right: 25
-    m_Top: 25
+    m_Top: 487
     m_Bottom: 25
-  m_ChildAlignment: 4
+  m_ChildAlignment: 0
   m_StartCorner: 0
-  m_StartAxis: 0
-  m_CellSize: {x: 100, y: 100}
+  m_StartAxis: 1
+  m_CellSize: {x: 325, y: 325}
   m_Spacing: {x: 20, y: 20}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_Constraint: 1
+  m_ConstraintCount: 6
 --- !u!1 &1610407349457915021
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,9 +386,9 @@ RectTransform:
   - {fileID: 2465514970066118606}
   m_Father: {fileID: 5315830892268488226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 495, y: -40}
   m_SizeDelta: {x: 900, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5983177154595300112
@@ -447,7 +447,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5315830892268488226
 RectTransform:
   m_ObjectHideFlags: 0
@@ -465,9 +465,9 @@ RectTransform:
   - {fileID: 2922896107876112855}
   m_Father: {fileID: 6215375815550918596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1398.8916, y: -280}
   m_SizeDelta: {x: 990, y: 510}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5009672730969202217
@@ -658,7 +658,8 @@ MonoBehaviour:
   itemName: {fileID: 2996641242682932030}
   itemDescription: {fileID: 4780927329201557239}
   inventoryLayout: {fileID: 508147589260939182}
-  slotPrefab: {fileID: 2051998451745277923, guid: c8099b56617cef643bf9b64d78fe3ff1, type: 3}
+  slotPrefab: {fileID: 3671597144029285266, guid: c8099b56617cef643bf9b64d78fe3ff1, type: 3}
+  testItem: {fileID: 0}
 --- !u!1 &7037881705984195290
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,9 +899,9 @@ RectTransform:
   - {fileID: 3210923813360639792}
   m_Father: {fileID: 5315830892268488226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 495, y: -400}
   m_SizeDelta: {x: 750, y: 190}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3356225047207793710
