@@ -3992,6 +3992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chronolocket
+  inventoryRef: {fileID: 0}
 --- !u!1001 &5034947678729784800
 PrefabInstance:
   m_ObjectHideFlags: 0
