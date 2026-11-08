@@ -19,17 +19,27 @@ public class Inventory : MonoBehaviour
     public Image itemSpriteChosen;
     public TextMeshProUGUI itemName;
     public TextMeshProUGUI itemDescription;
-    
-    private bool menuOpened; // is the menu opened?
+    public Transform inventoryLayout;
+    public InventorySlot slotPrefab;
+    public bool menuOpened; // is the menu opened?
 
 
     void Start() {
         inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
-        Item testItem = Database.GetItemByID(2);
-        SetUI(testItem);
+        Database.Instance.inventoryUpdate += UpdateSlots;
+        UpdateSlots();
         Debug.Log("UI set");
+        Time.timeScale = 1;
+    }
+
+    private void OnDestroy()
+    {
+        if (Database.Instance != null)
+        {
+            Database.Instance.inventoryUpdate -= UpdateSlots;
+        }
     }
 
     // Update is called once per frame
@@ -45,6 +55,9 @@ public class Inventory : MonoBehaviour
             inventoryMenu.SetActive(true);
             menuOpened = true;
             Time.timeScale = 0;
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+           
         }
         else if (inputInventory.WasPressedThisFrame() && menuOpened)
         {
@@ -53,14 +66,17 @@ public class Inventory : MonoBehaviour
             inventoryMenu.SetActive(false);
             menuOpened = false;
             Time.timeScale = 1;
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
         }
+
     }
 
     /**
     * This function takes the item and uses the information within it's container to populate their description in the inventory. This is mostly for when the item is selected
     * @param Item that will be displayed in the inventory
     */
-    private void SetUI(Item i)
+    private void SetUISelected(Item i)
     {
         if (itemName != null) itemName.text = i.itemName;
         if (itemDescription != null) itemDescription.text = i.itemDescription;
@@ -71,5 +87,21 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    private void UpdateSlots()
+    {
+        foreach (Transform child in inventoryLayout)
+        {
+            Destroy(child.gameObject);
+        }
+
+        foreach (Item item in Database.Instance.items.playerItems)
+        {
+            if (item == null) continue;
+            InventorySlot slot = Instantiate(slotPrefab, inventoryLayout);
+            slot.Set(item);
+
+          
+        }
+    }
     
 }

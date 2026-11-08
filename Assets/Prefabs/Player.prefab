@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2524350860019214731}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9998746, z: -0, w: -0.015836474}
-  m_LocalPosition: {x: 0.055, y: 1, z: 0.002}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5357927844499262943}
-  m_LocalEulerAnglesHint: {x: 0, y: 181.815, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &423478778794026866
 Camera:
   m_ObjectHideFlags: 0
@@ -148,7 +148,6 @@ GameObject:
   - component: {fileID: 5357927844499262943}
   - component: {fileID: 7727864662567159400}
   - component: {fileID: 7468070758879817879}
-  - component: {fileID: 4088739232234201234}
   - component: {fileID: 6055285866995152823}
   - component: {fileID: 2572513253522506424}
   - component: {fileID: 3583729704804164450}
@@ -156,7 +155,7 @@ GameObject:
   - component: {fileID: 5306535930127361671}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -184,7 +183,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7914271868710038845}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &7468070758879817879
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -234,29 +233,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &4088739232234201234
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7914271868710038845}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!143 &6055285866995152823
 CharacterController:
   m_ObjectHideFlags: 0
@@ -276,7 +252,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.5000001
+  m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -294,18 +270,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 697b74a138f647a45b0cc332336c5c76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Control
-  speedWalk: 5.5
-  speedSprint: 9.25
-  speedCrouch: 2.8
-  speedCrawl: 1.5
+  speedWalk: 8
+  speedSprint: 10
+  speedCrouch: 4
+  speedCrawl: 2
   speedCurrent: 0
-  jumpForce: 8
-  Gravity: -15
+  jumpForce: 10
+  Gravity: -18
   crouchHeight: 1
   crawlHeight: 0.5
   standingHeight: 2
   cameraHeight: {fileID: 1127688403774907670}
-  visualModel: {fileID: 1127688403774907670}
+  visualModel: {fileID: 5357927844499262943}
   standClear:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -322,7 +298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Movement
   mouseLook: 0
-  mouseSens: 25
+  mouseSens: 20
   mouseLimit: 88
 --- !u!114 &7020185423840595877
 MonoBehaviour:
@@ -356,5 +332,4 @@ MonoBehaviour:
   raycastLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  keyboardBinding: <Keyboard>/f
   controlLabel: F / gamepad north

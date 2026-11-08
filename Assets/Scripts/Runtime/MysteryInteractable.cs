@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -21,6 +22,7 @@ namespace Stellar.Mystery
         public UnityEvent onCompleted = new UnityEvent();
         private bool busy;
         private MysteryProgress progress;
+        
 
         public bool CanInteract => isActiveAndEnabled && !busy &&
             !string.IsNullOrWhiteSpace(eventId) && (!onceOnly || !MysteryProgress.Current.IsComplete(eventId));
@@ -77,6 +79,11 @@ namespace Stellar.Mystery
         private void OnValidate()
         {
             if (string.IsNullOrWhiteSpace(eventId)) eventId = System.Guid.NewGuid().ToString("N");
+        }
+
+        internal void Interact()
+        {
+            throw new NotImplementedException();
         }
     }
 }
