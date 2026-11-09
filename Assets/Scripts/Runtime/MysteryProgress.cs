@@ -6,10 +6,10 @@ using UnityEngine;
 The MysteryProgress class allows you to track flags and completed events, 
 and it persists across scene changes without saving to disk. */
 
-namespace Stellar.Mystery
-{
+
+
     // Session-only progress survives scene changes; this is not a disk save system.
-    public sealed class MysteryProgress : MonoBehaviour
+    public class MysteryProgress : MonoBehaviour
     {
         private static MysteryProgress instance;
         private readonly HashSet<string> flags = new HashSet<string>();
@@ -62,4 +62,4 @@ namespace Stellar.Mystery
             Changed?.Invoke();
         }
     }
-}
+

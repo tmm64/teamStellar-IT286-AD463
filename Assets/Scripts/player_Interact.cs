@@ -1,7 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Stellar.Mystery;
+
 
 /**
  * Interaction script when near an interactable object the player can interact with it whether it be an item or an NPC 
