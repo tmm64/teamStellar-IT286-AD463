@@ -9,19 +9,19 @@ and it persists across scene changes without saving to disk. */
 
 
     // Session-only progress survives scene changes; this is not a disk save system.
-    public class MysteryProgress : MonoBehaviour
-    {
-        private static MysteryProgress instance;
+    public class FlagTracker : MonoBehaviour
+    {   //Formerly MysteryProgress.
+        private static FlagTracker instance;
         private readonly HashSet<string> flags = new HashSet<string>();
         private readonly HashSet<string> completed = new HashSet<string>();
         public event Action Changed;
 
-        public static MysteryProgress Current
+        public static FlagTracker Current
         {
             get
             {
                 if (instance == null)
-                    instance = new GameObject("Mystery Progress").AddComponent<MysteryProgress>();
+                    instance = new GameObject("Flag Tracker").AddComponent<FlagTracker>();
                 return instance;
             }
         }

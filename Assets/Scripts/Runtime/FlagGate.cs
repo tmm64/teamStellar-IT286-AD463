@@ -6,16 +6,16 @@ using UnityEngine;
 
     // Keep this controller active, OUTSIDE the object it turns on and off.
     public class FlagGate : MonoBehaviour
-    {   //Formerly MysteryObjectGate
+    {   //Formerly MysteryObjectGate.
         public GameObject target;
         public string[] requiredFlags;
         [Tooltip("Optional: hide the target after this event completes (e.g. a collected key).")]
         public string hideWhenEventComplete;
-        private MysteryProgress progress;
+        private FlagTracker progress;
 
         private void OnEnable()
         {
-            progress = MysteryProgress.Current;
+            progress = FlagTracker.Current;
             progress.Changed += Refresh;
             Refresh();
         }
