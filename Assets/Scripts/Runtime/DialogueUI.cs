@@ -7,8 +7,8 @@ using UnityEngine;
 including pausing player controls while reading. */
 
 
-    public class MysteryDialogue : MonoBehaviour
-    {
+    public class DialogueUI : MonoBehaviour
+    {   //Formerly MysteryDialogueUI.
         [Tooltip("A CHILD panel. Keep the GameObject with this component active.")]
         public GameObject panel;
         public TMP_Text bodyText;
@@ -28,9 +28,10 @@ including pausing player controls while reading. */
             if (IsOpen || !isActiveAndEnabled) return false;
             if (panel == null || bodyText == null || panel == gameObject || transform.IsChildOf(panel.transform))
             {
-                Debug.LogError("MysteryDialogue needs a text field and a separate child panel.", this);
+                Debug.LogError("DialogueUI needs a text field and a separate child panel.", this);
                 return false;
             }
+
             lines = text != null && text.Length > 0 ? text : new[] { "..." };
             lineIndex = 0;
             finished = onFinished;
@@ -45,7 +46,7 @@ including pausing player controls while reading. */
 
         private void Pause(Behaviour behaviour)
         {
-            if (behaviour == null || behaviour == this || behaviour is MysteryInteractor || !behaviour.enabled) return;
+            if (behaviour == null || behaviour == this || behaviour is PlayerInteractor || !behaviour.enabled) return;
             paused.Add(behaviour);
             behaviour.enabled = false;
         }
