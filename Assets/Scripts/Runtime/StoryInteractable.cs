@@ -45,7 +45,7 @@ using UnityEngine.Events;
             if (!FlagTracker.Current.HasAll(requiredFlags)) return false;
             if (requiredItems != null)
                 foreach (Item item in requiredItems)
-                    if (!MysteryInventoryBridge.Has(item)) return false;
+                    if (!Database.HasItem(item)) return false;
             return true;
         }
 
@@ -53,7 +53,7 @@ using UnityEngine.Events;
         {
             if (!CanInteract || dialogue == null) return false;
             if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
-            if (itemToCollect != null && !MysteryInventoryBridge.IsReady)
+            if (itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
             {
                 Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);
                 return false;
@@ -69,7 +69,7 @@ using UnityEngine.Events;
             if (this == null) return;
             busy = false;
             if (!readToEnd || !isActiveAndEnabled || !RequirementsMet()) return;
-            if (itemToCollect != null && !MysteryInventoryBridge.TryAdd(itemToCollect)) return;
+            if (itemToCollect != null && !Database.TryAddItem(itemToCollect)) return;
             // Record progress before callbacks, so the same event cannot award twice.
             FlagTracker.Current.Complete(eventId, flagsToSet);
             onCompleted.Invoke();

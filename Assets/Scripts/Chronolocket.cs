@@ -14,7 +14,8 @@ public class Chronolocket : MonoBehaviour
      */
     private InputAction inputChronolocket;
     private bool canUseLocket;
-    public Inventory inventoryRef;
+    public Inventory inventoryRef; //This gets populated at runtime !!!
+
     // public Animator animatorTransition; var for the animation transition
     // public float timeTransition = 2f; for the animation transition time 
     void Start()
