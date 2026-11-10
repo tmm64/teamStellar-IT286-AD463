@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
-public class chronolocketOpenClose : MonoBehaviour
+public class Uichronolocket : MonoBehaviour
 {
     
    
