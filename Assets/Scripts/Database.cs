@@ -45,6 +45,19 @@ public class Database : MonoBehaviour
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
     
+    public static bool HasItem(Item item)
+    {
+        if (item == null) return false;
+        if (Instance.items.playerItems == null) return false;
+
+        foreach (Item ownedItem in Instance.items.playerItems)
+        {
+            if (ownedItem.itemID == item.itemID) return true;
+        }
+
+        return false;
+    }
+
     /**
      * This function removes the item that matches the given ID in items. 
      * @param ID Checks against the itemID integer variable in an item container.
@@ -73,5 +86,12 @@ public class Database : MonoBehaviour
         }
         Instance.items.playerItems.Add(item);
         inventoryUpdate?.Invoke();
+    }
+
+    public static bool TryAddItem(Item item)
+    {
+        if (item == null || Instance == null || Instance.items == null) return false;
+        Database.Instance.AddItem(item);
+        return HasItem(item);
     }
 }
