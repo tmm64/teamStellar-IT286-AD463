@@ -6,6 +6,7 @@ TagManager:
   tags:
   - LocketActive
   - Inventory
+  - Dialogue
   layers:
   - Default
   - TransparentFX

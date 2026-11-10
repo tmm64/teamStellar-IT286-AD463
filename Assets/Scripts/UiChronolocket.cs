@@ -5,7 +5,6 @@ using UnityEngine.UI;
 public class Uichronolocket : MonoBehaviour
 {
     
-   
     [SerializeField] Sprite spriteClosed,spriteOpened; // Array of sprites for the chronolocket
     private Image spriteDisplay;
     
@@ -13,28 +12,18 @@ public class Uichronolocket : MonoBehaviour
     private void Awake()
     {
         spriteDisplay = GetComponent<Image>();
-        spriteDisplay.sprite = spriteClosed; // Set the initial sprite to the first sprite in the array
+        chronoActive(false);// Set the initial sprite to the first sprite in the array
     }
-    private void OnTriggerStay(Collider other)
+    public void chronoActive(bool isActive)
     {
-        if (IsPlayer(other) && other.gameObject.tag == "LocketActive")
+        if (isActive)
         {
             spriteDisplay.sprite = spriteOpened;
         }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (IsPlayer(other))
+        else
         {
             spriteDisplay.sprite = spriteClosed;
         }
     }
-    private bool IsPlayer(Collider other)
-    {
-        
-        CharacterController controller = other.GetComponentInParent<CharacterController>();
-        Debug.Log(controller ? controller.name : other.name);
-        return controller != null && controller.CompareTag("Player");
-    }
+
 }
