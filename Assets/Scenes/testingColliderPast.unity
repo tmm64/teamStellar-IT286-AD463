@@ -689,6 +689,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1351482058640666987, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      propertyPath: m_Color.a
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351482058640666987, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351482058640666987, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      propertyPath: m_Color.g
+      value: 0.8584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351482058640666987, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8584906
+      objectReference: {fileID: 0}
     - target: {fileID: 1551545482816622908, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
       propertyPath: m_Name
       value: player_HUD
@@ -2053,6 +2069,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1322937436}
     m_Modifications:
+    - target: {fileID: 6257700874336552907, guid: ece9231394d7e6d4598e77e7e89870c9, type: 3}
+      propertyPath: m_MinParticleSize
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6825357296344012096, guid: ece9231394d7e6d4598e77e7e89870c9, type: 3}
       propertyPath: m_Name
       value: particleShine

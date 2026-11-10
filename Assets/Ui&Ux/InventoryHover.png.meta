@@ -118,12 +118,12 @@ TextureImporter:
       name: InventoryHover_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 325
-        height: 325
+        x: 18
+        y: 20
+        width: 288
+        height: 288
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1deffdfdefb6a8c48bcce130bd0b50e4
     internalID: 0
     vertices: []
     indices: 
