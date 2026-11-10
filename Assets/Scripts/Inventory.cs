@@ -90,6 +90,9 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    /**
+     * When a new item is added to the inventory, it will destroy all the existing slots and then re-add them.
+     */
     private void UpdateSlots()
     {
         foreach (Transform child in inventoryLayout)
