@@ -737,6 +737,7 @@ MonoBehaviour:
   inventoryLayout: {fileID: 508147589260939182}
   slotPrefab: {fileID: 3671597144029285266, guid: c8099b56617cef643bf9b64d78fe3ff1, type: 3}
   menuOpened: 0
+  InventoryCanvas: []
 --- !u!1 &7037881705984195290
 GameObject:
   m_ObjectHideFlags: 0
