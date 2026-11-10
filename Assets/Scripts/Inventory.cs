@@ -22,6 +22,7 @@ public class Inventory : MonoBehaviour
     public Transform inventoryLayout;
     public InventorySlot slotPrefab;
     public bool menuOpened; // is the menu opened?
+    public GameObject[] InventoryCanvas;
 
 
     void Start() {
@@ -53,6 +54,7 @@ public class Inventory : MonoBehaviour
             // open the menu
             Debug.Log("Inventory opened !");
             inventoryMenu.SetActive(true);
+            foreach (GameObject button in InventoryCanvas) button.SetActive(true);
             menuOpened = true;
             Time.timeScale = 0;
             Cursor.visible = true;
@@ -64,6 +66,7 @@ public class Inventory : MonoBehaviour
             // close the menu
             Debug.Log("Inventory closed !");
             inventoryMenu.SetActive(false);
+            foreach (GameObject button in InventoryCanvas) button.SetActive(false);
             menuOpened = false;
             Time.timeScale = 1;
             Cursor.visible = false;
