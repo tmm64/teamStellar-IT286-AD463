@@ -87,9 +87,10 @@ GameObject:
   - component: {fileID: 2579774163147422682}
   - component: {fileID: 3007993713020490667}
   - component: {fileID: 405819714836760228}
+  - component: {fileID: 9119060787529097815}
   m_Layer: 5
   m_Name: player_HUD
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -183,6 +184,14 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!222 &9119060787529097815
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551545482816622908}
+  m_CullTransparentMesh: 1
 --- !u!1 &3784058879167339568
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,7 +356,7 @@ GameObject:
   - component: {fileID: 2695108119262036160}
   m_Layer: 5
   m_Name: chronolocketButtom
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

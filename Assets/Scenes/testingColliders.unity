@@ -5198,6 +5198,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3672370260774037433, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1 &1739518975 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6147640319741640081, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+  m_PrefabInstance: {fileID: 5034947678729784800}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1739518979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739518975}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0034fb97c624abd45b7c78823663d371, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Uichronolocket
+  spriteClosed: {fileID: 1235406998690026371, guid: b0a2284de29200a418990c769ed0e2d5, type: 3}
+  spriteOpened: {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}
 --- !u!1 &1748865299 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7362850588103440004, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
@@ -6424,7 +6443,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6147640319741640081, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 2695108119262036160, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
     m_RemovedGameObjects:
     - {fileID: 6190662376743584615, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
     m_AddedGameObjects:
@@ -6438,6 +6462,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1551545482816622908, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5034947678729784802}
+    - targetCorrespondingSourceObject: {fileID: 6147640319741640081, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1739518979}
   m_SourcePrefab: {fileID: 100100000, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
 --- !u!1 &5034947678729784801 stripped
 GameObject:
@@ -6584,7 +6611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 583609217586690737, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_Radius
-      value: 1
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 583609217586690737, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_Center.x

@@ -171,6 +171,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0034fb97c624abd45b7c78823663d371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::chronolocketOpenClose
-  arraySprites:
-  - {fileID: 1235406998690026371, guid: b0a2284de29200a418990c769ed0e2d5, type: 3}
-  - {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}
+  spriteClosed: {fileID: 1235406998690026371, guid: b0a2284de29200a418990c769ed0e2d5, type: 3}
+  spriteOpened: {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}
