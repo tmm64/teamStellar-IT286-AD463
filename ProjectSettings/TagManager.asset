@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - LocketActive
+  - Inventory
   layers:
   - Default
   - TransparentFX
