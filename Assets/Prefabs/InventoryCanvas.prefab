@@ -675,7 +675,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 98
   m_TargetDisplay: 0
 --- !u!114 &3269354676939620132
 MonoBehaviour:
@@ -737,7 +737,11 @@ MonoBehaviour:
   inventoryLayout: {fileID: 508147589260939182}
   slotPrefab: {fileID: 3671597144029285266, guid: c8099b56617cef643bf9b64d78fe3ff1, type: 3}
   menuOpened: 0
-  InventoryCanvas: []
+  InventoryCanvas:
+  - {fileID: 7037881705984195290}
+  - {fileID: 1610407349457915021}
+  - {fileID: 8877764616867881431}
+  - {fileID: 4221400147537980672}
 --- !u!1 &7037881705984195290
 GameObject:
   m_ObjectHideFlags: 0

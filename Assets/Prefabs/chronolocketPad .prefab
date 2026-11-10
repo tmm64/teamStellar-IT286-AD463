@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 583609217586690737}
   - component: {fileID: 7398865773845123484}
   - component: {fileID: 3499408782879669847}
-  - component: {fileID: 5025382557750304405}
+  - component: {fileID: 3305506321093600227}
   m_Layer: 0
   m_Name: 'chronolocketPad '
   m_TagString: LocketActive
@@ -159,7 +159,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5025382557750304405
+--- !u!114 &3305506321093600227
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,9 +168,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 3572208180629392577}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0034fb97c624abd45b7c78823663d371, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e1e4bbed3ace9a4e9d2267bce6f7e88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::chronolocketOpenClose
-  arraySprites:
-  - {fileID: 1235406998690026371, guid: b0a2284de29200a418990c769ed0e2d5, type: 3}
-  - {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}
+  m_EditorClassIdentifier: '::'
+  toPress: {fileID: 0}
+  uiChronolocket: {fileID: 0}
