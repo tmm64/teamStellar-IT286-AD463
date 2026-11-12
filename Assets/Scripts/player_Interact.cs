@@ -1,7 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Stellar.Mystery;
+
 
 /**
  * Interaction script when near an interactable object the player can interact with it whether it be an item or an NPC 
@@ -11,7 +11,7 @@ using Stellar.Mystery;
 public class player_Interact : MonoBehaviour
 {
     [SerializeField] private float interactRange = 3f;
-    [SerializeField] private MysteryDialogue dialogue;
+    [SerializeField] private DialogueUI dialogue;
     private InputAction inputInteract;
     private Camera mainCamera;
 
@@ -21,7 +21,7 @@ public class player_Interact : MonoBehaviour
         inputInteract = InputSystem.actions.FindAction("Interact");
         mainCamera = GetComponentInChildren<Camera>();
         if (dialogue == null)
-            dialogue = GetComponentInChildren<MysteryDialogue>();
+            dialogue = GetComponentInChildren<DialogueUI>();
 
         if (inputInteract == null)
             Debug.LogError("The Input System action 'Interact' could not be found.", this);
@@ -60,9 +60,25 @@ public class player_Interact : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
         {
-            MysteryInteractable interactable = hit.collider.GetComponentInParent<MysteryInteractable>();
+            // Check for combo lock FIRST (search up the hierarchy)
+            ComboLockPuzzle comboLock = hit.collider.GetComponentInParent<ComboLockPuzzle>();
+            if (comboLock != null)
+            {
+                comboLock.StartPuzzle();
+                return;
+            }
+
+            // Then check for other interactables (also search up hierarchy)
+            StoryInteractable interactable = hit.collider.GetComponentInParent<StoryInteractable>();
             if (interactable != null)
+            {
+                if (dialogue.IsOpen)
+                {
+                    dialogue.Advance();
+                    return;
+                }
                 interactable.Interact(dialogue);
+            }
         }
     }
 }

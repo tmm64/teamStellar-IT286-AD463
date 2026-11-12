@@ -22,6 +22,7 @@ public class Inventory : MonoBehaviour
     public Transform inventoryLayout;
     public InventorySlot slotPrefab;
     public bool menuOpened; // is the menu opened?
+    public GameObject[] InventoryCanvas;
 
 
     void Start() {
@@ -53,6 +54,7 @@ public class Inventory : MonoBehaviour
             // open the menu
             Debug.Log("Inventory opened !");
             inventoryMenu.SetActive(true);
+            foreach (GameObject button in InventoryCanvas) button.SetActive(true);
             menuOpened = true;
             Time.timeScale = 0;
             Cursor.visible = true;
@@ -64,6 +66,7 @@ public class Inventory : MonoBehaviour
             // close the menu
             Debug.Log("Inventory closed !");
             inventoryMenu.SetActive(false);
+            foreach (GameObject button in InventoryCanvas) button.SetActive(false);
             menuOpened = false;
             Time.timeScale = 1;
             Cursor.visible = false;
@@ -76,7 +79,7 @@ public class Inventory : MonoBehaviour
     * This function takes the item and uses the information within it's container to populate their description in the inventory. This is mostly for when the item is selected
     * @param Item that will be displayed in the inventory
     */
-    private void SetUISelected(Item i)
+    /*public void SetUISelected(Item i)
     {
         if (itemName != null) itemName.text = i.itemName;
         if (itemDescription != null) itemDescription.text = i.itemDescription;
@@ -85,8 +88,11 @@ public class Inventory : MonoBehaviour
             itemSpriteChosen.sprite = i.itemSprite;
             itemSpriteChosen.enabled = i.itemSprite != null;
         }
-    }
+    } */
 
+    /**
+     * When a new item is added to the inventory, it will destroy all the existing slots and then re-add them.
+     */
     private void UpdateSlots()
     {
         foreach (Transform child in inventoryLayout)
@@ -102,6 +108,14 @@ public class Inventory : MonoBehaviour
 
           
         }
+    }
+
+    /**
+     * WIP: This should be called when the "Inspect" button is pressed. It should look into the inventorySlot and take the image for better inspection. Will probably have to add more stuff to InventorySlot.cs later
+     */
+    public void InspectItem(InventorySlot inventorySlot)
+    {
+
     }
     
 }
