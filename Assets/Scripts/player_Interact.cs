@@ -60,9 +60,25 @@ public class player_Interact : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
         {
+            // Check for combo lock FIRST (search up the hierarchy)
+            ComboLockPuzzle comboLock = hit.collider.GetComponentInParent<ComboLockPuzzle>();
+            if (comboLock != null)
+            {
+                comboLock.StartPuzzle();
+                return;
+            }
+
+            // Then check for other interactables (also search up hierarchy)
             StoryInteractable interactable = hit.collider.GetComponentInParent<StoryInteractable>();
             if (interactable != null)
+            {
+                if (dialogue.IsOpen)
+                {
+                    dialogue.Advance();
+                    return;
+                }
                 interactable.Interact(dialogue);
+            }
         }
     }
 }

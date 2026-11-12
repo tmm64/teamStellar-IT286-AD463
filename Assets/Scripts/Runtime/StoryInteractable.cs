@@ -51,7 +51,17 @@ using UnityEngine.Events;
 
         public bool Interact(DialogueUI dialogue)
         {
-            if (!CanInteract || dialogue == null) return false;
+            if (!CanInteract || dialogue == null) 
+                return false;
+            
+            // Check if this is part of a combo lock puzzle
+            ComboLockPuzzle comboLock = GetComponentInParent<ComboLockPuzzle>();
+            if (comboLock != null)
+            {
+                comboLock.StartPuzzle();
+                return true;
+            }
+            
             if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
             if (itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
             {
