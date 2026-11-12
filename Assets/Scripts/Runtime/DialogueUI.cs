@@ -8,7 +8,7 @@ including pausing player controls while reading. */
 
 
     public class DialogueUI : MonoBehaviour
-    {   //Formerly MysteryDialogueUI.
+    {   //Formerly MysteryDialogue.
         [Tooltip("A CHILD panel. Keep the GameObject with this component active.")]
         public GameObject panel;
         public TMP_Text bodyText;
