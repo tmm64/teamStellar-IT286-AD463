@@ -66,10 +66,56 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
       propertyPath: m_Name
-      value: PF_tuerleRedesign
+      value: PF_TuerleSalvatore
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1443462809321448878}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6532077040155910236}
   m_SourcePrefab: {fileID: 100100000, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
+--- !u!1 &5896952412377849553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
+  m_PrefabInstance: {fileID: 6707908407672120192}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &-1443462809321448878
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5896952412377849553}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: c0730dbefb2485d498e19c47b909663d, type: 3}
+  m_Controller: {fileID: 9100000, guid: e7583bbfd3892d74482b88ccd67fbfdd, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6532077040155910236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5896952412377849553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afafc2a20c31e2448c6d341eb9580ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationTester
+  animator: {fileID: -1443462809321448878}
