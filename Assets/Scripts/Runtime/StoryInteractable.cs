@@ -62,6 +62,14 @@ using UnityEngine.Events;
                 return true;
             }
             
+            // Check if this is part of a safe lock puzzle
+            SafeLockPuzzle safeLock = GetComponentInParent<SafeLockPuzzle>();
+            if (safeLock != null)
+            {
+                safeLock.StartPuzzle();
+                return true;
+            }
+            
             if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
             if (itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
             {

@@ -10,6 +10,9 @@ public class ComboLockPuzzle : MonoBehaviour
     [SerializeField] private string _PuzzleCode = "0000";
     [SerializeField] private UnityEvent _PuzzleSolved;
     
+    [Header("Flags")]
+    [SerializeField] private string _SolvedFlagName = ""; // Leave empty to not use flags, or set to flag name (e.g. "Lock23_Solved")
+    
     [Header("Messages")]
     [SerializeField] private string _CorrectCodeMessage = "Code Correct!";
     [SerializeField] private string _WrongCodeMessage = "Wrong Code!";
@@ -40,6 +43,7 @@ public class ComboLockPuzzle : MonoBehaviour
     private player_Movement _PlayerMovement;
     private mouse_Movement _MouseMovement;
     private player_Interact _PlayerInteract;
+    private Inventory _Inventory;
     private InputAction _interactInput;
     private InputAction _moveInput;
     
@@ -68,6 +72,7 @@ public class ComboLockPuzzle : MonoBehaviour
         _PlayerMovement = _PlayerTransform.GetComponent<player_Movement>();
         _MouseMovement = _PlayerTransform.GetComponentInChildren<mouse_Movement>();
         _PlayerInteract = _PlayerTransform.GetComponent<player_Interact>();
+        _Inventory = FindObjectOfType<Inventory>();
         
         // Find DialogueUI if not assigned
         if (_DialogueUI == null)
@@ -386,6 +391,13 @@ public class ComboLockPuzzle : MonoBehaviour
         // Restore player controls
         RestorePlayerControls();
         
+        // Set flag in FlagTracker if configured
+        if (!string.IsNullOrWhiteSpace(_SolvedFlagName))
+        {
+            FlagTracker.Current.SetFlag(_SolvedFlagName);
+            Debug.Log($"[ComboLock] Flag '{_SolvedFlagName}' set in FlagTracker");
+        }
+        
         // Invoke the solved event
         if (_PuzzleSolved != null)
             _PuzzleSolved.Invoke();
@@ -400,6 +412,8 @@ public class ComboLockPuzzle : MonoBehaviour
             _PlayerInteract.enabled = false;
         if (_MouseMovement != null)
             _MouseMovement.enabled = false;
+        if (_Inventory != null)
+            _Inventory.enabled = false;
         
         // Lock cursor but keep it visible for puzzle
         Cursor.lockState = CursorLockMode.None;
@@ -415,6 +429,8 @@ public class ComboLockPuzzle : MonoBehaviour
             _PlayerInteract.enabled = true;
         if (_MouseMovement != null)
             _MouseMovement.enabled = true;
+        if (_Inventory != null)
+            _Inventory.enabled = true;
         
         // Lock cursor again for normal gameplay
         Cursor.lockState = CursorLockMode.Locked;
