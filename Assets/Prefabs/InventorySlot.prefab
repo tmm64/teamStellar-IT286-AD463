@@ -122,7 +122,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: c524920069f869742a9792f16bcf9e01, type: 3}
+      - m_Target: {fileID: 2051998451745277923}
         m_TargetAssemblyTypeName: 
         m_MethodName: 
         m_Mode: 1

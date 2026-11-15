@@ -5843,7 +5843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Movement
   mouseLook: 0
-  mouseSens: 2
+  mouseSens: 6
   mouseLimit: 88
 --- !u!4 &2111702032
 Transform:
