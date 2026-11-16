@@ -275,8 +275,8 @@ MonoBehaviour:
   speedCrouch: 4
   speedCrawl: 2
   speedCurrent: 0
-  jumpForce: 10
-  Gravity: -18
+  jumpForce: 8
+  Gravity: -19
   crouchHeight: 1
   crawlHeight: 0.5
   standingHeight: 2
@@ -312,6 +312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chronolocket
+  inventoryRef: {fileID: 0}
 --- !u!114 &5306535930127361671
 MonoBehaviour:
   m_ObjectHideFlags: 0

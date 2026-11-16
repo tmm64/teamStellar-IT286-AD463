@@ -44,7 +44,25 @@ public class Database : MonoBehaviour
     {
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
-    
+
+    /**
+     * This function checks if an item already exists in the player's inventory.
+     * @param item The item to check for in the player's inventory.
+     * @return True if the item exists in the inventory, false otherwise.
+     */
+    public static bool HasItem(Item item)
+    {
+        if (item == null) return false;
+        if (Instance.items.playerItems == null) return false;
+
+        foreach (Item ownedItem in Instance.items.playerItems)
+        {
+            if (ownedItem.itemID == item.itemID) return true;
+        }
+
+        return false;
+    }
+
     /**
      * This function removes the item that matches the given ID in items. 
      * @param ID Checks against the itemID integer variable in an item container.
@@ -73,5 +91,17 @@ public class Database : MonoBehaviour
         }
         Instance.items.playerItems.Add(item);
         inventoryUpdate?.Invoke();
+    }
+    
+    /**
+     * This function tries to add an item to the player's inventory.
+     * @param item The item to add to the inventory.
+     * @return True if the item was successfully added, false otherwise.
+     */
+    public static bool TryAddItem(Item item)
+    {
+        if (item == null || Instance == null || Instance.items == null) return false;
+        Database.Instance.AddItem(item);
+        return HasItem(item);
     }
 }
