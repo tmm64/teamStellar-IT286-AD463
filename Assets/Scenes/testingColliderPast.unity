@@ -1388,6 +1388,7 @@ GameObject:
   - component: {fileID: 1322937434}
   - component: {fileID: 1322937433}
   - component: {fileID: 1322937437}
+  - component: {fileID: 1322937438}
   m_Layer: 0
   m_Name: chronolocketPad
   m_TagString: LocketActive
@@ -1505,6 +1506,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Uichronoupdater
   toPress: {fileID: 557857603}
   uiChronolocket: {fileID: 557857604}
+--- !u!114 &1322937438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322937432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7904b692d50d4a1ba2b4ae53119d4c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocketPad
+  padID: 1
 --- !u!1 &1331640404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8820178319311632420, guid: 017dd482ee625094380e809e913a7cd9, type: 3}
