@@ -455,19 +455,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3735915874789268396}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3366625, y: 0.8621, z: 0.8621}
+  m_LocalScale: {x: 0.75663286, y: 1.9075314, z: 2.5693424}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6266870544593278667}
   - {fileID: 6142609487483811651}
   - {fileID: 2922896107876112855}
-  m_Father: {fileID: 6215375815550918596}
+  m_Father: {fileID: 7076984802042122286}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1398.8916, y: -280}
+  m_AnchoredPosition: {x: 1008, y: -547}
   m_SizeDelta: {x: 990, y: 510}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5009672730969202217
@@ -642,6 +642,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6215375815550918596}
+  - {fileID: 5315830892268488226}
   - {fileID: 2453965817278771181}
   - {fileID: 3965721953688066386}
   - {fileID: 6231619759407935896}
@@ -737,6 +738,7 @@ MonoBehaviour:
   inventoryLayout: {fileID: 508147589260939182}
   slotPrefab: {fileID: 3671597144029285266, guid: c8099b56617cef643bf9b64d78fe3ff1, type: 3}
   menuOpened: 0
+  inventoryInspectPanel: {fileID: 3735915874789268396}
   InventoryCanvas:
   - {fileID: 7037881705984195290}
   - {fileID: 1610407349457915021}
@@ -892,10 +894,10 @@ MonoBehaviour:
       - m_Target: {fileID: 5799575080476490170}
         m_TargetAssemblyTypeName: Inventory, Assembly-CSharp
         m_MethodName: InspectItem
-        m_Mode: 2
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: InventorySlot, Assembly-CSharp
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -933,7 +935,6 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 508147589260939182}
-  - {fileID: 5315830892268488226}
   m_Father: {fileID: 7076984802042122286}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
