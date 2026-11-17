@@ -69,8 +69,16 @@ using UnityEngine.Events;
                 safeLock.StartPuzzle();
                 return true;
             }
-            
-            if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
+
+            Gramophone gramophone = GetComponent<Gramophone>();
+            if (gramophone != null)
+        {
+            gramophone.gramophoneSpeaker.PlayOneShot(gramophone.gramophoneMusic, gramophone.volume);
+            Debug.Log("WEE WOOO WEE WOO*gramaphone sounds*");
+            return true;
+        }
+
+        if (!RequirementsMet()) return dialogue.Show(lockedLines, null);
             if (itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
             {
                 Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);
