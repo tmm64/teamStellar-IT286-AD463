@@ -295,6 +295,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &174935202
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 51.645
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.072
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.912
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.69726014
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7168183
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (14)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 174935204}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &174935203 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 174935202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &174935204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174935203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &196791066 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3548663505842637698, guid: b114cf969ae9343b0959999632b3b536, type: 3}
@@ -384,7 +476,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -420,6 +512,202 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1827100004698672662, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1001 &276366542
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.652
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.046
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.2996277
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.6404868
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.2996277
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.6404868
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 50.142
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (23)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 276366544}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &276366543 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 276366542}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &276366544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276366543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &368004506
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.072
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.69726014
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7168183
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (19)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 368004508}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &368004507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 368004506}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &368004508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368004507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &374458808 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2481970813980737122, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
@@ -516,6 +804,98 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 885cafda17060114baec0a3bf9ed1f86, type: 3}
+--- !u!1001 &408539567
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 50.583
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.057
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.883
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5511585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.42707834
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.56661856
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.43905798
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -75.542
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (15)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 408539569}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &408539568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 408539567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &408539569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408539568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &428033621 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7702278656950823243, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
@@ -720,7 +1100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -758,13 +1138,16 @@ MonoBehaviour:
   dialogueLines:
   - 'The keybox is empty. '
   - 'And the reception area looks to be barren. '
-  - 'Maybe one of these abandoned luggages has a clue about where the '
+  - 'Maybe I can find the key I''m looking for in one of these abandoned luggages? '
+  - 'If I remember correctly, I''m looking for Room 205''s Room Key. '
+  - She had 1 LARGE Suitcase, 2 MEDIUM Suitcases, and 1 SMALL Suitcase with her that day....
   requiredFlags:
   - search-for-key
   requiredItems: []
   lockedLines:
   - This looks to be a keybox.
-  flagsToSet: []
+  flagsToSet:
+  - keybox-checked
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -917,6 +1300,153 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3575292479026552068, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
+--- !u!1 &582516482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 739745829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &582516483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582516482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: emptyluggage
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines: []
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &595951266
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3636491111434860774, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 3636491111434860774, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 3636491111434860774, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.076999
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6671373
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.06770117
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.62279445
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.40307745
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 36.328
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 74.516
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -34.256
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (21)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 595951268}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &595951267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 595951266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &595951268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595951267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &617175254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,6 +1550,110 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1001 &623097458
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.723
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.479
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.2623431
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.65664005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.2623431
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.65664005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 43.556
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (24)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 623097460}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &623097459 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 623097458}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &623097460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623097459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &637878789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1098,7 +1732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -1108,6 +1742,114 @@ MonoBehaviour:
   lockedLines:
   - I need another clue first.
   flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &643324589
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4243
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 51.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -45.199997
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.66768557
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.4068103
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.62220645
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.03950309
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 36.328
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -97.508
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -34.256
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (16)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 643324591}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &643324590 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 643324589}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &643324591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643324590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: WrongSuitcase3
+  prompt: Inspect Suitcase
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - Of all the suitcases to not have anything useful...
+  - One as big as this one should definitely have had something useful!!
+  - Oh well...
+  requiredFlags:
+  - keybox-checked
+  requiredItems: []
+  lockedLines:
+  - This is an abandoned suitcase...
+  flagsToSet:
+  - suitcase-3-checked
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -1271,7 +2013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -1340,7 +2082,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 582516483}
   m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
 --- !u!64 &755477716
 MeshCollider:
@@ -1712,6 +2457,98 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 847830176}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &879535166
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.828
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.69726014
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7168183
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (18)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 879535168}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &879535167 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 879535166}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &879535168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879535167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &913104514 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2755687110061057822, guid: b114cf969ae9343b0959999632b3b536, type: 3}
@@ -2149,6 +2986,98 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1540381037975172270, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1001 &1007991935
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.828
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -44.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.999824
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.018760383
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 2.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (17)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1007991937}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &1007991936 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 1007991935}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1007991937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007991936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!64 &1119617687
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2198,6 +3127,98 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7235019653577718752, guid: ece9231394d7e6d4598e77e7e89870c9, type: 3}
   m_PrefabInstance: {fileID: 6901837745268838932}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1206704576
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 51.645
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.828
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.912
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.69726014
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7168183
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (13)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1206704578}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &1206704577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 1206704576}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1206704578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206704577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1291367952 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8819125670026614551, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
@@ -2594,7 +3615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -2701,17 +3722,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
-  eventId: EmptySuitcase2
-  prompt: Inspect
+  eventId: WrongSuitcase2
+  prompt: Inspect Suitcase
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
-  - This is an empty suitcase...
-  requiredFlags: []
+  - 'There seems to be something inside here '
+  - 'But it seems to feel like liquid. '
+  - Guess I'll keep looking...
+  requiredFlags:
+  - keybox-checked
   requiredItems: []
   lockedLines:
-  - I need another clue first.
-  flagsToSet: []
+  - This is an abandoned suitcase...
+  flagsToSet:
+  - suitcase-2-checked
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -2734,7 +3759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -3273,6 +4298,85 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1063162644372510061, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1 &1685106998
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1685107000}
+  - component: {fileID: 1685106999}
+  m_Layer: 0
+  m_Name: FlagGate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1685106999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685106998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcced362cb480439a964257418af22a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlagGate
+  target: {fileID: 0}
+  requiredFlags:
+  - keybox-checked
+  - suitcase-1-checked
+  - suitcase-2-checked
+  - suitcase-3-checked
+  - suitcase-4-checked
+  hideWhenEventComplete: 
+  eventId: 
+  flagsToSet: []
+  activateOnEvent: []
+  deactivateOnEvent: []
+  animator: {fileID: 0}
+  animatorTrigger: 
+  dialogue: {fileID: 5034947678729784802}
+  dialogueLines:
+  - I was unable to find the Room Key in all of those luggages...
+  - Where else could they be...?
+  - ...
+  - Unless...
+  onEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!4 &1685107000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685106998}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 37.85807, y: 3.14346, z: -45.3312}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1699009513 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8682193534517984918, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
@@ -3666,6 +4770,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1902159246
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 49.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -44.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.999824
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.018760383
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 2.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (12)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1902159248}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &1902159247 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 1902159246}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1902159248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902159247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1919457257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3744,7 +4940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -3790,6 +4986,98 @@ Transform:
   - {fileID: 1987415676}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1971783636
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.057
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -43.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5511585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.42707834
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.56661856
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.43905798
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -75.542
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 91.585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (20)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1971783638}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &1971783637 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 1971783636}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1971783638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971783637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: EmptySuitcase2
+  prompt: Inspect Luggage
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - This is an empty suitcase...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1973731423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3868,7 +5156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -4032,7 +5320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
   eventId: EmptySuitcase2
-  prompt: Inspect
+  prompt: Inspect Luggage
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
@@ -4042,6 +5330,113 @@ MonoBehaviour:
   lockedLines:
   - I need another clue first.
   flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1001 &2100851829
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.48735
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.48735
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.48735
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 37.423
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -38.302
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5924751
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8055888
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 107.334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (25)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2100851831}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &2100851830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 2100851829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2100851831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100851830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: WrongSuitcase4
+  prompt: Inspect Suitcase
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'Who lost their suitcase this far under the stairs? '
+  - Either way, I know that this isn't the one I'm looking for...
+  - I need to keep looking for the right luggage that has the key...
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - This is an abandoned suitcase...
+  flagsToSet:
+  - suitcase-4-checked
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -4132,8 +5527,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::mouse_Movement
   mouseLook: 0
-  mouseSens: 6
-  mouseLimit: 88
+  mouseSens: 50
+  mouseLimit: 200
   inventoryRef: {fileID: 0}
 --- !u!4 &2111702032
 Transform:
@@ -4248,6 +5643,114 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1408684727}
   m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1001 &2141819930
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6550587
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.997
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.893
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Suitecase (22)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2141819932}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &2141819931 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 2141819930}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2141819932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141819931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryInteractable
+  eventId: WrongSuitcase
+  prompt: Inspect Suitcase
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'I believe there''s something in here. '
+  - 'But I can''t seem to get it out. '
+  - I need to find another way under there...
+  requiredFlags:
+  - keybox-checked
+  requiredItems: []
+  lockedLines:
+  - This is an abandoned suitcase...
+  flagsToSet:
+  - suitcase-1-checked
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &5034947678729784802 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8785590212241318397, guid: b114cf969ae9343b0959999632b3b536, type: 3}
@@ -4527,7 +6030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: -0.0010822
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalScale.z
@@ -4563,7 +6066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.067
+      value: 1.07
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4588,8 +6091,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1153611825}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3572208180629392577, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8412140533052585022}
   m_SourcePrefab: {fileID: 100100000, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
+--- !u!1 &8412140533052585021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3572208180629392577, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
+  m_PrefabInstance: {fileID: 8412140533052585020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8412140533052585022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8412140533052585021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7904b692d50d4a1ba2b4ae53119d4c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocketPad
+  padID: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4611,16 +6135,31 @@ SceneRoots:
   - {fileID: 2120546768}
   - {fileID: 1377292043}
   - {fileID: 637878789}
+  - {fileID: 2141819930}
+  - {fileID: 276366542}
+  - {fileID: 623097458}
   - {fileID: 1919457257}
+  - {fileID: 2100851829}
   - {fileID: 2024697021}
   - {fileID: 727447473}
   - {fileID: 258697811}
   - {fileID: 1372287225}
+  - {fileID: 1902159246}
+  - {fileID: 1007991935}
+  - {fileID: 879535166}
+  - {fileID: 368004506}
+  - {fileID: 1971783636}
+  - {fileID: 595951266}
+  - {fileID: 1206704576}
+  - {fileID: 174935202}
+  - {fileID: 408539567}
+  - {fileID: 643324589}
   - {fileID: 1973731423}
   - {fileID: 563130503}
   - {fileID: 739745829}
   - {fileID: 382277357}
   - {fileID: 21459400}
+  - {fileID: 1685107000}
   - {fileID: 1874233728}
   - {fileID: 1544367175}
   - {fileID: 151463249}
