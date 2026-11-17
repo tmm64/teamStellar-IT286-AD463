@@ -2837,8 +2837,13 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
+<<<<<<< Updated upstream
   m_Color: {r: 0.9339623, g: 0.89259374, b: 0.7797704, a: 1}
   m_Intensity: 0.9
+=======
+  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Intensity: 0.8
+>>>>>>> Stashed changes
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -4432,11 +4437,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
       propertyPath: m_LocalPosition.y
+<<<<<<< Updated upstream
       value: 0.12
+=======
+      value: 0
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< Updated upstream
       value: -8
+=======
+      value: 0
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
       propertyPath: m_LocalRotation.w
