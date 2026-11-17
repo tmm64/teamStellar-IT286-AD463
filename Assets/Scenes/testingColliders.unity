@@ -4309,7 +4309,7 @@ GameObject:
   - component: {fileID: 1685107000}
   - component: {fileID: 1685106999}
   m_Layer: 0
-  m_Name: FlagGate
+  m_Name: After_Checking_All_Wrong_Luggages
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4335,9 +4335,11 @@ MonoBehaviour:
   - suitcase-3-checked
   - suitcase-4-checked
   hideWhenEventComplete: 
-  eventId: 
-  flagsToSet: []
-  activateOnEvent: []
+  eventId: luggages-checked
+  flagsToSet:
+  - luggages-checked
+  activateOnEvent:
+  - {fileID: 0}
   deactivateOnEvent: []
   animator: {fileID: 0}
   animatorTrigger: 
@@ -4454,7 +4456,7 @@ GameObject:
   - component: {fileID: 1773496541}
   - component: {fileID: 1773496540}
   m_Layer: 0
-  m_Name: EventSystem
+  m_Name: forDialougeTrig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5529,7 +5531,7 @@ MonoBehaviour:
   mouseLook: 0
   mouseSens: 50
   mouseLimit: 200
-  inventoryRef: {fileID: 0}
+  inventoryRef: {fileID: 1459254413}
 --- !u!4 &2111702032
 Transform:
   m_ObjectHideFlags: 0
