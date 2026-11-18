@@ -87,7 +87,7 @@ public class Chronolocket : MonoBehaviour
             return false;
         }
         
-        LocketPad[] allPads = FindObjectsOfType<LocketPad>();
+        LocketPad[] allPads = FindObjectsByType<LocketPad>();
         foreach (LocketPad pad in allPads)
         {
             if (pad.GetPadID() == activatedPadID)
@@ -185,7 +185,7 @@ public class Chronolocket : MonoBehaviour
         }
         
         Debug.Log($"[REPOSITION] Searching for LocketPad with ID: {activatedPadID}");
-        LocketPad[] allPads = FindObjectsOfType<LocketPad>();
+        LocketPad[] allPads = FindObjectsByType<LocketPad>();
         Debug.Log($"[REPOSITION] Found {allPads.Length} LocketPad components in scene");
         
         foreach (LocketPad pad in allPads)

@@ -13,14 +13,14 @@ public class mouse_Movement : MonoBehaviour
     [SerializeField] private float mouseLook = 0.0f;
     [SerializeField] private float mouseSens = 8.0f;
     [SerializeField] private float mouseLimit = 88.0f;
-
+    public Inventory inventoryRef; //This gets populated at runtime !!!
     private Camera mainCamera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         mainCamera = GetComponentInChildren<Camera>();
-
+        inventoryRef = FindAnyObjectByType<Inventory>();
         LockCursor();
     }
 
@@ -49,6 +49,12 @@ public class mouse_Movement : MonoBehaviour
 
         if (mouse != null && mouse.leftButton.wasPressedThisFrame)
         {
+            if (inventoryRef.menuOpened)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                return;
+            }
             LockCursor();
         }
 
@@ -63,6 +69,7 @@ public class mouse_Movement : MonoBehaviour
     // Lock the cursor to the center of the screen and make it invisible
     private void LockCursor()
     {
+        
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
