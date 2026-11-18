@@ -25,6 +25,8 @@ public class Inventory : MonoBehaviour
     public GameObject inventoryInspectPanel;
     public GameObject InspectBackButton;
     public GameObject[] InventoryCanvas;
+    private bool slotChosen;
+  
 
 
     void Start()
@@ -32,6 +34,7 @@ public class Inventory : MonoBehaviour
         inputInventory = InputSystem.actions.FindAction("Inventory");
         inventoryMenu.SetActive(false);
         menuOpened = false;
+        slotChosen = false;
         Database.Instance.inventoryUpdate += UpdateSlots;
         UpdateSlots();
         Debug.Log("UI set");
@@ -107,6 +110,7 @@ public class Inventory : MonoBehaviour
      */
     public void InspectItem()
     {
+        if (slotChosen == false) return;
         inventoryMenu.SetActive(false);
         Debug.Log("Inventory menu set to false");
         inventoryInspectPanel.SetActive(true);
@@ -120,11 +124,13 @@ public class Inventory : MonoBehaviour
         {
             inventoryInspectPanel.SetActive(false);
             inventoryMenu.SetActive(true);
+            slotChosen = false;
         }
     }
 
     private void OnSlotSelected(Item item)
     {
+        slotChosen = true;
         SetUISelected(item);
     }
 

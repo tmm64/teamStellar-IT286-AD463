@@ -514,7 +514,7 @@ RectTransform:
   m_GameObject: {fileID: 3735915874789268396}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75663286, y: 1.9075314, z: 2.5693424}
+  m_LocalScale: {x: 0.6383951, y: 1.6094446, z: 2.1678355}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6266870544593278667}
@@ -524,7 +524,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1008, y: -547}
+  m_AnchoredPosition: {x: 1008, y: -451}
   m_SizeDelta: {x: 990, y: 510}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5009672730969202217
@@ -798,10 +798,10 @@ MonoBehaviour:
   inventoryInspectPanel: {fileID: 3735915874789268396}
   InspectBackButton: {fileID: 1610407349457915021}
   InventoryCanvas:
-  - {fileID: 7037881705984195290}
   - {fileID: 1610407349457915021}
   - {fileID: 8877764616867881431}
   - {fileID: 4221400147537980672}
+  - {fileID: 7037881705984195290}
 --- !u!1 &7037881705984195290
 GameObject:
   m_ObjectHideFlags: 0
