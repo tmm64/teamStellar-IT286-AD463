@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4fdfd3a4ba72a4a4385bd17dbef66150, type: 3}
       propertyPath: m_Name
-      value: PF_Turtle
+      value: OUTDATED turtle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
