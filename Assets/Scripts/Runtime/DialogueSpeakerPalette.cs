@@ -9,8 +9,10 @@ public class DialogueSpeaker
     public Color textColor = Color.white;
 }
 
-// Maps speaker IDs to dialogue text colors. Lines with a blank speaker ID use the DialogueUI's default color.
-public class DialogueSpeakerPalette : MonoBehaviour
+// Shared asset that maps speaker IDs to dialogue text colors. Create it with Assets > Create > Dialogue > Speaker Palette,
+// then assign it to each DialogueUI. Lines with a blank speaker ID use the DialogueUI's default color.
+[CreateAssetMenu(fileName = "DialogueSpeakerPalette", menuName = "Dialogue/Speaker Palette")]
+public class DialogueSpeakerPalette : ScriptableObject
 {
     public DialogueSpeaker[] speakers;
 
