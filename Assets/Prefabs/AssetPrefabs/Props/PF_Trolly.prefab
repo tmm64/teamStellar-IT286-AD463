@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
       propertyPath: m_Name
-      value: Trolly
+      value: PF_Trolly
       objectReference: {fileID: 0}
     - target: {fileID: 1784747260517925682, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
       propertyPath: m_Name
