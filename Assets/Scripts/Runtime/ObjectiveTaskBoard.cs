@@ -1,0 +1,315 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+[Serializable]
+public class ObjectiveTask
+{
+    [Tooltip("Unique within its objective.")]
+    public string taskId;
+    [TextArea(1, 3)] public string text;
+    [Tooltip("Optional: the task only appears once this flag is set. Leave empty to show as soon as the objective starts.")]
+    public string unlockFlag;
+    [Tooltip("Optional: once this flag is set the task is checked off, struck through, greyed out and hidden after a delay.")]
+    public string completeFlag;
+}
+
+[Serializable]
+public class Objective
+{
+    [Tooltip("Unique ID for this objective (e.g. tutorial, level2). Used as the completion record ID.")]
+    public string objectiveId;
+    [Tooltip("Shown next to 'Current Lead :'.")]
+    public string leadText;
+    [Tooltip("Flags that must all be set before this objective becomes active. Leave empty for the starting objective.")]
+    public string[] requiredFlags;
+    [Tooltip("Flag set when every unlocked task in this objective is complete. Use it as a required flag on the next objective.")]
+    public string completionFlag;
+    public ObjectiveTask[] tasks;
+}
+
+// Drives the tasksCurrent HUD for the active objective.
+public class ObjectiveTaskBoard : MonoBehaviour
+{
+    [Header("Objectives")]
+    public Objective[] objectives;
+
+    [Header("References")]
+    [Tooltip("Parent for the task rows. Created automatically under this object if left empty.")]
+    public RectTransform objectiveParent;
+    [Tooltip("Text area next to 'Current Lead :' in questCurrent.")]
+    public TMP_Text leadText;
+    public Sprite markUnfinishedSprite;
+    public Sprite markFinishedSprite;
+    [Tooltip("Optional: font for task rows. Leave empty to use the TMP default.")]
+    public TMP_FontAsset taskFont;
+
+    [Header("Display")]
+    [Min(1)] public int maxVisibleTasks = 3;
+    [Tooltip("Seconds a completed (struck-out) task stays on screen before it is hidden.")]
+    public float hideCompletedAfterSeconds = 120f;
+    public float fontSize = 30f;
+    public Color activeColor = Color.white;
+    public Color completedColor = new Color(0.5f, 0.5f, 0.5f, 1f);
+    public float rowHeight = 40f;
+    public float iconSize = 25f;
+
+    [Header("Input")]
+    [Tooltip("Action in InputSystem_Actions that expands or collapses the full task list (bound to Q).")]
+    public string toggleActionName = "ToggleTasks";
+
+    private FlagTracker tracker;
+    private InputAction toggleAction;
+    private bool showAll;
+    private bool built;
+    private string builtObjectiveId;
+    private bool refreshing;
+    private float nextRefresh;
+    private readonly List<TaskRow> rows = new List<TaskRow>();
+    private readonly Dictionary<string, float> completedAt = new Dictionary<string, float>();
+
+    private class TaskRow
+    {
+        public ObjectiveTask task;
+        public GameObject root;
+        public Image icon;
+        public TMP_Text label;
+        public FontStyles baseStyle;
+        public bool unlocked;
+        public bool completed;
+        public bool expired;
+        public bool styledCompleted;
+    }
+
+    private void OnEnable()
+    {
+        tracker = FlagTracker.Current;
+        tracker.Changed += Refresh;
+
+        toggleAction = InputSystem.actions.FindAction(toggleActionName);
+        if (toggleAction == null)
+            Debug.LogError($"ObjectiveTaskBoard: no '{toggleActionName}' action found in InputSystem_Actions.", this);
+
+        if (objectiveParent == null) objectiveParent = CreateObjectiveParent();
+        EnsureLayout();
+        built = false;
+        Refresh();
+    }
+
+    private void OnDisable()
+    {
+        if (tracker == null) return;
+        tracker.Changed -= Refresh;
+    }
+
+    private void Update()
+    {
+        if (toggleAction != null && toggleAction.WasPressedThisFrame())
+        {
+            showAll = !showAll;
+            Refresh();
+        }
+
+        // Re-check at a low rate so struck-out tasks expire on time.
+        if (Time.unscaledTime >= nextRefresh)
+        {
+            nextRefresh = Time.unscaledTime + 0.25f;
+            Refresh();
+        }
+    }
+
+    private void Rebuild(Objective objective)
+    {
+        foreach (TaskRow row in rows)
+            if (row.root != null) Destroy(row.root);
+        rows.Clear();
+        completedAt.Clear();
+        showAll = false;
+
+        built = true;
+        builtObjectiveId = objective != null ? objective.objectiveId : null;
+        if (leadText != null) leadText.text = objective != null ? objective.leadText : string.Empty;
+
+        if (objective != null && objective.tasks != null)
+            foreach (ObjectiveTask task in objective.tasks)
+                if (task != null) rows.Add(CreateRow(task));
+    }
+
+    // Objectives are checked in list order. The first one whose required flags are set and that is not yet complete is active.
+    private Objective FindActiveObjective()
+    {
+        if (objectives == null) return null;
+        foreach (Objective objective in objectives)
+        {
+            if (objective == null || string.IsNullOrWhiteSpace(objective.objectiveId)) continue;
+            if (tracker.IsComplete(CompletionId(objective))) continue;
+            if (tracker.HasAll(objective.requiredFlags)) return objective;
+        }
+        return null;
+    }
+
+    private static string CompletionId(Objective objective) => "objective:" + objective.objectiveId;
+
+    // Complete when at least one task is unlocked and every unlocked task has its completeFlag set.
+    private bool IsObjectiveDone(Objective objective)
+    {
+        int unlocked = 0;
+        foreach (ObjectiveTask task in objective.tasks ?? Array.Empty<ObjectiveTask>())
+        {
+            if (task == null || !IsUnlocked(task)) continue;
+            unlocked++;
+            if (!IsCompleteTask(task)) return false;
+        }
+        return unlocked > 0;
+    }
+
+    private bool IsUnlocked(ObjectiveTask task) =>
+        string.IsNullOrWhiteSpace(task.unlockFlag) || tracker.HasFlag(task.unlockFlag);
+
+    private bool IsCompleteTask(ObjectiveTask task) =>
+        !string.IsNullOrWhiteSpace(task.completeFlag) && tracker.HasFlag(task.completeFlag);
+
+    private void Refresh()
+    {
+        if (tracker == null || refreshing) return;
+        refreshing = true;
+        try
+        {
+            // Completing an objective fires Changed, which is ignored while refreshing, so loop until stable.
+            while (true)
+            {
+                Objective active = FindActiveObjective();
+                string activeId = active != null ? active.objectiveId : null;
+                if (!built || builtObjectiveId != activeId) Rebuild(active);
+
+                if (active == null || !IsObjectiveDone(active)) break;
+                tracker.Complete(CompletionId(active), new[] { active.completionFlag });
+            }
+
+            UpdateRows();
+        }
+        finally
+        {
+            refreshing = false;
+        }
+    }
+
+    private void UpdateRows()
+    {
+        float now = Time.unscaledTime;
+
+        foreach (TaskRow row in rows)
+        {
+            row.unlocked = string.IsNullOrWhiteSpace(row.task.unlockFlag) || tracker.HasFlag(row.task.unlockFlag);
+            row.completed = !string.IsNullOrWhiteSpace(row.task.completeFlag) && tracker.HasFlag(row.task.completeFlag);
+
+            string key = row.task.taskId;
+            if (row.completed && !completedAt.ContainsKey(key)) completedAt[key] = now;
+            row.expired = row.completed && now - completedAt[key] >= hideCompletedAfterSeconds;
+        }
+
+        List<TaskRow> shown = new List<TaskRow>();
+        if (showAll)
+        {
+            // Q shows every unlocked task in this objective, including ones already hidden.
+            foreach (TaskRow row in rows)
+                if (row.unlocked) shown.Add(row);
+        }
+        else
+        {
+            // Unfinished tasks take priority over recently completed ones; list order breaks ties.
+            foreach (TaskRow row in rows)
+                if (row.unlocked && !row.completed) shown.Add(row);
+            foreach (TaskRow row in rows)
+                if (row.unlocked && row.completed && !row.expired) shown.Add(row);
+            if (shown.Count > maxVisibleTasks)
+                shown.RemoveRange(maxVisibleTasks, shown.Count - maxVisibleTasks);
+        }
+
+        foreach (TaskRow row in rows)
+        {
+            if (row.completed != row.styledCompleted) ApplyStyle(row);
+            row.root.SetActive(shown.Contains(row));
+        }
+
+        foreach (TaskRow row in shown)
+            row.root.transform.SetAsLastSibling();
+    }
+
+    private TaskRow CreateRow(ObjectiveTask task)
+    {
+        GameObject rootObj = new GameObject("Task_" + task.taskId, typeof(RectTransform), typeof(LayoutElement));
+        rootObj.transform.SetParent(objectiveParent, false);
+        rootObj.GetComponent<LayoutElement>().preferredHeight = rowHeight;
+
+        Image icon = new GameObject("Mark", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        icon.transform.SetParent(rootObj.transform, false);
+        icon.preserveAspect = true;
+        RectTransform iconRect = icon.rectTransform;
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+        iconRect.pivot = new Vector2(0f, 0.5f);
+        iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+        iconRect.anchoredPosition = Vector2.zero;
+
+        TextMeshProUGUI label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI))
+            .GetComponent<TextMeshProUGUI>();
+        label.transform.SetParent(rootObj.transform, false);
+        RectTransform labelRect = label.rectTransform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = new Vector2(iconSize + 10f, 0f);
+        labelRect.offsetMax = Vector2.zero;
+        if (taskFont != null) label.font = taskFont;
+        label.fontSize = fontSize;
+        label.alignment = TextAlignmentOptions.Left;
+        label.text = task.text;
+
+        TaskRow row = new TaskRow
+        {
+            task = task,
+            root = rootObj,
+            icon = icon,
+            label = label,
+            baseStyle = label.fontStyle,
+        };
+        ApplyStyle(row);
+        rootObj.SetActive(false);
+        return row;
+    }
+
+    private void ApplyStyle(TaskRow row)
+    {
+        row.styledCompleted = row.completed;
+        row.icon.sprite = row.completed ? markFinishedSprite : markUnfinishedSprite;
+        row.icon.enabled = row.icon.sprite != null;
+        row.label.color = row.completed ? completedColor : activeColor;
+        row.label.fontStyle = row.completed ? row.baseStyle | FontStyles.Strikethrough : row.baseStyle;
+    }
+
+    private RectTransform CreateObjectiveParent()
+    {
+        GameObject go = new GameObject("ObjectiveParent", typeof(RectTransform));
+        go.transform.SetParent(transform, false);
+        RectTransform rect = (RectTransform)go.transform;
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -60f);
+        rect.sizeDelta = new Vector2(0f, 200f);
+        return rect;
+    }
+
+    private void EnsureLayout()
+    {
+        VerticalLayoutGroup layout = objectiveParent.GetComponent<VerticalLayoutGroup>();
+        if (layout == null) layout = objectiveParent.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+        layout.spacing = 5f;
+    }
+}

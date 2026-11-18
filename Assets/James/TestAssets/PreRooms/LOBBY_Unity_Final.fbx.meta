@@ -1,0 +1,336 @@
+fileFormatVersion: 2
+guid: 892bd9523cdad5d45a9109adbf126268
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_Entrance
+    second: {fileID: 2100000, guid: 409ae5e576e25c64ba479245c6e50a7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_Wall
+    second: {fileID: 2100000, guid: d350ba4550dab1d4fb56703f910fd2ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Big_railings
+    second: {fileID: 2100000, guid: 6b760cd39b3f2c1499303c2836f1248f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ElevatorDoor
+    second: {fileID: 2100000, guid: a52c0ba44e62d2e4b9f551e5fd399512, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ElevatorWall
+    second: {fileID: 2100000, guid: b0131543da156114ab45c33329ff92be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Elevator_InnerWall
+    second: {fileID: 2100000, guid: 669c7e1890dfa4740b028c595336a6e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Elevator_Sign_Button
+    second: {fileID: 2100000, guid: e0f3b2e93bfd51748a69f760060d50f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_Ceiling
+    second: {fileID: 2100000, guid: c43b9de66e997bc4286b910044782d05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_Center_floor
+    second: {fileID: 2100000, guid: 15b530401a14b3743b0d9b60196f5580, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_FLoor
+    second: {fileID: 2100000, guid: 67ee18222daebbf49b99636780c7591b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_columns
+    second: {fileID: 2100000, guid: 3567e55124d59f44492ad8e262094436, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_under
+    second: {fileID: 2100000, guid: ab33c80b168796245ac41a239d2bddd4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Ceiling
+    second: {fileID: 2100000, guid: a18b517dc66e13b4389b5a02d549e0d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Floor
+    second: {fileID: 2100000, guid: c69cb41bad832b74f957ab17b0fe0d98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Wall1
+    second: {fileID: 2100000, guid: 6a144a046c82f414a96a6b2a8e2a9d64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Wall2
+    second: {fileID: 2100000, guid: 3fb508ccc7a8e9947a219703fcf59d1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Wall3
+    second: {fileID: 2100000, guid: de868d355bc02584cb23c2baeac864bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_Wall4
+    second: {fileID: 2100000, guid: 6410da8f66373124a92a0247e526a259, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge2_lowerWall
+    second: {fileID: 2100000, guid: f936652eb5906b6488c1cbfb8f4dd957, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoungeCeiling
+    second: {fileID: 2100000, guid: dfbdf6cef494a4c43a73ad901228d24a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoungeFloor
+    second: {fileID: 2100000, guid: b8f32ae78d352174ea695c64b113938d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoungeWall1
+    second: {fileID: 2100000, guid: 6280ee77b4cefe34d9b39419fb2c6d95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoungeWall2
+    second: {fileID: 2100000, guid: 1728565ce1a67b04aa0fad3417491a3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoungeWall3
+    second: {fileID: 2100000, guid: d908e122253782f41b4dda2c8c46d33f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge_LowerWall
+    second: {fileID: 2100000, guid: ece243ec1c7450e43965da72e81ab421, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge_Stairs
+    second: {fileID: 2100000, guid: bd37ab5a3bf38a941bd56144a7c7cc7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lounge_Wall4
+    second: {fileID: 2100000, guid: 414c2c62d5dee3d47abdc45130ab7650, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RevolvingDoor_Doors
+    second: {fileID: 2100000, guid: 36482f6bdf59f1e40bbb7d1738d1f46b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RevolvingDoor_Frame
+    second: {fileID: 2100000, guid: 1f8ee9bc01b2b4442a13a52396a8edb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RevolvingDoor_Glass1
+    second: {fileID: 2100000, guid: 1c2a39a392744944db927356ba09bca8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stair_Railing
+    second: {fileID: 2100000, guid: bc778e88cdc93e44da3b9f112d7d3dc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VestibuleLeft_wall
+    second: {fileID: 2100000, guid: 100c7a7eec5d0a64a8ef0ca7b22d7ce4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VestibuleRight_wall
+    second: {fileID: 2100000, guid: 9769fb2a1438c3240bfd14b035ec9066, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_BackWall
+    second: {fileID: 2100000, guid: c360f06d20947914fa5abd1063776c9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Ceiling
+    second: {fileID: 2100000, guid: 820f5085a23400d43a37511d3cfa9ec8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Design
+    second: {fileID: 2100000, guid: 8598506ace0e2384fa0051b39c8ed0c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Door
+    second: {fileID: 2100000, guid: 02becdf1fdbece94488adbf0134c6eee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Floor
+    second: {fileID: 2100000, guid: 4f481bd07feba794584ca491cda4597d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Lighting
+    second: {fileID: 2100000, guid: cdddd5a3a951a5c4a93c31984e9b2c28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Lighting1
+    second: {fileID: 2100000, guid: f31f77e28e2a0c3449484e14a5030ffb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_Stairs
+    second: {fileID: 2100000, guid: 51f43d76fcee8fa4e9f953ec1901b5a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vestibule_lowerWall
+    second: {fileID: 2100000, guid: b36e02616d0e371468c437a75190355e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: medium_railing
+    second: {fileID: 2100000, guid: 7b0411be9e041f24aa94cef032319cdb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: small_railing
+    second: {fileID: 2100000, guid: 2ec09a59eae902b458e703b31ab1d8b9, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
