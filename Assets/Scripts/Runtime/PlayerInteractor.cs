@@ -51,7 +51,7 @@ using UnityEngine.InputSystem;
                 target = hit.collider.GetComponentInParent<StoryInteractable>();
 
             if (target == null || !target.CanInteract) { SetPrompt(""); return; }
-            SetPrompt(controlLabel + " — " + target.prompt);
+            SetPrompt(controlLabel + " — " + target.CurrentPrompt);
 
             if (interact.WasPressedThisFrame()) target.Interact(dialogue);
         }

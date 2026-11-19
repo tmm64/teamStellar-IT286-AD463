@@ -13,17 +13,28 @@ including pausing player controls while reading. */
         public GameObject panel;
         public TMP_Text bodyText;
         public Inventory inventory;
+        [Tooltip("Optional: assign a DialogueSpeakerPalette, or leave empty to use the one in the scene.")]
+        public DialogueSpeakerPalette speakers;
         [Tooltip("Player movement, mouse look, and Chronolocket components. Do not include this component or the interactor.")]
         public Behaviour[] pauseWhileReading;
         public bool IsOpen { get; private set; }
         private string[] lines;
+        private string[] speakerIds;
         private int lineIndex;
+        private Color defaultColor;
         private Action<bool> finished;
         private readonly List<Behaviour> paused = new List<Behaviour>();
 
-        private void Awake() { if (panel != null) panel.SetActive(false); }
+        private void Awake()
+        {
+            if (panel != null) panel.SetActive(false);
+            if (bodyText != null) defaultColor = bodyText.color;
+            if (speakers == null) speakers = FindObjectOfType<DialogueSpeakerPalette>();
+        }
 
-        public bool Show(string[] text, Action<bool> onFinished)
+        public bool Show(string[] text, Action<bool> onFinished) => Show(text, null, onFinished);
+
+        public bool Show(string[] text, string[] speakerIdPerLine, Action<bool> onFinished)
         {
             if (IsOpen || !isActiveAndEnabled) return false;
             if (panel == null || bodyText == null || panel == gameObject || transform.IsChildOf(panel.transform))
@@ -33,6 +44,7 @@ including pausing player controls while reading. */
             }
 
             lines = text != null && text.Length > 0 ? text : new[] { "..." };
+            speakerIds = speakerIdPerLine;
             lineIndex = 0;
             finished = onFinished;
             IsOpen = true;
@@ -40,8 +52,26 @@ including pausing player controls while reading. */
                 foreach (Behaviour behaviour in pauseWhileReading) Pause(behaviour);
             Pause(inventory);
             panel.SetActive(true);
-            bodyText.text = lines[0];
+            ShowLine(0);
             return true;
+        }
+
+        private void ShowLine(int index)
+        {
+            bodyText.text = lines[index];
+            string speakerId = null;
+            if (speakerIds != null && speakerIds.Length == 1) speakerId = speakerIds[0];
+            else if (speakerIds != null && index < speakerIds.Length) speakerId = speakerIds[index];
+            bodyText.color = ColorFor(speakerId);
+        }
+
+        private Color ColorFor(string speakerId)
+        {
+            if (string.IsNullOrWhiteSpace(speakerId)) return defaultColor;
+            if (speakers != null && speakers.TryGetColor(speakerId, out Color color)) return color;
+
+            Debug.LogWarning($"DialogueUI: no speaker with ID '{speakerId}' in the DialogueSpeakerPalette. Using the default color.", this);
+            return defaultColor;
         }
 
         private void Pause(Behaviour behaviour)
@@ -54,7 +84,7 @@ including pausing player controls while reading. */
         public void Advance()
         {
             if (!IsOpen) return;
-            if (++lineIndex < lines.Length) bodyText.text = lines[lineIndex];
+            if (++lineIndex < lines.Length) ShowLine(lineIndex);
             else Finish(true);
         }
 

@@ -28,6 +28,8 @@ using UnityEngine.Events;
         [Tooltip("Optional: assign a DialogueUI, or leave empty to use the one in the scene.")]
         public DialogueUI dialogue;
         [TextArea(2, 6)] public string[] dialogueLines;
+        [Tooltip("Optional: speaker ID for each line above, in the same order. A single ID applies to every line. Blank uses the default text color. IDs come from a DialogueSpeakerPalette.")]
+        public string[] dialogueSpeakerIds;
         [Tooltip("Extra actions to run when the event fires, such as sounds or other scripts.")]
         public UnityEvent onEvent = new UnityEvent();
 
@@ -49,7 +51,7 @@ using UnityEngine.Events;
         {
             if (!dialoguePending || dialogue == null || dialogue.IsOpen) return;
             dialoguePending = false;
-            dialogue.Show(dialogueLines, null);
+            dialogue.Show(dialogueLines, dialogueSpeakerIds, null);
         }
 
         private void Refresh()
@@ -106,7 +108,7 @@ using UnityEngine.Events;
 
             // If another dialogue is open, show these lines once it closes.
             if (dialogue.IsOpen) dialoguePending = true;
-            else dialogue.Show(dialogueLines, null);
+            else dialogue.Show(dialogueLines, dialogueSpeakerIds, null);
         }
     }
 
