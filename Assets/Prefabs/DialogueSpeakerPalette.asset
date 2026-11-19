@@ -19,3 +19,5 @@ MonoBehaviour:
     textColor: {r: 0.4196079, g: 0.5568628, b: 0.1372549, a: 1}
   - id: Objective
     textColor: {r: 1, g: 0, b: 0, a: 1}
+  - id: Chronolocket
+    textColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
