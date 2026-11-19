@@ -71,7 +71,11 @@ public class Database : MonoBehaviour
     public static Item RemoveItemByID(int ID)
     {
         Item item = GetItemByID(ID);
-        if (item != null) Instance.items.playerItems.Remove(item);
+        if (item != null)
+        {
+            Instance.items.playerItems.Remove(item);
+            Instance.inventoryUpdate?.Invoke();
+        }
         return item;
     }
 
