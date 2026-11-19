@@ -61,7 +61,6 @@ public class TurtleAnimationController : MonoBehaviour
             if (hit.collider.transform.IsChildOf(transform) &&
                 interact.WasPressedThisFrame())
             {
-                Debug.Log("Turtle talked to!");
 
                 talkedTo = true;
 
@@ -79,7 +78,6 @@ public class TurtleAnimationController : MonoBehaviour
 
         if (Random.value <= smokeChance)
         {
-            Debug.Log("Turtle smoking!");
             animator.SetTrigger("Smoke");
         }
 
