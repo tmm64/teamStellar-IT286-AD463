@@ -287,7 +287,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
             root = rootObj,
             icon = icon,
             label = label,
-            //baseStyle = label.fontStyle,
+            baseStyle = label.fontStyle,
         };
         ApplyStyle(row);
         rootObj.SetActive(false);
@@ -300,7 +300,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
         row.icon.sprite = row.completed ? markFinishedSprite : markUnfinishedSprite;
         row.icon.enabled = row.icon.sprite != null;
         row.label.color = row.completed ? completedColor : activeColor;
-        //row.label.fontStyle = row.completed ? row.baseStyle | FontStyles.Strikethrough : row.baseStyle;
+        row.label.fontStyle = row.completed ? row.baseStyle | FontStyles.Strikethrough : row.baseStyle;
     }
 
     private RectTransform CreateObjectiveParent()
