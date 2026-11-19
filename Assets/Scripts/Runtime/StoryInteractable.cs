@@ -16,6 +16,8 @@ using UnityEngine.Events;
         [TextArea(2, 6)] public string[] dialogueLines;
         [Tooltip("Optional: speaker ID for each line above, in the same order. A single ID applies to every line.")]
         public string[] dialogueSpeakerIds;
+        [Tooltip("Runs the completion actions without showing any dialogue box.")]
+        public bool silent;
         [Tooltip("Flags that must all be set before this event can run.")]
         public string[] requiredFlags;
         public Item[] requiredItems;
@@ -34,6 +36,8 @@ using UnityEngine.Events;
         [TextArea(2, 6)] public string[] dialogueLines;
         [Tooltip("Optional: speaker ID for each line above, in the same order. A single ID applies to every line. Blank uses the default text color. IDs come from a DialogueSpeakerPalette.")]
         public string[] dialogueSpeakerIds;
+        [Tooltip("Runs the completion actions without showing any dialogue box.")]
+        public bool silent;
         public string[] requiredFlags;
         public Item[] requiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
@@ -84,6 +88,7 @@ using UnityEngine.Events;
                     onceOnly = onceOnly,
                     dialogueLines = dialogueLines,
                     dialogueSpeakerIds = dialogueSpeakerIds,
+                    silent = silent,
                     requiredFlags = requiredFlags,
                     requiredItems = requiredItems,
                     flagsToSet = flagsToSet,
@@ -174,6 +179,11 @@ using UnityEngine.Events;
                 Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);
                 return false;
             }
+            if (e.silent)
+            {
+                CompleteEvent(e);
+                return true;
+            }
             busy = true;
             activeEvent = e;
             if (dialogue.Show(e.dialogueLines, e.dialogueSpeakerIds, FinishReading)) return true;
@@ -188,7 +198,13 @@ using UnityEngine.Events;
             busy = false;
             StoryEvent e = activeEvent;
             activeEvent = null;
-            if (e == null || !readToEnd || !isActiveAndEnabled || !RequirementsMet(e)) return;
+            if (e == null || !readToEnd) return;
+            CompleteEvent(e);
+        }
+
+        private void CompleteEvent(StoryEvent e)
+        {
+            if (!isActiveAndEnabled || !RequirementsMet(e)) return;
             if (e.itemToCollect != null && !Database.TryAddItem(e.itemToCollect)) return;
             // Record progress before callbacks, so the same event cannot award twice.
             FlagTracker.Current.Complete(e.eventId, e.flagsToSet);
