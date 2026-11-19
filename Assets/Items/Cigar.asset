@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: Cigar
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Cigar
+  itemDescription: 'A cigar given by Salvatore. It can be used to fix the clock. It looks exactly like the ones from the room. Weird. '
+  itemID: 5
+  itemSprite: {fileID: 387361347757754812, guid: 755602fa01770db4ab8b9d3c1493441b, type: 3}

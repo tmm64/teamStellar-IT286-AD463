@@ -43,7 +43,9 @@ public class ComboLockPuzzle : MonoBehaviour
     private player_Movement _PlayerMovement;
     private mouse_Movement _MouseMovement;
     private player_Interact _PlayerInteract;
+    private PlayerInteractor _PlayerInteractor;
     private Inventory _Inventory;
+    private bool _Solved = false;
     private InputAction _interactInput;
     private InputAction _moveInput;
     
@@ -72,6 +74,7 @@ public class ComboLockPuzzle : MonoBehaviour
         _PlayerMovement = _PlayerTransform.GetComponent<player_Movement>();
         _MouseMovement = _PlayerTransform.GetComponentInChildren<mouse_Movement>();
         _PlayerInteract = _PlayerTransform.GetComponent<player_Interact>();
+        _PlayerInteractor = _PlayerTransform.GetComponentInChildren<PlayerInteractor>(true);
         _Inventory = FindObjectOfType<Inventory>();
         
         // Find DialogueUI if not assigned
@@ -94,6 +97,14 @@ public class ComboLockPuzzle : MonoBehaviour
     {
         if (!_IsPuzzleActive)
             return;
+
+        // PlayerInteractor is disabled during the puzzle, so F must also close dialogue here
+        if (_DialogueUI != null && _DialogueUI.IsOpen)
+        {
+            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+                _DialogueUI.Advance();
+            return;
+        }
 
         // Check for submit code input (F key) - but only if not already processing a submit
         if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame && !_IsSubmitInProgress)
@@ -316,7 +327,7 @@ public class ComboLockPuzzle : MonoBehaviour
 
     public void StartPuzzle()
     {
-        if (_IsPuzzleActive)
+        if (_IsPuzzleActive || IsSolved())
             return;
 
         _IsPuzzleActive = true;
@@ -378,15 +389,25 @@ public class ComboLockPuzzle : MonoBehaviour
         SolvePuzzle();
     }
 
+    private bool IsSolved()
+    {
+        return _Solved || (!string.IsNullOrWhiteSpace(_SolvedFlagName) && FlagTracker.Current.HasFlag(_SolvedFlagName));
+    }
+
     private void SolvePuzzle()
     {
         _IsPuzzleActive = false;
+        _Solved = true;
         
         // Switch cameras back to main
         if (_VirtualCamera != null)
             _VirtualCamera.gameObject.SetActive(false);
         if (_MainCamera != null)
             _MainCamera.gameObject.SetActive(true);
+        
+        // Hide the puzzle face now that it is solved
+        if (_LockPuzzle != null)
+            _LockPuzzle.SetActive(false);
         
         // Restore player controls
         RestorePlayerControls();
@@ -410,6 +431,8 @@ public class ComboLockPuzzle : MonoBehaviour
             _PlayerMovement.enabled = false;
         if (_PlayerInteract != null)
             _PlayerInteract.enabled = false;
+        if (_PlayerInteractor != null)
+            _PlayerInteractor.enabled = false;
         if (_MouseMovement != null)
             _MouseMovement.enabled = false;
         if (_Inventory != null)
@@ -427,6 +450,8 @@ public class ComboLockPuzzle : MonoBehaviour
             _PlayerMovement.enabled = true;
         if (_PlayerInteract != null)
             _PlayerInteract.enabled = true;
+        if (_PlayerInteractor != null)
+            _PlayerInteractor.enabled = true;
         if (_MouseMovement != null)
             _MouseMovement.enabled = true;
         if (_Inventory != null)

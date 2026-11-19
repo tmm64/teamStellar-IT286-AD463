@@ -166,12 +166,8 @@ using UnityEngine.Events;
             }
 
             Gramophone gramophone = GetComponent<Gramophone>();
-            if (gramophone != null)
-            {
+            if (gramophone != null && gramophone.gramophoneSpeaker != null)
                 gramophone.gramophoneSpeaker.PlayOneShot(gramophone.gramophoneMusic, gramophone.volume);
-                Debug.Log("WEE WOOO WEE WOO*gramaphone sounds*");
-                return true;
-            }
 
             if (locked) return dialogue.Show(lockedLines, null);
             if (e.itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
