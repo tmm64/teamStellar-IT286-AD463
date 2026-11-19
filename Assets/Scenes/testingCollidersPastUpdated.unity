@@ -8210,7 +8210,7 @@ MonoBehaviour:
   deactivateOnEvent: []
   animator: {fileID: 0}
   animatorTrigger: 
-  dialogue: {fileID: 0}
+  dialogue: {fileID: 5034947678729784802}
   dialogueLines:
   - '''Guess I need to find my way into the ballroom somehow...'''
   - '''The doors were closed from this time, but maybe a ChronoPad opened up...'''
