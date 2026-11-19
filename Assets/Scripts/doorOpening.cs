@@ -16,7 +16,7 @@ public class doorOpening : MonoBehaviour
     void Start()
     {
         closedRotation = transform.rotation;
-        openRotation = Quaternion.Euler(transform.eulerAngles + new Vector3(0, 90, 0));
+        openRotation = closedRotation * Quaternion.Euler(0, openAngle, 0);
     }
 
     // Update is called once per frame
@@ -24,7 +24,6 @@ public class doorOpening : MonoBehaviour
     {
        Quaternion target = isOpen ? openRotation : closedRotation;
         transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * openSpeed);
-
     }
     public void Open() => isOpen = true;
     public void Close() => isOpen = false;

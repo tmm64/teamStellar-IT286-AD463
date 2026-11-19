@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PeterTestScene2.unity
     guid: 23f51fb8f63574dea8d76d81e0d3423f
+  - enabled: 1
+    path: Assets/Scenes/testingCollidersPastUpdated.unity
+    guid: 0dc7410988d4840b38641509c4386eb2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
