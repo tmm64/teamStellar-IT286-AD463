@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -48,12 +60,36 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
       propertyPath: m_Name
       value: PF_Console
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -8418885108249170206, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -5539764629200458662, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -8513424388201257645, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -3957782524123411102, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -7609145667655734672, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -344004081357383697, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -7235015103121818086, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -8140499575222096, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -2615453208677245630, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: 6085036178219441596, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -9038585923029775698, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: 5722919998248869405, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -6588137646990983289, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -3386553121241536846, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -966204126061902051, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -7074681897062545621, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: 7242944475213164239, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -7877312682337757456, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: -9145780657412726388, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
+    - {fileID: 3779745573541866595, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8181712612116556150, guid: f1675d80629f4304ea49dc74e5ff6d5e, type: 3}
