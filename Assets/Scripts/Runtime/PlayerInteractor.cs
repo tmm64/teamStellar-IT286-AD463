@@ -19,10 +19,12 @@ using UnityEngine.InputSystem;
        // public string keyboardBinding = "<Keyboard>/f";
         public string controlLabel = "F / gamepad north";
         private InputAction interact;
+        private CharacterController body;
 
         private void Awake()
         {
             if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
+            body = GetComponentInParent<CharacterController>();
             //interact = new InputAction("Mystery Interact", InputActionType.Button, keyboardBinding);
             interact = InputSystem.actions.FindAction("Interact");
         }
@@ -46,9 +48,21 @@ using UnityEngine.InputSystem;
             { SetPrompt(""); return; }
 
             StoryInteractable target = null;
+            teleportPlayer stairs = null;
             Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
             if (Physics.Raycast(ray, out RaycastHit hit, reach, raycastLayers, QueryTriggerInteraction.Ignore))
+            {
                 target = hit.collider.GetComponentInParent<StoryInteractable>();
+                if (target == null) stairs = hit.collider.GetComponentInParent<teleportPlayer>();
+            }
+
+            if (stairs != null)
+            {
+                if (!stairs.CanUse) { SetPrompt(""); return; }
+                SetPrompt(controlLabel + " — " + stairs.Prompt);
+                if (interact.WasPressedThisFrame()) stairs.Use(body);
+                return;
+            }
 
             if (target == null || !target.CanInteract) { SetPrompt(""); return; }
             SetPrompt(controlLabel + " — " + target.CurrentPrompt);

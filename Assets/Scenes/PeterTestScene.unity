@@ -158,6 +158,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -168,6 +170,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &661568
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -363,6 +366,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - Just a bunch of old liquor bottle
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -372,6 +377,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &8801751
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -444,6 +450,8 @@ MonoBehaviour:
   onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines: []
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -453,6 +461,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!65 &44433072
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -653,6 +662,8 @@ MonoBehaviour:
   dialogueLines:
   - Not in here
   - Nope
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -663,6 +674,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!64 &100308542
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -880,6 +892,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -890,6 +904,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &168095812
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1519,6 +1534,8 @@ MonoBehaviour:
   dialogueLines:
   - Not in here
   - Nope
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -1529,6 +1546,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!64 &202204062
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2028,6 +2046,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - 'A cigar box, bottom looks kinda loose '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -2037,6 +2057,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!1 &270285833
 GameObject:
   m_ObjectHideFlags: 0
@@ -2268,6 +2289,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -2278,6 +2301,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &355891944
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2514,6 +2538,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -2524,6 +2550,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &459310458
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2736,6 +2763,7 @@ MonoBehaviour:
   animatorTrigger: 
   dialogue: {fileID: 0}
   dialogueLines: []
+  dialogueSpeakerIds: []
   onEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -2800,6 +2828,8 @@ MonoBehaviour:
   - 'The Key Box is empty. '
   - 'You see some abandoned luggages around. '
   - See if the key is under one of them.
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - note-read
   requiredItems: []
@@ -2811,6 +2841,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!65 &553959347
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3342,6 +3373,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - Just a bunch of old liquor bottle
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -3351,6 +3384,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &819261518
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3426,6 +3460,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -3436,6 +3472,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &835204024
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3914,6 +3951,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You hear something fall from the pockets of this luggage. '
   - 'Something shiny fell right beside it. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -3925,6 +3964,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &1002736953
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4320,6 +4360,8 @@ MonoBehaviour:
   dialogueLines:
   - Not in here
   - Nope
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -4330,6 +4372,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!64 &1106165304
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4568,6 +4611,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -4578,6 +4623,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &1209350059
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5581,6 +5627,22 @@ PrefabInstance:
       propertyPath: objectives.Array.data[0].tasks.Array.data[4].taskId
       value: check-
       objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3588390446973994294, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_Name
       value: player_HUD Variant
@@ -5663,6 +5725,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095075892200335739, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8785590212241318397, guid: b114cf969ae9343b0959999632b3b536, type: 3}
@@ -6063,6 +6141,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - You unlocked the door.
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - room_key_collected
   requiredItems:
@@ -6112,6 +6192,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  additionalEvents: []
 --- !u!65 &1797475798
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6311,6 +6392,8 @@ MonoBehaviour:
   dialogueLines:
   - Not in here
   - Nope
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -6321,6 +6404,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!64 &1801810744
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6403,6 +6487,8 @@ MonoBehaviour:
   dialogueLines:
   - 'You see that the key is not here. '
   - 'It must be around here somewhere. '
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -6413,6 +6499,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &1803738353
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6929,6 +7016,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - liquor bottle
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -6938,6 +7027,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!135 &1871867285
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -8132,6 +8222,8 @@ MonoBehaviour:
   dialogueLines:
   - Not in here
   - Nope
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags:
   - key_box_checked
   requiredItems: []
@@ -8142,6 +8234,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!64 &1993001782
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8357,6 +8450,7 @@ MonoBehaviour:
   animatorTrigger: 
   dialogue: {fileID: 0}
   dialogueLines: []
+  dialogueSpeakerIds: []
   onEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -8564,6 +8658,8 @@ MonoBehaviour:
   onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines: []
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -8573,6 +8669,7 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
+  additionalEvents: []
 --- !u!1 &2115056134 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5376198431854753148, guid: 7734d7fc8272c944aa5474a53cb4baa4, type: 3}
@@ -8617,6 +8714,8 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - It's a Gramaphone
+  dialogueSpeakerIds: []
+  silent: 0
   requiredFlags: []
   requiredItems: []
   lockedLines:
@@ -8626,7 +8725,8 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
---- !u!1001 &3442554935549312289
+  additionalEvents: []
+--- !u!1001 &252513768980615179
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -8634,63 +8734,63 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3803302628327846111, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
-      propertyPath: _DialogueUI
-      value: 
-      objectReference: {fileID: 1722050320}
-    - target: {fileID: 3803302628327846111, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
-      propertyPath: _MainCamera
-      value: 
-      objectReference: {fileID: 1366379654}
-    - target: {fileID: 3803302628327846111, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
-      propertyPath: _PlayerTransform
-      value: 
-      objectReference: {fileID: 1366447206}
-    - target: {fileID: 3803302628327846111, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
-      propertyPath: _PuzzleSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1554014842}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.75
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalPosition.y
       value: -3.242
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalPosition.z
       value: -20.95
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4415084441040286548, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4745462123416829722, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _DialogueUI
+      value: 
+      objectReference: {fileID: 1722050320}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _MainCamera
+      value: 
+      objectReference: {fileID: 1366379654}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PlayerTransform
+      value: 
+      objectReference: {fileID: 1366447206}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PuzzleSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1554014842}
+    - target: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
       propertyPath: m_Name
       value: ComboLockPuzzle_Parent
       objectReference: {fileID: 0}
@@ -8698,7 +8798,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 880bead94e47040fc8a51d1d1a0824cb, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8725,7 +8825,7 @@ SceneRoots:
   - {fileID: 459310461}
   - {fileID: 1803738356}
   - {fileID: 835204022}
-  - {fileID: 3442554935549312289}
+  - {fileID: 252513768980615179}
   - {fileID: 1002736956}
   - {fileID: 1922744613}
   - {fileID: 1251574662}
