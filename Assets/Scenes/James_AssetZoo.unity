@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 8561897}
   - component: {fileID: 8561896}
   m_Layer: 0
-  m_Name: PastVolume
+  m_Name: FutureVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -745,7 +745,7 @@ GameObject:
   - component: {fileID: 285007678}
   - component: {fileID: 285007677}
   m_Layer: 0
-  m_Name: FutureVolume
+  m_Name: PastVolume
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
