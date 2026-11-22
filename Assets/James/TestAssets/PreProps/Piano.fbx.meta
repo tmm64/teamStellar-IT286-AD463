@@ -3,9 +3,34 @@ guid: 33c83807416cc0b4a80bc602bebf1f23
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piano_Chair
+    second: {fileID: 2100000, guid: cfdcd746cea26b24eafabf5eec98ece0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piano_Exterior
+    second: {fileID: 2100000, guid: f815854b495ed794bb56025f6d08f01c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piano_Interior
+    second: {fileID: 2100000, guid: bf9978c4cebcbf04088894ae94b0a8d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piano_Legs
+    second: {fileID: 2100000, guid: af12e3f10b80cf54196362ec2f9b3939, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Piano_Pedals
+    second: {fileID: 2100000, guid: 5e9af72e179573447b86091f27303f5e, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
