@@ -10,12 +10,18 @@ public class teleportPlayer : MonoBehaviour
     public string[] requiredFlags;
     [Tooltip("Optional: where the player lands when they arrive here. Leave empty to use this object's position.")]
     public Transform landingPoint;
+    [Tooltip("When ticked, the player arriving here turns to face the Landing Point's forward direction (its blue Z arrow), using only its Y rotation. If no Landing Point is set, this object's rotation is used.")]
+    public bool faceLandingDirection;
 
     private teleportPlayer partner;
 
     public string Prompt => prompt;
 
     public Vector3 LandingPosition => landingPoint != null ? landingPoint.position : transform.position;
+
+    // Yaw only, so a tilted landing point never tips the player over.
+    public Quaternion LandingRotation =>
+        Quaternion.Euler(0f, (landingPoint != null ? landingPoint : transform).eulerAngles.y, 0f);
 
     public bool CanUse => isActiveAndEnabled && partner != null && partner.isActiveAndEnabled
         && FlagTracker.Current.HasAll(requiredFlags) && FlagTracker.Current.HasAll(partner.requiredFlags);
@@ -43,6 +49,8 @@ public class teleportPlayer : MonoBehaviour
         Vector3 destination = partner.LandingPosition;
         player.enabled = false;
         player.transform.position = destination;
+        if (partner.faceLandingDirection)
+            player.transform.rotation = partner.LandingRotation;
         player.enabled = true;
         return true;
     }
