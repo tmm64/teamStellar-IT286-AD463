@@ -10,11 +10,16 @@ public class DialogueSpeaker
 }
 
 // Shared asset that maps speaker IDs to dialogue text colors. Create it with Assets > Create > Dialogue > Speaker Palette,
-// then assign it to each DialogueUI. Lines with a blank speaker ID use the DialogueUI's default color.
+// then assign it to each DialogueUI. A DialogueUI with no palette assigned loads the one named "DialogueSpeakerPalette"
+// from a Resources folder. Lines with a blank speaker ID use the DialogueUI's default color.
 [CreateAssetMenu(fileName = "DialogueSpeakerPalette", menuName = "Dialogue/Speaker Palette")]
 public class DialogueSpeakerPalette : ScriptableObject
 {
+    public const string ResourcesName = "DialogueSpeakerPalette";
+
     public DialogueSpeaker[] speakers;
+
+    public static DialogueSpeakerPalette LoadDefault() => Resources.Load<DialogueSpeakerPalette>(ResourcesName);
 
     public bool TryGetColor(string id, out Color color)
     {
