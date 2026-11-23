@@ -13,7 +13,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Lobby_columns
-    second: {fileID: 2100000, guid: 9ea6171c585132941809dafb76e8ff36, type: 2}
+    second: {fileID: 2100000, guid: 3567e55124d59f44492ad8e262094436, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -22,8 +22,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: SecondFloor_Ceiling
+    second: {fileID: 2100000, guid: dfbdf6cef494a4c43a73ad901228d24a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: medium_railing
-    second: {fileID: 2100000, guid: f5b4037efbd3ab34db7b0c57d72dd4d5, type: 2}
+    second: {fileID: 2100000, guid: 7b0411be9e041f24aa94cef032319cdb, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
