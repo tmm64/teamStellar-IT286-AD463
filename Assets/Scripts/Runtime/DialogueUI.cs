@@ -29,6 +29,7 @@ including pausing player controls while reading. */
         {
             if (panel != null) panel.SetActive(false);
             if (bodyText != null) defaultColor = bodyText.color;
+            if (speakers == null) speakers = FindAnyObjectByType<DialogueSpeakerPalette>();
         }
 
         public bool Show(string[] text, Action<bool> onFinished) => Show(text, null, onFinished);

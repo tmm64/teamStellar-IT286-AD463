@@ -22,8 +22,8 @@ public class MoveRuller : MonoBehaviour
 
     void Awake()
     {
-        _lockPassword = FindObjectOfType<PadLockPassword>();
-        _pLockColor = FindObjectOfType<PadLockEmissionColor>();
+        _lockPassword = FindAnyObjectByType<PadLockPassword>();
+        _pLockColor = FindAnyObjectByType<PadLockEmissionColor>();
 
         _rullers.Add(GameObject.Find("Ruller1"));
         _rullers.Add(GameObject.Find("Ruller2"));
