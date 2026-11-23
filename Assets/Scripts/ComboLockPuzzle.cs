@@ -28,6 +28,12 @@ public class ComboLockPuzzle : MonoBehaviour
     [Header("Cylinder Settings")]
     [SerializeField] private List<Transform> _Cylinders = new List<Transform>();
     [SerializeField] private float _SnapAngle = 36f; // 360 / 10 digits
+    [Tooltip("Digit each cylinder shows when the game starts, in the same order as Cylinders. Missing entries start at 0.")]
+    [Range(0, 9)]
+    [SerializeField] private int[] _StartingDigits = new int[4];
+    [Tooltip("Ticked cylinders ignore W/S and are outlined in the Locked Highlight Color, in the same order as Cylinders.")]
+    [SerializeField] private bool[] _LockedCylinders = new bool[4];
+    [SerializeField] private Color _LockedHighlightColor = Color.red;
     
     [Header("Input")]
     [SerializeField] private float _RotationSensitivity = 0.5f;
@@ -55,6 +61,8 @@ public class ComboLockPuzzle : MonoBehaviour
     
     // Track rotation amount per cylinder (in degrees) to avoid euler angle ambiguity
     private float[] _CylinderRotations; // tracks cumulative rotation for each cylinder
+    private Outline[] _CylinderOutlines;
+    private Color[] _CylinderOutlineColors; // each outline's own (unlocked) color from the Inspector
 
     void Start()
     {
@@ -64,6 +72,25 @@ public class ComboLockPuzzle : MonoBehaviour
         _CylinderRotations = new float[_Cylinders.Count];
         for (int i = 0; i < _CylinderRotations.Length; i++)
             _CylinderRotations[i] = 0f;
+
+        // Turn each cylinder to its starting digit. Digit = -rotation / 36, so digit d is a rotation of -36 * d.
+        for (int i = 0; i < _Cylinders.Count; i++)
+        {
+            int startDigit = GetStartingDigit(i);
+            if (startDigit != 0)
+                RotateCylinder(i, -36f * startDigit);
+        }
+
+        // Cache outlines and their original colors so locked cylinders can switch to red and back
+        _CylinderOutlines = new Outline[_Cylinders.Count];
+        _CylinderOutlineColors = new Color[_Cylinders.Count];
+        for (int i = 0; i < _Cylinders.Count; i++)
+        {
+            if (_Cylinders[i] == null) continue;
+            _CylinderOutlines[i] = _Cylinders[i].GetComponent<Outline>();
+            if (_CylinderOutlines[i] != null)
+                _CylinderOutlineColors[i] = _CylinderOutlines[i].OutlineColor;
+        }
         
         // Find player if not assigned
         if (_PlayerTransform == null)
@@ -91,9 +118,16 @@ public class ComboLockPuzzle : MonoBehaviour
             _VirtualCamera.gameObject.SetActive(false);
     }
 
+    // Frame the puzzle was opened on. The F press that opened it is still "pressed this frame", so input is ignored
+    // until the next frame, or it would be read as a submit and show the wrong-code message right away.
+    private int _StartedFrame = -1;
+
     void Update()
     {
         if (!_IsPuzzleActive)
+            return;
+
+        if (Time.frameCount == _StartedFrame)
             return;
 
         // PlayerInteractor is disabled during the puzzle, so F must also close dialogue here
@@ -134,14 +168,15 @@ public class ComboLockPuzzle : MonoBehaviour
         bool wPressed = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
         bool sPressed = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
         
-        // Detect key press (transition from not pressed to pressed)
-        if (wPressed && !_WKeyWasPressedLastFrame)
+        // Detect key press (transition from not pressed to pressed). Locked cylinders ignore W/S.
+        bool locked = IsCylinderLocked(_ActiveCylinderIndex);
+        if (wPressed && !_WKeyWasPressedLastFrame && !locked)
         {
             RotateCylinder(_ActiveCylinderIndex, 36f); // One digit forward
             Debug.Log($"[ComboLock] Cylinder {_ActiveCylinderIndex} rotated forward (W pressed)");
         }
         
-        if (sPressed && !_SKeyWasPressedLastFrame)
+        if (sPressed && !_SKeyWasPressedLastFrame && !locked)
         {
             RotateCylinder(_ActiveCylinderIndex, -36f); // One digit backward
             Debug.Log($"[ComboLock] Cylinder {_ActiveCylinderIndex} rotated backward (S pressed)");
@@ -309,19 +344,55 @@ public class ComboLockPuzzle : MonoBehaviour
 
     private void HighlightActiveCylinder()
     {
-        for (int i = 0; i < _Cylinders.Count; i++)
+        if (_CylinderOutlines == null)
+            return;
+
+        for (int i = 0; i < _CylinderOutlines.Length; i++)
         {
-            // Try to find Outline component (from Quick Outline asset)
-            // If not installed, this will gracefully skip
-            var outline = _Cylinders[i].GetComponent("Outline");
-            if (outline != null)
-            {
-                var outlineComponent = outline as MonoBehaviour;
-                if (outlineComponent != null)
-                    outlineComponent.enabled = (i == _ActiveCylinderIndex);
-            }
+            Outline outline = _CylinderOutlines[i];
+            if (outline == null)
+                continue;
+
+            bool active = i == _ActiveCylinderIndex;
+            if (active)
+                outline.OutlineColor = IsCylinderLocked(i) ? _LockedHighlightColor : _CylinderOutlineColors[i];
+            outline.enabled = active;
         }
     }
+
+    private bool IsCylinderLocked(int cylinderIndex)
+    {
+        return _LockedCylinders != null && cylinderIndex >= 0 && cylinderIndex < _LockedCylinders.Length
+            && _LockedCylinders[cylinderIndex];
+    }
+
+    private int GetStartingDigit(int cylinderIndex)
+    {
+        if (_StartingDigits == null || cylinderIndex < 0 || cylinderIndex >= _StartingDigits.Length)
+            return 0;
+        return Mathf.Clamp(_StartingDigits[cylinderIndex], 0, 9);
+    }
+
+#if UNITY_EDITOR
+    // Keep the per-cylinder lists the same length as Cylinders, and warn if a locked cylinder makes the code unreachable.
+    private void OnValidate()
+    {
+        int count = _Cylinders != null ? _Cylinders.Count : 0;
+        if (_StartingDigits == null || _StartingDigits.Length != count)
+            System.Array.Resize(ref _StartingDigits, count);
+        if (_LockedCylinders == null || _LockedCylinders.Length != count)
+            System.Array.Resize(ref _LockedCylinders, count);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (!_LockedCylinders[i] || _PuzzleCode == null || i >= _PuzzleCode.Length)
+                continue;
+            int startDigit = Mathf.Clamp(_StartingDigits[i], 0, 9);
+            if (_PuzzleCode[i] != (char)('0' + startDigit))
+                Debug.LogWarning($"[ComboLock] Cylinder {i} is locked on {startDigit} but the code needs {_PuzzleCode[i]} there, so '{name}' can never be solved.", this);
+        }
+    }
+#endif
 
     public void StartPuzzle()
     {
@@ -330,6 +401,10 @@ public class ComboLockPuzzle : MonoBehaviour
 
         _IsPuzzleActive = true;
         _IsSubmitInProgress = false; // Reset flag for new attempt
+        _StartedFrame = Time.frameCount;
+
+        // Show the outline on the selected cylinder right away (red if it is locked)
+        HighlightActiveCylinder();
         
         // Don't show dialogue on startup - wait for player to submit
         // Dialogue will only appear when they press F

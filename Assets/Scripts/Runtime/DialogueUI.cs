@@ -17,12 +17,18 @@ including pausing player controls while reading. */
         public DialogueSpeakerPalette speakers;
         [Tooltip("Player movement, mouse look, and Chronolocket components. Do not include this component or the interactor.")]
         public Behaviour[] pauseWhileReading;
+        [Tooltip("Seconds each line stays up before Interact can advance it, and after the dialogue closes before Interact can start a new interaction. Stops spamming or a bouncing key from skipping lines.")]
+        [Min(0f)] public float advanceDelay = 0.35f;
         public bool IsOpen { get; private set; }
+        // True for a moment after the dialogue closes, so the press that closed it cannot also start another interaction.
+        public bool RecentlyClosed => !IsOpen && Time.unscaledTime < closedAt + advanceDelay;
         private string[] lines;
         private string[] speakerIds;
         private int lineIndex;
         private Color defaultColor;
         private Action<bool> finished;
+        private float lineShownAt;
+        private float closedAt = float.NegativeInfinity;
         private readonly List<Behaviour> paused = new List<Behaviour>();
 
         private void Awake()
@@ -59,6 +65,7 @@ including pausing player controls while reading. */
         private void ShowLine(int index)
         {
             bodyText.text = lines[index];
+            lineShownAt = Time.unscaledTime;
             string speakerId = null;
             if (speakerIds != null && speakerIds.Length == 1) speakerId = speakerIds[0];
             else if (speakerIds != null && index < speakerIds.Length) speakerId = speakerIds[index];
@@ -84,6 +91,8 @@ including pausing player controls while reading. */
         public void Advance()
         {
             if (!IsOpen) return;
+            // Ignore presses until the current line has been up for advanceDelay seconds.
+            if (Time.unscaledTime < lineShownAt + advanceDelay) return;
             if (++lineIndex < lines.Length) ShowLine(lineIndex);
             else Finish(true);
         }
@@ -92,6 +101,7 @@ including pausing player controls while reading. */
         {
             if (!IsOpen) return;
             IsOpen = false;
+            closedAt = Time.unscaledTime;
             if (panel != null) panel.SetActive(false);
             foreach (Behaviour behaviour in paused)
                 if (behaviour != null) behaviour.enabled = true;
