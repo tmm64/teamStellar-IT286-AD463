@@ -3,9 +3,29 @@ guid: 9e2f5db10fafab94ab7c7273c1b9e0d7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Big_railings
+    second: {fileID: 2100000, guid: 6b760cd39b3f2c1499303c2836f1248f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lobby_columns
+    second: {fileID: 2100000, guid: 3567e55124d59f44492ad8e262094436, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SecondFloor_Ceiling
+    second: {fileID: 2100000, guid: c43b9de66e997bc4286b910044782d05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: medium_railing
+    second: {fileID: 2100000, guid: 7b0411be9e041f24aa94cef032319cdb, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1

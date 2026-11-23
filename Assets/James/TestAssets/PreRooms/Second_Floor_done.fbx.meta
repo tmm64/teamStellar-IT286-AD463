@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MainRoon_Ceiling
+    second: {fileID: 2100000, guid: 2e1293664e59839458ab97300babd6b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: medium_railing
     second: {fileID: 2100000, guid: f5b4037efbd3ab34db7b0c57d72dd4d5, type: 2}
   materials:

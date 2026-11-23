@@ -13,7 +13,7 @@ including pausing player controls while reading. */
         public GameObject panel;
         public TMP_Text bodyText;
         public Inventory inventory;
-        [Tooltip("Optional: assign a DialogueSpeakerPalette, or leave empty to use the one in the scene.")]
+        [Tooltip("Optional: assign the shared DialogueSpeakerPalette asset. Lines with speaker IDs use its colors.")]
         public DialogueSpeakerPalette speakers;
         [Tooltip("Player movement, mouse look, and Chronolocket components. Do not include this component or the interactor.")]
         public Behaviour[] pauseWhileReading;
