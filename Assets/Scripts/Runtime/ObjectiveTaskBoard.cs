@@ -5,37 +5,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-[Serializable]
-public class ObjectiveTask
-{
-    [Tooltip("Unique within its objective.")]
-    public string taskId;
-    [TextArea(1, 3)] public string text;
-    [Tooltip("Optional: the task only appears once this flag is set. Leave empty to show as soon as the objective starts.")]
-    public string unlockFlag;
-    [Tooltip("Optional: once this flag is set the task is checked off, struck through, greyed out and hidden after a delay.")]
-    public string completeFlag;
-}
-
-[Serializable]
-public class Objective
-{
-    [Tooltip("Unique ID for this objective (e.g. tutorial, level2). Used as the completion record ID.")]
-    public string objectiveId;
-    [Tooltip("Shown next to 'Current Lead :'.")]
-    public string leadText;
-    [Tooltip("Flags that must all be set before this objective becomes active. Leave empty for the starting objective.")]
-    public string[] requiredFlags;
-    [Tooltip("Flag set when every unlocked task in this objective is complete. Use it as a required flag on the next objective.")]
-    public string completionFlag;
-    public ObjectiveTask[] tasks;
-}
-
-// Drives the tasksCurrent HUD for the active objective.
+// Drives the tasksCurrent HUD for the active objective. Objectives and tasks come from the shared ObjectiveDatabase asset.
 public class ObjectiveTaskBoard : MonoBehaviour
 {
     [Header("Objectives")]
-    public Objective[] objectives;
+    [Tooltip("Shared asset holding every objective and task. Leave empty to load Resources/ObjectiveDatabase.")]
+    public ObjectiveDatabase objectiveDatabase;
 
     [Header("References")]
     [Tooltip("Parent for the task rows. Created automatically under this object if left empty.")]
@@ -55,7 +30,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
     public Color activeColor = Color.white;
     public Color completedColor = new Color(0.5f, 0.5f, 0.5f, 1f);
     public float rowHeight = 40f;
-    public float iconSize = 25f;
+    public float iconSize = 20f;
 
     [Header("Input")]
     [Tooltip("Action in InputSystem_Actions that expands or collapses the full task list (bound to Q).")]
@@ -77,7 +52,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
         public GameObject root;
         public Image icon;
         public TMP_Text label;
-        public FontStyles baseStyle;
+        public FontStyles baseStyle = FontStyles.Normal;
         public bool unlocked;
         public bool completed;
         public bool expired;
@@ -88,6 +63,10 @@ public class ObjectiveTaskBoard : MonoBehaviour
     {
         tracker = FlagTracker.Current;
         tracker.Changed += Refresh;
+
+        if (objectiveDatabase == null) objectiveDatabase = ObjectiveDatabase.LoadDefault();
+        if (objectiveDatabase == null)
+            Debug.LogError($"ObjectiveTaskBoard: no ObjectiveDatabase assigned and none found at Resources/{ObjectiveDatabase.ResourcesName}.", this);
 
         toggleAction = InputSystem.actions.FindAction(toggleActionName);
         if (toggleAction == null)
@@ -141,8 +120,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
     // Objectives are checked in list order. The first one whose required flags are set and that is not yet complete is active.
     private Objective FindActiveObjective()
     {
-        if (objectives == null) return null;
-        foreach (Objective objective in objectives)
+        if (objectiveDatabase == null || objectiveDatabase.objectives == null) return null;
+        foreach (Objective objective in objectiveDatabase.objectives)
         {
             if (objective == null || string.IsNullOrWhiteSpace(objective.objectiveId)) continue;
             if (tracker.IsComplete(CompletionId(objective))) continue;
@@ -249,10 +228,24 @@ public class ObjectiveTaskBoard : MonoBehaviour
         icon.transform.SetParent(rootObj.transform, false);
         icon.preserveAspect = true;
         RectTransform iconRect = icon.rectTransform;
-        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
-        iconRect.pivot = new Vector2(0f, 0.5f);
-        iconRect.sizeDelta = new Vector2(iconSize, iconSize);
-        iconRect.anchoredPosition = Vector2.zero;
+        
+        // Set to native sprite resolution, then scale down
+        if (icon.sprite != null)
+        {
+            float nativeWidth = icon.sprite.rect.width;
+            float nativeHeight = icon.sprite.rect.height;
+            float scaleFactor = iconSize / Mathf.Max(nativeWidth, nativeHeight);
+            iconRect.sizeDelta = new Vector2(nativeWidth * scaleFactor, nativeHeight * scaleFactor);
+        }
+        else
+        {
+            iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+        }
+        
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0f);
+        iconRect.pivot = new Vector2(0f, 0f);
+        iconRect.anchoredPosition = new Vector2(6f, -12f);
+        iconRect.localRotation = Quaternion.Euler(0, 0, 45f);
 
         TextMeshProUGUI label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI))
             .GetComponent<TextMeshProUGUI>();
@@ -260,8 +253,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
         RectTransform labelRect = label.rectTransform;
         labelRect.anchorMin = Vector2.zero;
         labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(iconSize + 10f, 0f);
-        labelRect.offsetMax = Vector2.zero;
+        labelRect.offsetMin = new Vector2(iconSize + 10f - 8f, -6f);
+        labelRect.offsetMax = new Vector2(0f, -12f);
         if (taskFont != null) label.font = taskFont;
         label.fontSize = fontSize;
         label.alignment = TextAlignmentOptions.Left;
@@ -297,15 +290,15 @@ public class ObjectiveTaskBoard : MonoBehaviour
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = new Vector2(1f, 1f);
         rect.pivot = new Vector2(0.5f, 1f);
-        rect.anchoredPosition = new Vector2(0f, -60f);
+        rect.anchoredPosition = new Vector2(0f, -68f);
         rect.sizeDelta = new Vector2(0f, 200f);
         return rect;
     }
 
     private void EnsureLayout()
     {
-        VerticalLayoutGroup layout = objectiveParent.GetComponent<VerticalLayoutGroup>();
-        if (layout == null) layout = objectiveParent.gameObject.AddComponent<VerticalLayoutGroup>();
+        if (!objectiveParent.TryGetComponent<VerticalLayoutGroup>(out VerticalLayoutGroup layout))
+            layout = objectiveParent.gameObject.AddComponent<VerticalLayoutGroup>();
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
