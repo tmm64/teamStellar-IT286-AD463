@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04fe6d92c16d48ee8c582775e208011b, type: 3}
+  m_Name: ObjectiveDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDatabase
+  objectives:
+  - objectiveId: tutorial
+    leadText: 'What Happened '
+    requiredFlags: []
+    completionFlag: tutorial-completed
+    tasks:
+    - taskId: getting-situated
+      text: Understand Your Situation
+      unlockFlag: walkin-here
+      completeFlag: talk-with-salvatore
+    - taskId: check-reception
+      text: 'Check Reception For Room Key '
+      unlockFlag: talk-with-salvatore
+      completeFlag: reception-checked
+    - taskId: check-luggage
+      text: 'Check Luggage For Room Key '
+      unlockFlag: reception-checked
+      completeFlag: luggages-checked
+    - taskId: check-surroundings
+      text: Check Lobby For Room Key
+      unlockFlag: reception-checked
+      completeFlag: empty-lobby
+    - taskId: check-reception-area
+      text: Check Reception Area For Room Key
+      unlockFlag: reception-checked
+      completeFlag: empty-reception
+    - taskId: tutorial-final
+      text: Talk With Salvatore
+      unlockFlag: tutorial-final
+      completeFlag: tutorial-complete
+  - objectiveId: second-objective
+    leadText: Investigate The Locked Room
+    requiredFlags:
+    - tutorial-completed
+    completionFlag: objective2-complete
+    tasks:
+    - taskId: unlock-room-145
+      text: Unlock Room 145
+      unlockFlag:
+      completeFlag: room145-unlocked
+    - taskId: check-out-room
+      text: Investigate The Room
+      unlockFlag: room145-unlocked
+      completeFlag: padlock-puzzle
+    - taskId: unlock-gramophone
+      text: Unlock Gramophone
+      unlockFlag: padlock-puzzle
+      completeFlag: objective2-finished
+    - taskId: explore-the-past
+      text: Explore The Past
+      unlockFlag: chronolocket-active
+      completeFlag: past-traveled
+    - taskId: past-cigar-box
+      text: Check Cigar Box
+      unlockFlag: past-traveled
+      completeFlag: cigar-box-clear-2
+    - taskId: past-clock
+      text: Check Clock
+      unlockFlag: past-traveled
+      completeFlag: clock-checked
+    - taskId: search-for-salvatore
+      text: Search For Salvatore
+      unlockFlag: search-for-sal
+      completeFlag: Interrogate-sal
+    - taskId: interrogate-salvatore
+      text: Ask Sal About The Clock
+      unlockFlag: Interrogate-sal
+      completeFlag: clock-item-gotten
+  - objectiveId: objective3
+    leadText: Investigate Ballroom
+    requiredFlags:
+    - third-objective
+    completionFlag: beta-complete
+    tasks:
+    - taskId: enter-ballroom
+      text: Enter the Ballroom
+      unlockFlag:
+      completeFlag: entered-warp
+    - taskId: meet-jekyll-and-hyde
+      text: Talk to Jekyll and Hyde
+      unlockFlag: entered-warp
+      completeFlag: bartenders-introduced

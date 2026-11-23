@@ -12788,30 +12788,6 @@ PrefabInstance:
       propertyPath: markFinishedSprite
       value: 
       objectReference: {fileID: -6704089793998295908, guid: f94c9a1733629ef46b6035d66e6f83fc, type: 3}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].leadText
-      value: ' '
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[2].text
-      value: 'Check Luggage For Room Key '
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[3].text
-      value: Check Surroundings For Room Key
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[3].taskId
-      value: check-surroundings
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[4].taskId
-      value: check-
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[0].unlockFlag
-      value: walkin-here
-      objectReference: {fileID: 0}
     - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
