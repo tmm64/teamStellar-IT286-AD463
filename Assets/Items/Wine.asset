@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Bottle of Wine
   itemDescription: A bottle of vintage wine. Too expensive for my taste. But someone may like it.
-  itemID: 8
+  itemID: 7
   itemSprite: {fileID: 7482667652216324306, guid: 397f80a3e12b542589fbce0a7d875b47, type: 3}

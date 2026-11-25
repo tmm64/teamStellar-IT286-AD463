@@ -21,6 +21,8 @@ using UnityEngine.Events;
         [Tooltip("Flags that must all be set before this event can run.")]
         public string[] requiredFlags;
         public Item[] requiredItems;
+        [Tooltip("Removes the Required Items from the inventory when this event completes (one-time use, e.g. a key).")]
+        public bool consumeRequiredItems;
         public string[] flagsToSet;
         public Item itemToCollect;
         public UnityEvent onCompleted = new UnityEvent();
@@ -40,6 +42,8 @@ using UnityEngine.Events;
         public bool silent;
         public string[] requiredFlags;
         public Item[] requiredItems;
+        [Tooltip("Removes the Required Items from the inventory when this event completes (one-time use, e.g. a key).")]
+        public bool consumeRequiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
         [Tooltip("Optional: speaker ID for each locked line above, in the same order. A single ID applies to every line. Blank uses the default text color.")]
         public string[] lockedSpeakerIds;
@@ -93,6 +97,7 @@ using UnityEngine.Events;
                     silent = silent,
                     requiredFlags = requiredFlags,
                     requiredItems = requiredItems,
+                    consumeRequiredItems = consumeRequiredItems,
                     flagsToSet = flagsToSet,
                     itemToCollect = itemToCollect,
                     onCompleted = onCompleted,
@@ -206,6 +211,9 @@ using UnityEngine.Events;
             if (e.itemToCollect != null && !Database.TryAddItem(e.itemToCollect)) return;
             // Record progress before callbacks, so the same event cannot award twice.
             FlagTracker.Current.Complete(e.eventId, e.flagsToSet);
+            if (e.consumeRequiredItems && e.requiredItems != null)
+                foreach (Item item in e.requiredItems)
+                    Database.RemoveItem(item);
             e.onCompleted.Invoke();
         }
 
