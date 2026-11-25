@@ -28,6 +28,17 @@ public class player_Movement : MonoBehaviour
     [SerializeField] private Transform visualModel;
 
     [SerializeField] private LayerMask standClear = ~0;
+
+    [Header("View Bobbing")]
+    [SerializeField] private bool bobEnabled = true;
+    [SerializeField] private float bobFrequency = 1.0f;  // higher = faster steps
+    [SerializeField] private float bobAmountY = 0.04f;   // vertical bounce
+    [SerializeField] private float bobAmountX = 0.02f;   // side-to-side sway
+    [SerializeField] private float bobSmoothing = 10f;   // how fast the bob fades in/out
+
+    private float bobTimer;
+    private Vector3 bobOffset;
+    private Vector3 cameraBasePos; // camera position without the bob
     private float cameraTopOffset, standingTop;
 
     private CharacterController controller;
@@ -76,6 +87,7 @@ public class player_Movement : MonoBehaviour
 
         standingTop = centerNormal.y + standingHeight / 2f;
         cameraTopOffset = cameraHeight.localPosition.y - standingTop;
+        cameraBasePos = cameraHeight.localPosition;
 
         speedCurrent = speedWalk;
     }
@@ -172,12 +184,38 @@ public class player_Movement : MonoBehaviour
     // UpdateCameraHeight method to smoothly adjust the camera's height based on the character's stance
     private void UpdateCameraHeight()
     {
+        /*
         float top = controller.center.y + controller.height / 2f;
         float targetY = top + cameraTopOffset;
 
         Vector3 pos = cameraHeight.localPosition;
         pos.y = Mathf.Lerp(pos.y, targetY, 7.0f * Time.deltaTime);
         cameraHeight.localPosition = pos;
+        */
+        float top = controller.center.y + controller.height / 2f;
+        float targetY = top + cameraTopOffset;
+
+        // 1. Smooth the stance height (same as before, but on the un-bobbed position)
+        cameraBasePos.y = Mathf.Lerp(cameraBasePos.y, targetY, 7.0f * Time.deltaTime);
+
+        // 2. Work out the bob from how fast the player is actually moving
+        Vector3 targetBob = Vector3.zero;
+        Vector3 flatVelocity = new Vector3(controller.velocity.x, 0f, controller.velocity.z);
+        float speed = flatVelocity.magnitude;
+
+        if (bobEnabled && controller.isGrounded && stance != Stance.Crouching && speed > 0.1f)
+        {
+            bobTimer += speed * bobFrequency * Time.deltaTime;
+            targetBob.y = Mathf.Sin(bobTimer * 2f) * bobAmountY; // one bounce per step
+            targetBob.x = Mathf.Cos(bobTimer) * bobAmountX;      // one sway per two steps
+        }
+
+        // Fades the bob in when you start moving and back to zero when you stop or jump
+        bobOffset = Vector3.Lerp(bobOffset, targetBob, bobSmoothing * Time.deltaTime);
+
+        // 3. Combine
+        cameraHeight.localPosition = cameraBasePos + bobOffset;
+
     }
     // ApplyStance method to adjust the character's height, center, and speed based on the current stance
     private void ApplyStance(float height, Vector3 center, float speed)
