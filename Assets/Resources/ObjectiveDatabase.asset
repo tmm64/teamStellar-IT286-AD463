@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDatabase
   objectives:
   - objectiveId: tutorial
-    leadText: 'What Happened '
+    leadText: Inspect Lobby
     requiredFlags: []
     completionFlag: tutorial-completed
     tasks:
@@ -23,24 +23,16 @@ MonoBehaviour:
       unlockFlag: walkin-here
       completeFlag: talk-with-salvatore
     - taskId: check-reception
-      text: 'Check Reception For Room Key '
+      text: 'Check Reception For Hotel Key '
       unlockFlag: talk-with-salvatore
       completeFlag: reception-checked
-    - taskId: check-luggage
-      text: 'Check Luggage For Room Key '
+    - taskId: read-note-in-reception
+      text: Check Reception Area For Clues
       unlockFlag: reception-checked
-      completeFlag: luggages-checked
-    - taskId: check-surroundings
-      text: Check Lobby For Room Key
-      unlockFlag: reception-checked
-      completeFlag: empty-lobby
-    - taskId: check-reception-area
-      text: Check Reception Area For Room Key
-      unlockFlag: reception-checked
-      completeFlag: empty-reception
-    - taskId: tutorial-final
-      text: Talk With Salvatore
-      unlockFlag: tutorial-final
+      completeFlag: reception-note
+    - taskId: unlock-hidden-box
+      text: Find Hotel Maint. Key
+      unlockFlag: reception-note
       completeFlag: tutorial-complete
   - objectiveId: second-objective
     leadText: Investigate The Locked Room
@@ -50,7 +42,7 @@ MonoBehaviour:
     tasks:
     - taskId: unlock-room-145
       text: Unlock Room 145
-      unlockFlag:
+      unlockFlag: 
       completeFlag: room145-unlocked
     - taskId: check-out-room
       text: Investigate The Room
@@ -88,7 +80,7 @@ MonoBehaviour:
     tasks:
     - taskId: enter-ballroom
       text: Enter the Ballroom
-      unlockFlag:
+      unlockFlag: 
       completeFlag: entered-warp
     - taskId: meet-jekyll-and-hyde
       text: Talk to Jekyll and Hyde

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: '"Memory" S.T. Clock Insignia'
   itemDescription: The Insignia on the clock in the room was S.T. and it looked reptilian. There's only one man I know who fits that description.
-  itemID: 4
+  itemID: 11
   itemSprite: {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}

@@ -60,9 +60,17 @@ using UnityEngine.InputSystem;
 
             if (stairs != null)
             {
-                if (!stairs.CanUse) { SetPrompt(""); return; }
-                SetPrompt(controlLabel + " — " + stairs.Prompt);
-                if (pressed) stairs.Use(body);
+                if (stairs.CanUse)
+                {
+                    SetPrompt(controlLabel + " — " + stairs.Prompt);
+                    if (pressed) stairs.Use(body);
+                }
+                else if (stairs.ShowsLockedMessage)
+                {
+                    SetPrompt(controlLabel + " — " + stairs.LockedPrompt);
+                    if (pressed) dialogue.Show(stairs.lockedLines, stairs.lockedSpeakerIds, null);
+                }
+                else SetPrompt("");
                 return;
             }
 
