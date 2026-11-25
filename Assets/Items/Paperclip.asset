@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: Paperclip
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Paperclip
+  itemDescription: A paperclip. It's seen some better days, so I bet it's not going to be holding any papers together anymore. It may be helpful somewhere else.
+  itemID: 9
+  itemSprite: {fileID: 7482667652216324306, guid: 06aba1aa3e8d04b38b67719cee4d4b8a, type: 3}

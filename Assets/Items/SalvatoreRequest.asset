@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: Room145Key
+  m_Name: SalvatoreRequest
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Room Key 145
-  itemDescription: A Hotel Room Key for Room 145. ... Even looking at brings back bad memories.
-  itemID: 2
-  itemSprite: {fileID: -109252817597619728, guid: 74947ce7c5b9ad64f98aadc712a1091a, type: 3}
+  itemName: Salvatore's Request
+  itemDescription: 'A request for this job given to us by the infamous mob boss, Salvatore Testudine. He says his goons made it, but he personally signed it.  '
+  itemID: 0
+  itemSprite: {fileID: 7482667652216324306, guid: 1889eadd2ee2e4b9a99ee8c49f30407e, type: 3}

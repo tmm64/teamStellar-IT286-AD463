@@ -41,6 +41,8 @@ using UnityEngine.Events;
         public string[] requiredFlags;
         public Item[] requiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
+        [Tooltip("Optional: speaker ID for each locked line above, in the same order. A single ID applies to every line. Blank uses the default text color.")]
+        public string[] lockedSpeakerIds;
         public string[] flagsToSet;
         public Item itemToCollect;
         public UnityEvent onCompleted = new UnityEvent();
@@ -169,7 +171,7 @@ using UnityEngine.Events;
             if (gramophone != null && gramophone.gramophoneSpeaker != null)
                 gramophone.gramophoneSpeaker.PlayOneShot(gramophone.gramophoneMusic, gramophone.volume);
 
-            if (locked) return dialogue.Show(lockedLines, null);
+            if (locked) return dialogue.Show(lockedLines, lockedSpeakerIds, null);
             if (e.itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
             {
                 Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);

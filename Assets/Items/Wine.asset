@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: Wine
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Bottle of Wine
+  itemDescription: A bottle of vintage wine. Too expensive for my taste. But someone may like it.
+  itemID: 8
+  itemSprite: {fileID: 7482667652216324306, guid: 397f80a3e12b542589fbce0a7d875b47, type: 3}

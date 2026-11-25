@@ -13,6 +13,14 @@ public class teleportPlayer : MonoBehaviour
     [Tooltip("When ticked, the player arriving here turns to face the Landing Point's forward direction (its blue Z arrow), using only its Y rotation. If no Landing Point is set, this object's rotation is used.")]
     public bool faceLandingDirection;
 
+    [Header("When Locked")]
+    [Tooltip("Prompt shown while the required flags are not set yet. Only used if Locked Lines has text.")]
+    public string lockedPrompt = "Locked";
+    [Tooltip("Optional: dialogue shown when the player interacts before the required flags are set (for example, before finding the key). Leave empty to show nothing.")]
+    [TextArea(2, 6)] public string[] lockedLines;
+    [Tooltip("Optional: speaker ID for each locked line, in the same order. A single ID applies to every line.")]
+    public string[] lockedSpeakerIds;
+
     private teleportPlayer partner;
 
     public string Prompt => prompt;
@@ -23,8 +31,23 @@ public class teleportPlayer : MonoBehaviour
     public Quaternion LandingRotation =>
         Quaternion.Euler(0f, (landingPoint != null ? landingPoint : transform).eulerAngles.y, 0f);
 
-    public bool CanUse => isActiveAndEnabled && partner != null && partner.isActiveAndEnabled
-        && FlagTracker.Current.HasAll(requiredFlags) && FlagTracker.Current.HasAll(partner.requiredFlags);
+    private bool IsLinked => isActiveAndEnabled && partner != null && partner.isActiveAndEnabled;
+    private bool FlagsMet => FlagTracker.Current.HasAll(requiredFlags) && FlagTracker.Current.HasAll(partner.requiredFlags);
+
+    public bool CanUse => IsLinked && FlagsMet;
+
+    // Linked but still waiting on its required flags, and has a message to explain why.
+    public bool ShowsLockedMessage => IsLinked && !FlagsMet && HasText(lockedLines);
+
+    public string LockedPrompt => lockedPrompt;
+
+    private static bool HasText(string[] lines)
+    {
+        if (lines == null) return false;
+        foreach (string line in lines)
+            if (!string.IsNullOrWhiteSpace(line)) return true;
+        return false;
+    }
 
     private void Start()
     {
