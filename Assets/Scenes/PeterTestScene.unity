@@ -5611,22 +5611,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[2].text
-      value: 'Check Surrounding Luggage '
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[3].text
-      value: Check Surrounding Furniture
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[3].taskId
-      value: check-furniture
-      objectReference: {fileID: 0}
-    - target: {fileID: 2156029902009212028, guid: b114cf969ae9343b0959999632b3b536, type: 3}
-      propertyPath: objectives.Array.data[0].tasks.Array.data[4].taskId
-      value: check-
-      objectReference: {fileID: 0}
     - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
