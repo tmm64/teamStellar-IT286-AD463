@@ -99,7 +99,7 @@ using UnityEngine.Events;
 
         private void ShowDialogue()
         {
-            if (dialogue == null) dialogue = FindObjectOfType<DialogueUI>();
+            if (dialogue == null) dialogue = FindAnyObjectByType<DialogueUI>();
             if (dialogue == null)
             {
                 Debug.LogError("FlagGate has dialogue lines but no DialogueUI was found in the scene.", this);

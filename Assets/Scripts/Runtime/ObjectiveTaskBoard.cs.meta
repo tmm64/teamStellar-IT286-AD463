@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 0c3d46b792c594d4cbd27d0fb9072449
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - objectiveParent: {instanceID: 0}
+  - leadText: {instanceID: 0}
+  - markUnfinishedSprite: {instanceID: 0}
+  - markFinishedSprite: {instanceID: 0}
+  - taskFont: {fileID: 11400000, guid: 2d5e74ca68cea2b44a24dbb9ca93a92a, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

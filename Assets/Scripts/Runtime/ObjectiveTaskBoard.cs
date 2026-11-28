@@ -55,7 +55,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
     public Color activeColor = Color.white;
     public Color completedColor = new Color(0.5f, 0.5f, 0.5f, 1f);
     public float rowHeight = 40f;
-    public float iconSize = 25f;
+    public float iconSize = 20f;
 
     [Header("Input")]
     [Tooltip("Action in InputSystem_Actions that expands or collapses the full task list (bound to Q).")]
@@ -77,7 +77,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
         public GameObject root;
         public Image icon;
         public TMP_Text label;
-        public FontStyles baseStyle;
+        public FontStyles baseStyle = FontStyles.Normal;
         public bool unlocked;
         public bool completed;
         public bool expired;
@@ -249,10 +249,24 @@ public class ObjectiveTaskBoard : MonoBehaviour
         icon.transform.SetParent(rootObj.transform, false);
         icon.preserveAspect = true;
         RectTransform iconRect = icon.rectTransform;
-        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
-        iconRect.pivot = new Vector2(0f, 0.5f);
-        iconRect.sizeDelta = new Vector2(iconSize, iconSize);
-        iconRect.anchoredPosition = Vector2.zero;
+        
+        // Set to native sprite resolution, then scale down
+        if (icon.sprite != null)
+        {
+            float nativeWidth = icon.sprite.rect.width;
+            float nativeHeight = icon.sprite.rect.height;
+            float scaleFactor = iconSize / Mathf.Max(nativeWidth, nativeHeight);
+            iconRect.sizeDelta = new Vector2(nativeWidth * scaleFactor, nativeHeight * scaleFactor);
+        }
+        else
+        {
+            iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+        }
+        
+        iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0f);
+        iconRect.pivot = new Vector2(0f, 0f);
+        iconRect.anchoredPosition = new Vector2(6f, -12f);
+        iconRect.localRotation = Quaternion.Euler(0, 0, 45f);
 
         TextMeshProUGUI label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI))
             .GetComponent<TextMeshProUGUI>();
@@ -260,8 +274,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
         RectTransform labelRect = label.rectTransform;
         labelRect.anchorMin = Vector2.zero;
         labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(iconSize + 10f, 0f);
-        labelRect.offsetMax = Vector2.zero;
+        labelRect.offsetMin = new Vector2(iconSize + 10f - 8f, -6f);
+        labelRect.offsetMax = new Vector2(0f, -12f);
         if (taskFont != null) label.font = taskFont;
         label.fontSize = fontSize;
         label.alignment = TextAlignmentOptions.Left;
@@ -297,15 +311,15 @@ public class ObjectiveTaskBoard : MonoBehaviour
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = new Vector2(1f, 1f);
         rect.pivot = new Vector2(0.5f, 1f);
-        rect.anchoredPosition = new Vector2(0f, -60f);
+        rect.anchoredPosition = new Vector2(0f, -68f);
         rect.sizeDelta = new Vector2(0f, 200f);
         return rect;
     }
 
     private void EnsureLayout()
     {
-        VerticalLayoutGroup layout = objectiveParent.GetComponent<VerticalLayoutGroup>();
-        if (layout == null) layout = objectiveParent.gameObject.AddComponent<VerticalLayoutGroup>();
+        if (!objectiveParent.TryGetComponent<VerticalLayoutGroup>(out VerticalLayoutGroup layout))
+            layout = objectiveParent.gameObject.AddComponent<VerticalLayoutGroup>();
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;

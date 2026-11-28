@@ -27,7 +27,6 @@ public class ComboLockPuzzle : MonoBehaviour
     
     [Header("Cylinder Settings")]
     [SerializeField] private List<Transform> _Cylinders = new List<Transform>();
-    [SerializeField] private float _RotationSpeed = 2f;
     [SerializeField] private float _SnapAngle = 36f; // 360 / 10 digits
     
     [Header("Input")]
@@ -74,8 +73,7 @@ public class ComboLockPuzzle : MonoBehaviour
         _PlayerMovement = _PlayerTransform.GetComponent<player_Movement>();
         _MouseMovement = _PlayerTransform.GetComponentInChildren<mouse_Movement>();
         _PlayerInteract = _PlayerTransform.GetComponent<player_Interact>();
-        _PlayerInteractor = _PlayerTransform.GetComponentInChildren<PlayerInteractor>(true);
-        _Inventory = FindObjectOfType<Inventory>();
+        _Inventory = FindAnyObjectByType<Inventory>();
         
         // Find DialogueUI if not assigned
         if (_DialogueUI == null)
