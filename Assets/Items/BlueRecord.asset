@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: PadlockNote
+  m_Name: BlueRecord
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Note From The Past
-  itemDescription: The one who finds this will understand that the beginning and the end are infinite, while time never stops unless you stop for it.
-  itemID: 10
-  itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}
+  itemName: Blue Label Record
+  itemDescription: 'A vinyl record with a blue label on it. It looks like a very jazzy inspired label. '
+  itemID: 15
+  itemSprite: {fileID: 0}

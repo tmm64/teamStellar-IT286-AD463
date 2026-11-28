@@ -5,6 +5,16 @@ using UnityEngine.Events;
 
 
 
+// A component on the same GameObject as a StoryInteractable that takes over the interaction with its own menu
+// (for example the Gramophone). Once MenuAvailable is true, the StoryInteractable still plays any pending
+// once-only event first, then opens this menu instead of its repeatable events or locked lines.
+public interface IInteractionMenu
+{
+    bool MenuAvailable { get; }
+    string MenuPrompt { get; }
+    void OpenMenu(DialogueUI dialogue);
+}
+
     [Serializable]
     public class StoryEvent
     {
@@ -58,15 +68,35 @@ using UnityEngine.Events;
         private FlagTracker progress;
         
 
-        public bool CanInteract => isActiveAndEnabled && !busy && SelectEvent(out _) != null;
+        public bool CanInteract => isActiveAndEnabled && !busy && (MenuReady(out _, out _) || SelectEvent(out _) != null);
 
         public string CurrentPrompt
         {
             get
             {
-                StoryEvent e = SelectEvent(out _);
-                return e != null && !string.IsNullOrWhiteSpace(e.prompt) ? e.prompt : prompt;
+                if (MenuReady(out IInteractionMenu menu, out StoryEvent pending))
+                    return pending == null ? menu.MenuPrompt : PromptFor(pending);
+                return PromptFor(SelectEvent(out _));
             }
+        }
+
+        private string PromptFor(StoryEvent e) => e != null && !string.IsNullOrWhiteSpace(e.prompt) ? e.prompt : prompt;
+
+        // True when a menu component (e.g. Gramophone) on this object is available. Once-only events whose
+        // requirements are met still play first: pending is that event, or null when the menu should open.
+        private bool MenuReady(out IInteractionMenu menu, out StoryEvent pending)
+        {
+            pending = null;
+            menu = GetComponent<IInteractionMenu>();
+            if (menu == null || !menu.MenuAvailable) return false;
+            for (int i = 0; i < EventCount; i++)
+            {
+                StoryEvent e = EventAt(i);
+                if (e == null || !e.onceOnly || IsUnavailable(e) || !RequirementsMet(e)) continue;
+                pending = e;
+                break;
+            }
+            return true;
         }
 
         private void OnEnable()
@@ -155,6 +185,12 @@ using UnityEngine.Events;
                 return false;
 
             StoryEvent e = SelectEvent(out bool locked);
+            bool useMenu = MenuReady(out IInteractionMenu menu, out StoryEvent pending);
+            if (useMenu && pending != null)
+            {
+                e = pending;
+                locked = false;
+            }
 
             // Check if this is part of a combo lock puzzle
             ComboLockPuzzle comboLock = GetComponentInParent<ComboLockPuzzle>();
@@ -172,9 +208,14 @@ using UnityEngine.Events;
                 return true;
             }
 
+            if (useMenu && pending == null)
+            {
+                menu.OpenMenu(dialogue);
+                return true;
+            }
+
             Gramophone gramophone = GetComponent<Gramophone>();
-            if (gramophone != null && gramophone.gramophoneSpeaker != null)
-                gramophone.gramophoneSpeaker.PlayOneShot(gramophone.gramophoneMusic, gramophone.volume);
+            if (gramophone != null) gramophone.PlayInspectMusic();
 
             if (locked) return dialogue.Show(lockedLines, lockedSpeakerIds, null);
             if (e.itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))

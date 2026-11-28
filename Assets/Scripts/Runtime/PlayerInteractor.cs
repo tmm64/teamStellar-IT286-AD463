@@ -39,7 +39,9 @@ using UnityEngine.InputSystem;
             
             if (dialogue.IsOpen)
             {
-                SetPrompt(controlLabel + " — Continue");
+                if (dialogue.IsChoosing) SetPrompt("W/S — Choose, " + controlLabel + " — Select");
+                else if (dialogue.IsLive && !string.IsNullOrEmpty(dialogue.LiveHint)) SetPrompt(dialogue.LiveHint);
+                else SetPrompt(controlLabel + " — Continue");
                 if (interact.WasPressedThisFrame()) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
