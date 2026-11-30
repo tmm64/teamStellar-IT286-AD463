@@ -45,6 +45,10 @@ public class player_Interact : MonoBehaviour
                 return;
             }
 
+            // The press that just closed a dialogue must not start another interaction.
+            if (dialogue.RecentlyClosed)
+                return;
+
             tryInteract();
         }
     }

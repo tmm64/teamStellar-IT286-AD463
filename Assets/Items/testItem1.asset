@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Test Object
   itemDescription: This is a test object, taken from the container Item.
-  itemID: 1
+  itemID: 100
   itemSprite: {fileID: 3197998635365230619, guid: 09811beb3ea8f864f9c1ac255b6e3d8e, type: 3}

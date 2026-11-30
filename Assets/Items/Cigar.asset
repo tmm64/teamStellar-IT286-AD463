@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Cigar
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Cigar
-  itemDescription: 'A cigar given by Salvatore. It can be used to fix the clock. It looks exactly like the ones from the room. Weird. '
-  itemID: 5
-  itemSprite: {fileID: 387361347757754812, guid: 755602fa01770db4ab8b9d3c1493441b, type: 3}
+  itemDescription: 'A cigar that looks very expensive. There may be someone who would enjoy this to take the edge off. '
+  itemID: 6
+  itemSprite: {fileID: 7482667652216324306, guid: 8b36ba319257b4c07b371b876cd56407, type: 3}

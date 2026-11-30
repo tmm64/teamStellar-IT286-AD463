@@ -27,7 +27,24 @@ public class Database : MonoBehaviour
             Debug.LogError("Assign an ItemDatabase asset to the Database component.", this);
             return;
         }
-        if (items.playerItems == null) items.playerItems = new List<Item>();
+
+        // Work on a runtime copy, so collecting or using items never changes the asset on disk or in the editor.
+        // Every time the game starts, the inventory is rebuilt from the starting lists.
+        items = Instantiate(items);
+        items.name = "Runtime Item Database";
+        items.playerItems = new List<Item>();
+        GiveStartingItems(items.startingItems);
+        if (Application.isEditor) GiveStartingItems(items.editorTestItems);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { Instance = null; }
+
+    private void GiveStartingItems(List<Item> list)
+    {
+        if (list == null) return;
+        foreach (Item item in list)
+            if (item != null && !items.playerItems.Contains(item)) items.playerItems.Add(item);
     }
 
     private void OnDestroy()
@@ -42,6 +59,7 @@ public class Database : MonoBehaviour
      */
     public static Item GetItemByID(int ID)
     {
+        if (Instance == null || Instance.items == null) return null;
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
 
@@ -52,15 +70,22 @@ public class Database : MonoBehaviour
      */
     public static bool HasItem(Item item)
     {
-        if (item == null) return false;
-        if (Instance.items.playerItems == null) return false;
+        // Compares the item asset itself, so two items that happen to share an itemID never get mixed up.
+        if (item == null || Instance == null || Instance.items == null || Instance.items.playerItems == null) return false;
+        return Instance.items.playerItems.Contains(item);
+    }
 
-        foreach (Item ownedItem in Instance.items.playerItems)
-        {
-            if (ownedItem.itemID == item.itemID) return true;
-        }
-
-        return false;
+    /**
+     * This function removes an item from the player's inventory, e.g. a key that is used up.
+     * @param item The item to remove.
+     * @return True if the player had the item and it was removed.
+     */
+    public static bool RemoveItem(Item item)
+    {
+        if (!HasItem(item)) return false;
+        Instance.items.playerItems.Remove(item);
+        Instance.inventoryUpdate?.Invoke();
+        return true;
     }
 
     /**
@@ -88,7 +113,7 @@ public class Database : MonoBehaviour
         if (item == null) return;
         
         if (Instance.items.playerItems == null) Instance.items.playerItems = new List<Item>();
-        if (GetItemByID(item.itemID) != null)
+        if (HasItem(item))
         {
             Debug.Log($"{item.itemName} is already in the inventory.");
             return;

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Wooden Number 2
   itemDescription: It's a number 2 carved into wood. It looks like it was ripped out of something. It looks like there's space for other numbers on either side of it.
-  itemID: 7
+  itemID: 700
   itemSprite: {fileID: -6118709397900277130, guid: abe81a653c3c02044939880578ad3a90, type: 3}
