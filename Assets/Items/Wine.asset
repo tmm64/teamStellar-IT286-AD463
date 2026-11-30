@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: MysteryNote
+  m_Name: Wine
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Mysterious Note
-  itemDescription: A mysterious note with a cryptic message. There's a code on the back of it. I wonder what this code is for...?
-  itemID: 3
-  itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}
+  itemName: Bottle of Wine
+  itemDescription: A bottle of vintage wine. Too expensive for my taste. But someone may like it.
+  itemID: 7
+  itemSprite: {fileID: 7482667652216324306, guid: 397f80a3e12b542589fbce0a7d875b47, type: 3}

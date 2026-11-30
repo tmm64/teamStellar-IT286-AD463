@@ -43,6 +43,8 @@ using UnityEngine.InputSystem;
                 if (interact.WasPressedThisFrame()) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
+            // Briefly ignore Interact after a dialogue closes, so the closing press cannot start another interaction.
+            bool pressed = interact.WasPressedThisFrame() && !dialogue.RecentlyClosed;
             if (inventory != null && inventory.inventoryMenu != null &&
                 inventory.inventoryMenu.activeInHierarchy)
             { SetPrompt(""); return; }
@@ -58,16 +60,24 @@ using UnityEngine.InputSystem;
 
             if (stairs != null)
             {
-                if (!stairs.CanUse) { SetPrompt(""); return; }
-                SetPrompt(controlLabel + " — " + stairs.Prompt);
-                if (interact.WasPressedThisFrame()) stairs.Use(body);
+                if (stairs.CanUse)
+                {
+                    SetPrompt(controlLabel + " — " + stairs.Prompt);
+                    if (pressed) stairs.Use(body);
+                }
+                else if (stairs.ShowsLockedMessage)
+                {
+                    SetPrompt(controlLabel + " — " + stairs.LockedPrompt);
+                    if (pressed) dialogue.Show(stairs.lockedLines, stairs.lockedSpeakerIds, null);
+                }
+                else SetPrompt("");
                 return;
             }
 
             if (target == null || !target.CanInteract) { SetPrompt(""); return; }
             SetPrompt(controlLabel + " — " + target.CurrentPrompt);
 
-            if (interact.WasPressedThisFrame()) target.Interact(dialogue);
+            if (pressed) target.Interact(dialogue);
         }
 
         private void SetPrompt(string value) { if (promptText != null) promptText.text = value; }

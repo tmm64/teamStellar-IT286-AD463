@@ -1,0 +1,340 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1623618334973196061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1980968060965543899}
+  m_Layer: 0
+  m_Name: Tutorial Suitcase Key Hunt 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1980968060965543899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623618334973196061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -20.358, y: -0.0036480254, z: 4.034}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8972384442840461460}
+  - {fileID: 618435235199794526}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3716191184162161117
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1980968060965543899}
+    m_Modifications:
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.56464
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.56464
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.56464
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.013999939
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.06964803
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.17000008
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.89348984
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.44908348
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 53.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PuzzleCode
+      value: 4632
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _SolvedFlagName
+      value: suitcase1-unlocked
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[0]'
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[1]'
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[2]'
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[3]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_LockedCylinders.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_LockedCylinders.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_LockedCylinders.Array.data[3]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.076
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: field of view
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_TargetDisplay
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_Name
+      value: 'Tutorial Suitcase Lock 1 '
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+--- !u!4 &618435235199794526 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 3716191184162161117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8424556578889002703 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 3716191184162161117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b0d9c5dc4dcb4130b1e286b0c29e862, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboLockPuzzle
+--- !u!1001 &5756437296421939846
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1980968060965543899}
+    m_Modifications:
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.46967
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.46967
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.46967
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.955407
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.29529223
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -34.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      propertyPath: m_Name
+      value: Tutorial Suitcase 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5976360959925950619}
+  m_SourcePrefab: {fileID: 100100000, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+--- !u!1 &8633260506059074094 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 5756437296421939846}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5976360959925950619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8633260506059074094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: LockedSuitcase1
+  prompt: Inspect Suitcase
+  onceOnly: 1
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This suitcase looks to be hidden under the broken siding of the stairs. '
+  - 'It looks like there''s a padlock on it. '
+  - Guess I need a code to unlock it.
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  lockedLines:
+  - I need another clue first.
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents:
+  - eventId: UnlockSuitcase1
+    prompt: Unlock Suitcase
+    onceOnly: 0
+    dialogueLines: []
+    dialogueSpeakerIds: []
+    silent: 1
+    requiredFlags:
+    - reception-note
+    requiredItems: []
+    flagsToSet: []
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8424556578889002703}
+          m_TargetAssemblyTypeName: ComboLockPuzzle, Assembly-CSharp
+          m_MethodName: StartPuzzle
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventId: Suitcase1Unlocked
+    prompt: Inspect Suitcase
+    onceOnly: 1
+    dialogueLines:
+    - You unlock the suitcase.
+    - There was some wine in there.
+    dialogueSpeakerIds: []
+    silent: 0
+    requiredFlags:
+    - suitcase1-unlocked
+    requiredItems: []
+    flagsToSet:
+    - wine-obtained
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+--- !u!4 &8972384442840461460 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3703833715889478162, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
+  m_PrefabInstance: {fileID: 5756437296421939846}
+  m_PrefabAsset: {fileID: 0}
