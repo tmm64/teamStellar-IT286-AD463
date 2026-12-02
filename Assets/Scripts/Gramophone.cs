@@ -81,6 +81,13 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     [Tooltip("Extra options shown in the menu, e.g. trying the padlock.")]
     public GramophoneOption[] extraOptions;
 
+    [Header("Broken")]
+    [Tooltip("Tick on the present-day scene's gramophone. While broken, records can't be played and the speed and winding options are hidden; extra options still show.")]
+    public bool broken;
+    [Tooltip("Optional: once this flag is set, the gramophone works again even if Broken is ticked.")]
+    public string repairedFlag;
+    [TextArea(2, 6)] public string[] brokenLines = { "The gramophone is broken.", "The needle arm is snapped and the crank won't turn." };
+
     [Header("Speeds")]
     public float[] speeds = { 33.3f, 45f, 78f };
     [Min(0)] public int startingSpeedIndex = 2;
@@ -100,6 +107,14 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     public Item windingItem;
     [TextArea(2, 6)] public string[] unwoundLines = { "The gramophone has wound down.", "It needs winding before it can play again." };
     [TextArea(2, 6)] public string[] windLines = { "You wind the gramophone back up." };
+
+    [Header("First Time It Runs Down")]
+    [Tooltip("Shown once, after the Unwound Lines, the first time the player finds it wound down (skipped if they already carry a Winding). A nudge to go looking for more.")]
+    [TextArea(2, 6)] public string[] firstUnwoundLines = { "I'll need something to wind this with.", "Maybe someone around the hotel could help me out." };
+    [Tooltip("Speaker IDs for the lines above. A single ID applies to every line, e.g. \"Thought McGruff\".")]
+    public string[] firstUnwoundSpeakerIds = { "Thought McGruff" };
+    [Tooltip("Set the first time it runs down, e.g. so an NPC's 'Ask for winding' option only shows up after that.")]
+    public string unwoundFlag = "gramophone-unwound";
 
     private DialogueUI dialogue;
 
@@ -128,6 +143,15 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         }
     }
 
+    public bool IsBroken => broken && (string.IsNullOrWhiteSpace(repairedFlag) || !FlagTracker.Current.HasFlag(repairedFlag));
+
+    // Can be called from a UnityEvent, e.g. when the player fixes it.
+    public void Repair()
+    {
+        broken = false;
+        if (!string.IsNullOrWhiteSpace(repairedFlag)) FlagTracker.Current.SetFlag(repairedFlag);
+    }
+
     public int PlaysLeft => Current.plays;
     public float CurrentSpeed => speeds != null && speeds.Length > 0 ? speeds[Mathf.Clamp(Current.speedIndex, 0, speeds.Length - 1)] : normalRpm;
 
@@ -144,7 +168,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     // Called by StoryInteractable for its normal (non-menu) events, as before.
     public void PlayInspectMusic()
     {
-        if (gramophoneSpeaker != null && gramophoneMusic != null)
+        if (!IsBroken && gramophoneSpeaker != null && gramophoneMusic != null)
             gramophoneSpeaker.PlayOneShot(gramophoneMusic, volume);
     }
 
@@ -156,9 +180,10 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         List<string> labels = new List<string>();
         List<Action> actions = new List<Action>();
 
+        bool isBroken = IsBroken;
         labels.Add("Play a record"); actions.Add(ShowRecordMenu);
-        if (speeds != null && speeds.Length > 1) { labels.Add("Change the speed"); actions.Add(ShowSpeedMenu); }
-        if (windingItem != null && Database.HasItem(windingItem) && Current.plays < maxPlays) { labels.Add("Wind the gramophone"); actions.Add(Wind); }
+        if (!isBroken && speeds != null && speeds.Length > 1) { labels.Add("Change the speed"); actions.Add(ShowSpeedMenu); }
+        if (!isBroken && windingItem != null && Database.HasItem(windingItem) && Current.plays < maxPlays) { labels.Add("Wind the gramophone"); actions.Add(Wind); }
 
         if (extraOptions != null)
             foreach (GramophoneOption option in extraOptions)
@@ -171,7 +196,8 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
 
         labels.Add("Leave"); actions.Add(null);
 
-        string status = $"<size=80%>Speed: {SpeedLabel(CurrentSpeed)}    Winding: {Current.plays}/{maxPlays}</size>";
+        string status = isBroken ? "<size=80%>It looks broken.</size>"
+            : $"<size=80%>Speed: {SpeedLabel(CurrentSpeed)}    Winding: {Current.plays}/{maxPlays}</size>";
         dialogue.ShowChoices(menuQuestion + "\n" + status, labels.ToArray(), speakerId, index =>
         {
             if (index >= 0 && actions[index] != null) actions[index]();
@@ -180,6 +206,12 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
 
     private void ShowRecordMenu()
     {
+        if (IsBroken)
+        {
+            Say(brokenLines, null, ShowMainMenu);
+            return;
+        }
+
         List<GramophoneRecord> owned = new List<GramophoneRecord>();
         if (records != null)
             foreach (GramophoneRecord record in records)
@@ -220,9 +252,14 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
 
     private void Play(GramophoneRecord record)
     {
+        if (IsBroken)
+        {
+            Say(brokenLines, null, ShowMainMenu);
+            return;
+        }
         if (Current.plays <= 0)
         {
-            Say(unwoundLines, null, ShowMainMenu);
+            Say(unwoundLines, null, FirstUnwoundHint);
             return;
         }
         Current.plays--;
@@ -252,6 +289,23 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
             Database.SetDescription(record.recordItem, message.updatedRecordDescription, message.appendToDescription);
         if (message.itemToGive != null) Database.TryAddItem(message.itemToGive);
         if (message.removeRecord) Database.RemoveItem(record.recordItem);
+    }
+
+    // The first time it is found wound down: sets Unwound Flag and, unless they already have a Winding, shows the hint once.
+    private void FirstUnwoundHint()
+    {
+        FlagTracker tracker = FlagTracker.Current;
+        if (!string.IsNullOrWhiteSpace(unwoundFlag)) tracker.SetFlag(unwoundFlag);
+
+        string hintId = $"gramophone:{gramophoneId}:first-unwound";
+        bool hasWinding = windingItem != null && Database.HasItem(windingItem);
+        if (tracker.IsComplete(hintId) || hasWinding || firstUnwoundLines == null || firstUnwoundLines.Length == 0)
+        {
+            ShowMainMenu();
+            return;
+        }
+        tracker.Complete(hintId, null);
+        Say(firstUnwoundLines, firstUnwoundSpeakerIds, ShowMainMenu);
     }
 
     private void Wind()

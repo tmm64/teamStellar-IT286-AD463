@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Rose Record
   itemDescription: 'A rose colored vinyl record. It seems to be in perfect condition. '
   itemID: 14
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 7482667652216324306, guid: 306b7171582b64f1fa4ba6ba8b798b7b, type: 3}

@@ -21,6 +21,8 @@ public class DialogueOption
     public Item[] requiredItems;
     [Tooltip("Hidden once any of these flags is set.")]
     public string[] hiddenWhenFlags;
+    [Tooltip("Hidden while the player has any of these items, e.g. Winding, so it is only offered when they've run out.")]
+    public Item[] hiddenWhenItems;
 
     [Header("Conversation")]
     [TextArea(2, 6)] public string[] dialogueLines;
@@ -99,6 +101,9 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
         if (option.requiredItems != null)
             foreach (Item item in option.requiredItems)
                 if (item != null && !Database.HasItem(item)) return false;
+        if (option.hiddenWhenItems != null)
+            foreach (Item item in option.hiddenWhenItems)
+                if (item != null && Database.HasItem(item)) return false;
         return true;
     }
 

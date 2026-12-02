@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Blue Label Record
   itemDescription: 'A vinyl record with a blue label on it. It looks like a very jazzy inspired label. '
   itemID: 15
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 7482667652216324306, guid: 3096795f41c9c49c29aaabdb4a20ce40, type: 3}

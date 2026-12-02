@@ -62,11 +62,11 @@ MonoBehaviour:
       completeFlag: cigar-box-complete
     - taskId: find-records
       text: Find All 5 Records
-      unlockFlag: record-hunt
+      unlockFlag: gramophone-interacted
       completeFlag: all-records-received
     - taskId: play-hidden-messages
       text: Play All Hidden Messages
-      unlockFlag: record-hunt
+      unlockFlag: gramophone-interacted
       completeFlag: all-hidden-messages
   - objectiveId: objective3
     leadText: Investigate Ballroom

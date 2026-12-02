@@ -14,6 +14,8 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     [Header("When It Can Be Used")]
     [Tooltip("Setting the time becomes available once all of these flags are set.")]
     public string[] requiredFlags = { "clock-fixed" };
+    [Tooltip("Not offered once any of these flags is set, e.g. the other timeline's clock was already solved.")]
+    public string[] hiddenWhenFlags;
     public string prompt = "Set the Time";
 
     [Header("Time")]
@@ -36,6 +38,8 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     [Header("When Solved")]
     [Tooltip("Set when the right time is entered. After that, the StoryInteractable's events take over again (e.g. a once-only 'Check Compartment' event that requires this flag).")]
     public string solvedFlag = "clock-compartment-open";
+    [Tooltip("Optional: extra flags set when solved, e.g. clock-solved-in-past so the other timeline can react.")]
+    public string[] flagsToSet;
     [Tooltip("Optional: item given when solved.")]
     public Item itemToGive;
     [Tooltip("e.g. turn on the open compartment, play an animation or a sound.")]
@@ -79,7 +83,15 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     public bool Solved => solved || (!string.IsNullOrWhiteSpace(solvedFlag) && FlagTracker.Current.HasFlag(solvedFlag));
 
     // IInteractionMenu
-    public bool MenuAvailable => isActiveAndEnabled && !Solved && FlagTracker.Current.HasAll(requiredFlags);
+    public bool MenuAvailable => isActiveAndEnabled && !Solved && FlagTracker.Current.HasAll(requiredFlags) && !HasAny(hiddenWhenFlags);
+
+    private static bool HasAny(string[] flags)
+    {
+        if (flags == null) return false;
+        foreach (string flag in flags)
+            if (FlagTracker.Current.HasFlag(flag)) return true;
+        return false;
+    }
     public string MenuPrompt => prompt;
 
     private void Awake()
@@ -124,6 +136,8 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     {
         solved = true;
         if (!string.IsNullOrWhiteSpace(solvedFlag)) FlagTracker.Current.SetFlag(solvedFlag);
+        if (flagsToSet != null)
+            foreach (string flag in flagsToSet) FlagTracker.Current.SetFlag(flag);
         if (itemToGive != null) Database.TryAddItem(itemToGive);
         onSolved.Invoke();
         Say(solvedLines, Exit);

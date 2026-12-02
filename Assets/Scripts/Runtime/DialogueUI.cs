@@ -77,14 +77,15 @@ including pausing player controls while reading. */
             if (options == null || options.Length == 0) return false;
             if (!CanOpen()) return false;
 
-            choicePrompt = prompt;
+            choicePrompt = string.IsNullOrWhiteSpace(prompt) ? prompt : Styled(prompt, speakerId, out _);
             choiceOptions = options;
             choiceSpeakerId = speakerId;
             choiceIndex = 0;
             IsChoosing = true;
             Open(readToEnd => onChosen?.Invoke(readToEnd ? choiceIndex : -1));
             lineShownAt = Time.unscaledTime;
-            bodyText.color = ColorFor(choiceSpeakerId);
+            Styled("", choiceSpeakerId, out Color color);
+            bodyText.color = color;
             RenderChoices();
             return true;
         }
@@ -100,7 +101,8 @@ including pausing player controls while reading. */
             LiveHint = hint;
             Open(onClosed);
             lineShownAt = Time.unscaledTime;
-            bodyText.color = ColorFor(speakerId);
+            Styled("", speakerId, out Color color); // live boxes (e.g. the clock) take the color, not the text styles
+            bodyText.color = color;
             bodyText.text = text;
             return true;
         }
@@ -186,22 +188,45 @@ including pausing player controls while reading. */
 
         private void ShowLine(int index)
         {
-            bodyText.text = lines[index];
             lineShownAt = Time.unscaledTime;
             string speakerId = null;
             if (speakerIds != null && speakerIds.Length == 1) speakerId = speakerIds[0];
             else if (speakerIds != null && index < speakerIds.Length) speakerId = speakerIds[index];
-            bodyText.color = ColorFor(speakerId);
+            bodyText.text = Styled(lines[index], speakerId, out Color color);
+            bodyText.color = color;
         }
 
-        private Color ColorFor(string speakerId)
+        /**
+         * Applies a Speaker ID to a line. The ID can mix a speaker with style words in any order, e.g. "Thought McGruff",
+         * "McGruff Thought" or "Whisper Eleanor": the speaker gives the color, the style words format the text.
+         */
+        private string Styled(string text, string rawSpeakerId, out Color color)
         {
-            if (string.IsNullOrWhiteSpace(speakerId)) return defaultColor;
-            if (speakers != null && speakers.TryGetColor(speakerId, out Color color)) return color;
+            color = defaultColor;
+            if (string.IsNullOrWhiteSpace(rawSpeakerId)) return text;
+            if (speakers == null)
+            {
+                Debug.LogWarning($"DialogueUI: no DialogueSpeakerPalette found, so '{rawSpeakerId}' uses the default color.", this);
+                return text;
+            }
 
-            Debug.LogWarning($"DialogueUI: no speaker with ID '{speakerId}' in the DialogueSpeakerPalette. Using the default color.", this);
-            return defaultColor;
+            string speakerId = speakers.ParseSpeakerId(rawSpeakerId, foundStyles);
+            if (speakerId != null)
+            {
+                if (speakers.TryGetColor(speakerId, out Color speakerColor)) color = speakerColor;
+                else Debug.LogWarning($"DialogueUI: no speaker with ID '{speakerId}' in the DialogueSpeakerPalette (from Speaker ID '{rawSpeakerId}'). Using the default color.", this);
+            }
+
+            foreach (DialogueStyle style in foundStyles)
+            {
+                if (style.overrideColor) color = style.color;
+                color.a *= style.opacity;
+                text = style.Apply(text);
+            }
+            return text;
         }
+
+        private readonly List<DialogueStyle> foundStyles = new List<DialogueStyle>();
 
         private void Pause(Behaviour behaviour)
         {

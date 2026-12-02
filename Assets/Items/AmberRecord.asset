@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Amber Records Vinyl
   itemDescription: 'A vinyl record of a hidden gem from the countryside. I can''t believe this was just lying around. '
   itemID: 16
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 7482667652216324306, guid: 850ca524af5414aabbf3a4bbbdc57662, type: 3}

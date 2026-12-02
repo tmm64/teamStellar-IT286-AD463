@@ -43,7 +43,7 @@ and it persists across scene changes without saving to disk. */
         {
             if (required == null) return true;
             foreach (string flag in required)
-                if (!HasFlag(flag)) return false;
+                if (!string.IsNullOrWhiteSpace(flag) && !HasFlag(flag)) return false; // an empty slot is ignored
             return true;
         }
 

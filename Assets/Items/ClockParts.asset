@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Clock Parts
   itemDescription: 'What looks to be parts from the inner workings of a clock. '
   itemID: 10
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 3197998635365230619, guid: 09811beb3ea8f864f9c1ac255b6e3d8e, type: 3}

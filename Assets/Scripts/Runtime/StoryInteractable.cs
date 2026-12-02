@@ -15,6 +15,9 @@ public interface IInteractionMenu
     void OpenMenu(DialogueUI dialogue);
 }
 
+    // How the player has to be positioned for an event to happen (see player_Movement's crouch and crawl).
+    public enum PlayerStance { Any, Standing, Crouching, Crawling, CrouchingOrCrawling }
+
     [Serializable]
     public class StoryEvent
     {
@@ -31,6 +34,12 @@ public interface IInteractionMenu
         [Tooltip("Flags that must all be set before this event can run.")]
         public string[] requiredFlags;
         public Item[] requiredItems;
+        [Tooltip("The player has to be standing, crouching or crawling for this event. Events with a stance are checked before events set to Any.")]
+        public PlayerStance requiredStance = PlayerStance.Any;
+        [Tooltip("This event disappears for good once any of these flags is set, e.g. a path the player didn't take.")]
+        public string[] hiddenWhenFlags;
+        [Tooltip("This event is skipped while the player has any of these items.")]
+        public Item[] hiddenWhenItems;
         [Tooltip("Removes the Required Items from the inventory when this event completes (one-time use, e.g. a key).")]
         public bool consumeRequiredItems;
         public string[] flagsToSet;
@@ -52,6 +61,12 @@ public interface IInteractionMenu
         public bool silent;
         public string[] requiredFlags;
         public Item[] requiredItems;
+        [Tooltip("The player has to be standing, crouching or crawling for this event. If nothing on this object fits the player's stance, it can't be interacted with at all (no prompt).")]
+        public PlayerStance requiredStance = PlayerStance.Any;
+        [Tooltip("This event disappears for good once any of these flags is set (no locked lines either), e.g. a path the player didn't take.")]
+        public string[] hiddenWhenFlags;
+        [Tooltip("This event is skipped while the player has any of these items.")]
+        public Item[] hiddenWhenItems;
         [Tooltip("Removes the Required Items from the inventory when this event completes (one-time use, e.g. a key).")]
         public bool consumeRequiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
@@ -127,6 +142,9 @@ public interface IInteractionMenu
                     silent = silent,
                     requiredFlags = requiredFlags,
                     requiredItems = requiredItems,
+                    requiredStance = requiredStance,
+                    hiddenWhenFlags = hiddenWhenFlags,
+                    hiddenWhenItems = hiddenWhenItems,
                     consumeRequiredItems = consumeRequiredItems,
                     flagsToSet = flagsToSet,
                     itemToCollect = itemToCollect,
@@ -140,24 +158,66 @@ public interface IInteractionMenu
         private static bool IsFinished(StoryEvent e) =>
             e.onceOnly && !string.IsNullOrWhiteSpace(e.eventId) && FlagTracker.Current.IsComplete(e.eventId);
 
-        private static bool IsUnavailable(StoryEvent e) => string.IsNullOrWhiteSpace(e.eventId) || IsFinished(e);
+        private static bool IsUnavailable(StoryEvent e) =>
+            string.IsNullOrWhiteSpace(e.eventId) || IsFinished(e) || ClosedByFlags(e) || HiddenByItems(e);
 
-        // Returns the first available event whose requirements are met. If none are, returns the main event
-        // with locked=true so its locked lines play, but only while the main event itself is still available.
+        // Flags are never removed, so a path closed by a flag stays closed (it also counts as finished for Hide After Completion).
+        private static bool ClosedByFlags(StoryEvent e)
+        {
+            if (e.hiddenWhenFlags == null) return false;
+            foreach (string flag in e.hiddenWhenFlags)
+                if (FlagTracker.Current.HasFlag(flag)) return true;
+            return false;
+        }
+
+        private static bool HiddenByItems(StoryEvent e)
+        {
+            if (e.hiddenWhenItems == null) return false;
+            foreach (Item item in e.hiddenWhenItems)
+                if (item != null && Database.HasItem(item)) return true;
+            return false;
+        }
+
+        // Returns the first available event whose requirements are met. Events that need a stance (crouching,
+        // crawling...) are checked first, so they win over a general "Any" event. If none are met, returns the main
+        // event with locked=true so its locked lines play, but only while the main event itself is still available
+        // and the player's stance fits it (otherwise there is nothing to interact with).
         private StoryEvent SelectEvent(out bool locked)
         {
             locked = false;
-            for (int i = 0; i < EventCount; i++)
-            {
-                StoryEvent e = EventAt(i);
-                if (e == null || IsUnavailable(e)) continue;
-                if (RequirementsMet(e)) return e;
-            }
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 0; i < EventCount; i++)
+                {
+                    StoryEvent e = EventAt(i);
+                    if (e == null || IsUnavailable(e)) continue;
+                    bool needsStance = e.requiredStance != PlayerStance.Any;
+                    if (needsStance != (pass == 0)) continue;
+                    if (RequirementsMet(e)) return e;
+                }
 
             StoryEvent main = EventAt(0);
-            if (IsUnavailable(main)) return null;
+            if (IsUnavailable(main) || !StanceMatches(main.requiredStance)) return null;
             locked = true;
             return main;
+        }
+
+        private static player_Movement player;
+
+        private static bool StanceMatches(PlayerStance stance)
+        {
+            if (stance == PlayerStance.Any) return true;
+            if (player == null) player = FindAnyObjectByType<player_Movement>(FindObjectsInactive.Include);
+            if (player == null) return false;
+
+            bool crouching = player.IsCrouching, crawling = player.IsCrawling;
+            switch (stance)
+            {
+                case PlayerStance.Standing: return !crouching && !crawling;
+                case PlayerStance.Crouching: return crouching;
+                case PlayerStance.Crawling: return crawling;
+                case PlayerStance.CrouchingOrCrawling: return crouching || crawling;
+                default: return true;
+            }
         }
 
         private bool AllEventsFinished()
@@ -165,17 +225,18 @@ public interface IInteractionMenu
             for (int i = 0; i < EventCount; i++)
             {
                 StoryEvent e = EventAt(i);
-                if (e != null && !IsFinished(e)) return false;
+                if (e != null && !IsFinished(e) && !ClosedByFlags(e)) return false;
             }
             return true;
         }
 
         private static bool RequirementsMet(StoryEvent e)
         {
+            if (!StanceMatches(e.requiredStance)) return false;
             if (!FlagTracker.Current.HasAll(e.requiredFlags)) return false;
             if (e.requiredItems != null)
                 foreach (Item item in e.requiredItems)
-                    if (!Database.HasItem(item)) return false;
+                    if (item != null && !Database.HasItem(item)) return false; // an empty slot is ignored
             return true;
         }
 

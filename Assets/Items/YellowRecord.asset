@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Yellow Record
   itemDescription: A yellow colored record. There's nothing that impressive about it.
   itemID: 17
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 7482667652216324306, guid: 6fb4b00e95d954ebc9333af557d2cb38, type: 3}

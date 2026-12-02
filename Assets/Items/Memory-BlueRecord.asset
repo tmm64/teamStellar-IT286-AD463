@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Memory - Blue Record
   itemDescription: A voice reminded someone to set the clock's alarm for a certain time. I couldn't make out the voice, but it sounded familiar.
   itemID: 19
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 8939871214234968562, guid: 7b13d8864d76dc64a86a0af6fb66a498, type: 3}

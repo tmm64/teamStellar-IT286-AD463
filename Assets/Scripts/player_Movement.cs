@@ -11,6 +11,9 @@ using UnityEngine.InputSystem;
 public class player_Movement : MonoBehaviour
 {
     private enum Stance { Standing, Crouching, Crawling };
+    // Read by StoryInteractable so an interaction can depend on how the player is positioned.
+    public bool IsCrouching => stance == Stance.Crouching;
+    public bool IsCrawling => stance == Stance.Crawling;
     [SerializeField] private float speedWalk = 5.5f;
     [SerializeField] private float speedSprint = 9.25f;
     [SerializeField] private float speedCrouch = 2.8f;

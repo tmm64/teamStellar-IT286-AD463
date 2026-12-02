@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Memory - Scratched Record
   itemDescription: The record was too scratched to hear much, but I heard some locations. I heard Night Stand, Sofa, Lounge, but what's Ev? Maybe a person's name?
   itemID: 18
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 8939871214234968562, guid: 7b13d8864d76dc64a86a0af6fb66a498, type: 3}

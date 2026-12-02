@@ -14,7 +14,7 @@ using UnityEngine.Events;
         public string hideWhenEventComplete;
 
         [Header("Event When Flags Are Met")]
-        [Tooltip("Optional: records this event in FlagTracker so it fires only once, even across scene changes. Leave empty to fire once each time this gate is enabled.")]
+        [Tooltip("Optional: records this event in FlagTracker so it fires only once, even across scene changes (its dialogue plays once; objects it turns on/off stay that way when the scene loads again). Leave empty to fire every time this gate is enabled, e.g. on every scene load.")]
         public string eventId;
         [Tooltip("Flags this gate sets for other objects when the event fires.")]
         public string[] flagsToSet;
@@ -69,6 +69,20 @@ using UnityEngine.Events;
 
             bool eventDone = !string.IsNullOrWhiteSpace(eventId) && progress.IsComplete(eventId);
             if (flagsMet && !fired && !eventDone) RunEvent();
+            else if (flagsMet && !fired && eventDone) RestoreObjects();
+        }
+
+        // The event already happened (e.g. before a scene change): put the objects it turned on/off back that way,
+        // without repeating its dialogue, flags or extra actions.
+        private void RestoreObjects()
+        {
+            fired = true;
+            if (activateOnEvent != null)
+                foreach (GameObject obj in activateOnEvent)
+                    if (obj != null) obj.SetActive(true);
+            if (deactivateOnEvent != null)
+                foreach (GameObject obj in deactivateOnEvent)
+                    if (obj != null) obj.SetActive(false);
         }
 
         private void RunEvent()

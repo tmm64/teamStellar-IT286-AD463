@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Scratched Record
   itemDescription: 'A scratched record. It looks like there''s a part of it that still plays music.  '
   itemID: 13
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 7482667652216324306, guid: 35bb8f2e28fb5423d8c8819353471adc, type: 3}
