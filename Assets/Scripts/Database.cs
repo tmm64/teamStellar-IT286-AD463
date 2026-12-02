@@ -12,6 +12,8 @@ public class Database : MonoBehaviour
     public ItemDatabase items; //Reference to the list in ItemDatabase.
     public static Database Instance { get; private set; } //Singleton instance, accessible from any script. 
     public event Action inventoryUpdate;
+    // Descriptions changed during play (e.g. after hearing a record's message). Session-only; item assets are never changed.
+    private readonly Dictionary<Item, string> descriptionOverrides = new Dictionary<Item, string>();
 
     private void Awake() //Singleton pattern, makes sure duplicate instances aren't made and if they are, destroy them. 
     {
@@ -86,6 +88,28 @@ public class Database : MonoBehaviour
         Instance.items.playerItems.Remove(item);
         Instance.inventoryUpdate?.Invoke();
         return true;
+    }
+
+    /**
+     * The item's description as the player should see it: the updated one if it was changed this playthrough.
+     */
+    public static string GetDescription(Item item)
+    {
+        if (item == null) return string.Empty;
+        if (Instance != null && Instance.descriptionOverrides.TryGetValue(item, out string text)) return text;
+        return item.itemDescription;
+    }
+
+    /**
+     * Changes an item's description for the rest of this playthrough.
+     * @param append True adds the text on a new paragraph after the current description; false replaces it.
+     */
+    public static void SetDescription(Item item, string text, bool append)
+    {
+        if (item == null || Instance == null || string.IsNullOrWhiteSpace(text)) return;
+        string current = GetDescription(item);
+        Instance.descriptionOverrides[item] = append && !string.IsNullOrWhiteSpace(current) ? current + "\n\n" + text : text;
+        Instance.inventoryUpdate?.Invoke();
     }
 
     /**
