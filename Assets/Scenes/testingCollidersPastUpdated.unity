@@ -6601,7 +6601,8 @@ MonoBehaviour:
     - couch-checked
     requiredItems: []
     requiredStance: 3
-    hiddenWhenFlags: []
+    hiddenWhenFlags:
+    - learned-the-spot
     hiddenWhenItems: []
     consumeRequiredItems: 0
     flagsToSet:
