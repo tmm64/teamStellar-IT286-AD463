@@ -62,7 +62,7 @@ MonoBehaviour:
     m_Value: 5
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.8773585, g: 0.82785, b: 0.8070043, a: 1}
+    m_Value: {r: 0.9150943, g: 0.86979693, b: 0.85898006, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.9177784, z: 0.6926539, w: 0.11029412}
+    m_Value: {x: 1, y: 0.9786387, z: 0.9014186, w: 0.11029412}
   midtones:
     m_OverrideState: 1
     m_Value: {x: 1, y: 0.99543464, z: 0.9601274, w: 0.11029413}

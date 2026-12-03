@@ -14,7 +14,7 @@ public class Chronolocket : MonoBehaviour
      */
     private InputAction inputChronolocket;
     private bool canUseLocket;
-    public Inventory inventoryRef; //This gets populated at runtime !!!
+    private Inventory inventoryRef; //This gets populated at runtime !!!
     
     [SerializeField] private int sceneIndex1 = 4;
     [SerializeField] private int sceneIndex2 = 5;

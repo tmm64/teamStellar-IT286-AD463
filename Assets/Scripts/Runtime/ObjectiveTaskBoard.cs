@@ -5,37 +5,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-[Serializable]
-public class ObjectiveTask
-{
-    [Tooltip("Unique within its objective.")]
-    public string taskId;
-    [TextArea(1, 3)] public string text;
-    [Tooltip("Optional: the task only appears once this flag is set. Leave empty to show as soon as the objective starts.")]
-    public string unlockFlag;
-    [Tooltip("Optional: once this flag is set the task is checked off, struck through, greyed out and hidden after a delay.")]
-    public string completeFlag;
-}
-
-[Serializable]
-public class Objective
-{
-    [Tooltip("Unique ID for this objective (e.g. tutorial, level2). Used as the completion record ID.")]
-    public string objectiveId;
-    [Tooltip("Shown next to 'Current Lead :'.")]
-    public string leadText;
-    [Tooltip("Flags that must all be set before this objective becomes active. Leave empty for the starting objective.")]
-    public string[] requiredFlags;
-    [Tooltip("Flag set when every unlocked task in this objective is complete. Use it as a required flag on the next objective.")]
-    public string completionFlag;
-    public ObjectiveTask[] tasks;
-}
-
-// Drives the tasksCurrent HUD for the active objective.
+// Drives the tasksCurrent HUD for the active objective. Objectives and tasks come from the shared ObjectiveDatabase asset.
 public class ObjectiveTaskBoard : MonoBehaviour
 {
     [Header("Objectives")]
-    public Objective[] objectives;
+    [Tooltip("Shared asset holding every objective and task. Leave empty to load Resources/ObjectiveDatabase.")]
+    public ObjectiveDatabase objectiveDatabase;
 
     [Header("References")]
     [Tooltip("Parent for the task rows. Created automatically under this object if left empty.")]
@@ -89,6 +64,10 @@ public class ObjectiveTaskBoard : MonoBehaviour
         tracker = FlagTracker.Current;
         tracker.Changed += Refresh;
 
+        if (objectiveDatabase == null) objectiveDatabase = ObjectiveDatabase.LoadDefault();
+        if (objectiveDatabase == null)
+            Debug.LogError($"ObjectiveTaskBoard: no ObjectiveDatabase assigned and none found at Resources/{ObjectiveDatabase.ResourcesName}.", this);
+
         toggleAction = InputSystem.actions.FindAction(toggleActionName);
         if (toggleAction == null)
             Debug.LogError($"ObjectiveTaskBoard: no '{toggleActionName}' action found in InputSystem_Actions.", this);
@@ -141,8 +120,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
     // Objectives are checked in list order. The first one whose required flags are set and that is not yet complete is active.
     private Objective FindActiveObjective()
     {
-        if (objectives == null) return null;
-        foreach (Objective objective in objectives)
+        if (objectiveDatabase == null || objectiveDatabase.objectives == null) return null;
+        foreach (Objective objective in objectiveDatabase.objectives)
         {
             if (objective == null || string.IsNullOrWhiteSpace(objective.objectiveId)) continue;
             if (tracker.IsComplete(CompletionId(objective))) continue;
@@ -153,9 +132,11 @@ public class ObjectiveTaskBoard : MonoBehaviour
 
     private static string CompletionId(Objective objective) => "objective:" + objective.objectiveId;
 
-    // Complete when at least one task is unlocked and every unlocked task has its completeFlag set.
+    // Complete when the objective's finishFlag is set, or when at least one task is unlocked and every unlocked task
+    // has its completeFlag set.
     private bool IsObjectiveDone(Objective objective)
     {
+        if (!string.IsNullOrWhiteSpace(objective.finishFlag) && tracker.HasFlag(objective.finishFlag)) return true;
         int unlocked = 0;
         foreach (ObjectiveTask task in objective.tasks ?? Array.Empty<ObjectiveTask>())
         {

@@ -12,6 +12,8 @@ public class Database : MonoBehaviour
     public ItemDatabase items; //Reference to the list in ItemDatabase.
     public static Database Instance { get; private set; } //Singleton instance, accessible from any script. 
     public event Action inventoryUpdate;
+    // Descriptions changed during play (e.g. after hearing a record's message). Session-only; item assets are never changed.
+    private readonly Dictionary<Item, string> descriptionOverrides = new Dictionary<Item, string>();
 
     private void Awake() //Singleton pattern, makes sure duplicate instances aren't made and if they are, destroy them. 
     {
@@ -27,7 +29,24 @@ public class Database : MonoBehaviour
             Debug.LogError("Assign an ItemDatabase asset to the Database component.", this);
             return;
         }
-        if (items.playerItems == null) items.playerItems = new List<Item>();
+
+        // Work on a runtime copy, so collecting or using items never changes the asset on disk or in the editor.
+        // Every time the game starts, the inventory is rebuilt from the starting lists.
+        items = Instantiate(items);
+        items.name = "Runtime Item Database";
+        items.playerItems = new List<Item>();
+        GiveStartingItems(items.startingItems);
+        if (Application.isEditor) GiveStartingItems(items.editorTestItems);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { Instance = null; }
+
+    private void GiveStartingItems(List<Item> list)
+    {
+        if (list == null) return;
+        foreach (Item item in list)
+            if (item != null && !items.playerItems.Contains(item)) items.playerItems.Add(item);
     }
 
     private void OnDestroy()
@@ -42,6 +61,7 @@ public class Database : MonoBehaviour
      */
     public static Item GetItemByID(int ID)
     {
+        if (Instance == null || Instance.items == null) return null;
         return Instance.items.playerItems.FirstOrDefault(i => i != null && i.itemID == ID);
     }
 
@@ -52,15 +72,44 @@ public class Database : MonoBehaviour
      */
     public static bool HasItem(Item item)
     {
-        if (item == null) return false;
-        if (Instance.items.playerItems == null) return false;
+        // Compares the item asset itself, so two items that happen to share an itemID never get mixed up.
+        if (item == null || Instance == null || Instance.items == null || Instance.items.playerItems == null) return false;
+        return Instance.items.playerItems.Contains(item);
+    }
 
-        foreach (Item ownedItem in Instance.items.playerItems)
-        {
-            if (ownedItem.itemID == item.itemID) return true;
-        }
+    /**
+     * This function removes an item from the player's inventory, e.g. a key that is used up.
+     * @param item The item to remove.
+     * @return True if the player had the item and it was removed.
+     */
+    public static bool RemoveItem(Item item)
+    {
+        if (!HasItem(item)) return false;
+        Instance.items.playerItems.Remove(item);
+        Instance.inventoryUpdate?.Invoke();
+        return true;
+    }
 
-        return false;
+    /**
+     * The item's description as the player should see it: the updated one if it was changed this playthrough.
+     */
+    public static string GetDescription(Item item)
+    {
+        if (item == null) return string.Empty;
+        if (Instance != null && Instance.descriptionOverrides.TryGetValue(item, out string text)) return text;
+        return item.itemDescription;
+    }
+
+    /**
+     * Changes an item's description for the rest of this playthrough.
+     * @param append True adds the text on a new paragraph after the current description; false replaces it.
+     */
+    public static void SetDescription(Item item, string text, bool append)
+    {
+        if (item == null || Instance == null || string.IsNullOrWhiteSpace(text)) return;
+        string current = GetDescription(item);
+        Instance.descriptionOverrides[item] = append && !string.IsNullOrWhiteSpace(current) ? current + "\n\n" + text : text;
+        Instance.inventoryUpdate?.Invoke();
     }
 
     /**
@@ -88,7 +137,7 @@ public class Database : MonoBehaviour
         if (item == null) return;
         
         if (Instance.items.playerItems == null) Instance.items.playerItems = new List<Item>();
-        if (GetItemByID(item.itemID) != null)
+        if (HasItem(item))
         {
             Debug.Log($"{item.itemName} is already in the inventory.");
             return;

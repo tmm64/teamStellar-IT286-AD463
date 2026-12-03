@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Discarded Wood Chunk
   itemDescription: It looks like a piece of wood with the number 81 carved into it.
-  itemID: 6
+  itemID: 600
   itemSprite: {fileID: -6118709397900277130, guid: abe81a653c3c02044939880578ad3a90, type: 3}

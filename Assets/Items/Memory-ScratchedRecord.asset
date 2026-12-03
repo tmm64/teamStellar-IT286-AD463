@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: Memory-ScratchedRecord
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Memory - Scratched Record
+  itemDescription: The record was too scratched to hear much, but I heard some locations. I heard Night Stand, Sofa, Lounge, but what's Ev? Maybe a person's name?
+  itemID: 18
+  itemSprite: {fileID: 8939871214234968562, guid: 7b13d8864d76dc64a86a0af6fb66a498, type: 3}

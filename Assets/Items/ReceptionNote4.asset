@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: ReceptionNote4
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Rosalia Poster
+  itemDescription: 'A poster of Rosalia with some weird scribbling on it. The poster smells of roses.
+
+    L _ _ L , _ L _ _ , _ _ L _ , _ L L L '
+  itemID: 4
+  itemSprite: {fileID: 7482667652216324306, guid: 3763e3f15aaaf4026a53607d4fbfc73e, type: 3}

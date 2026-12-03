@@ -87,9 +87,16 @@ public class SafeLockPuzzle : MonoBehaviour
             _VirtualCamera.gameObject.SetActive(false);
     }
 
+    // Frame the puzzle was opened on. The F press that opened it is still "pressed this frame", so input is ignored
+    // until the next frame, or it would be read as a submit and show the wrong-code message right away.
+    private int _StartedFrame = -1;
+
     void Update()
     {
         if (!_IsPuzzleActive)
+            return;
+
+        if (Time.frameCount == _StartedFrame)
             return;
 
         // Check for submit input (F key)
@@ -271,6 +278,7 @@ public class SafeLockPuzzle : MonoBehaviour
 
         _IsPuzzleActive = true;
         _IsSubmitInProgress = false;
+        _StartedFrame = Time.frameCount;
         
         // Reset puzzle state
         _CodeStage = 0;
