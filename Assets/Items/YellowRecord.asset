@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: ClockInsignia
+  m_Name: YellowRecord
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: '"Memory" S.T. Clock Insignia'
-  itemDescription: The Insignia on the clock in the room was S.T. and it looked reptilian. There's only one man I know who fits that description.
-  itemID: 11
-  itemSprite: {fileID: 8185956555501184000, guid: db1ac02f1b0c70e418664e0ff955eb32, type: 3}
+  itemName: Yellow Record
+  itemDescription: A yellow colored record. There's nothing that impressive about it.
+  itemID: 17
+  itemSprite: {fileID: 7482667652216324306, guid: 6fb4b00e95d954ebc9333af557d2cb38, type: 3}

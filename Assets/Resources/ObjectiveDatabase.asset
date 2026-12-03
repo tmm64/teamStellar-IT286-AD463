@@ -17,6 +17,7 @@ MonoBehaviour:
     leadText: Inspect Lobby
     requiredFlags: []
     completionFlag: tutorial-completed
+    finishFlag: tutorial-complete
     tasks:
     - taskId: getting-situated
       text: Understand Your Situation
@@ -39,44 +40,42 @@ MonoBehaviour:
     requiredFlags:
     - tutorial-completed
     completionFlag: objective2-complete
+    finishFlag: unlocked-gramophone
     tasks:
     - taskId: unlock-room-145
       text: Unlock Room 145
       unlockFlag: 
       completeFlag: room145-unlocked
     - taskId: check-out-room
-      text: Investigate The Room
+      text: Investigate Room 145
       unlockFlag: room145-unlocked
-      completeFlag: padlock-puzzle
+      completeFlag: room145-investigated
     - taskId: unlock-gramophone
       text: Unlock Gramophone
-      unlockFlag: padlock-puzzle
-      completeFlag: objective2-finished
-    - taskId: explore-the-past
-      text: Explore The Past
-      unlockFlag: chronolocket-active
-      completeFlag: past-traveled
-    - taskId: past-cigar-box
-      text: Check Cigar Box
-      unlockFlag: past-traveled
-      completeFlag: cigar-box-clear-2
-    - taskId: past-clock
-      text: Check Clock
-      unlockFlag: past-traveled
-      completeFlag: clock-checked
-    - taskId: search-for-salvatore
-      text: Search For Salvatore
-      unlockFlag: search-for-sal
-      completeFlag: Interrogate-sal
-    - taskId: interrogate-salvatore
-      text: Ask Sal About The Clock
-      unlockFlag: Interrogate-sal
-      completeFlag: clock-item-gotten
+      unlockFlag: gramophone-interacted
+      completeFlag: unlocked-gramophone
+    - taskId: fix-clock
+      text: Fix Alarm Clock
+      unlockFlag: clock-interacted
+      completeFlag: clock-compartment-open
+    - taskId: investigate-cigar-box
+      text: Investigate Cigar Box
+      unlockFlag: cigar-box-interacted
+      completeFlag: cigar-box-complete
+    - taskId: find-records
+      text: Find All 5 Records
+      unlockFlag: gramophone-interacted
+      completeFlag: all-records-received
+    - taskId: play-hidden-messages
+      text: Play All Hidden Messages
+      unlockFlag: gramophone-interacted
+      completeFlag: all-hidden-messages
   - objectiveId: objective3
     leadText: Investigate Ballroom
     requiredFlags:
     - third-objective
     completionFlag: beta-complete
+    finishFlag: 
     tasks:
     - taskId: enter-ballroom
       text: Enter the Ballroom
