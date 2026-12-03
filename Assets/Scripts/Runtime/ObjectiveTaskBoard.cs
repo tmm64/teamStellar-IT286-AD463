@@ -132,9 +132,11 @@ public class ObjectiveTaskBoard : MonoBehaviour
 
     private static string CompletionId(Objective objective) => "objective:" + objective.objectiveId;
 
-    // Complete when at least one task is unlocked and every unlocked task has its completeFlag set.
+    // Complete when the objective's finishFlag is set, or when at least one task is unlocked and every unlocked task
+    // has its completeFlag set.
     private bool IsObjectiveDone(Objective objective)
     {
+        if (!string.IsNullOrWhiteSpace(objective.finishFlag) && tracker.HasFlag(objective.finishFlag)) return true;
         int unlocked = 0;
         foreach (ObjectiveTask task in objective.tasks ?? Array.Empty<ObjectiveTask>())
         {

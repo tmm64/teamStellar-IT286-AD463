@@ -189,7 +189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor1 (1)
+      value: Hotel Room 248
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -253,8 +253,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "148".
-  dialogueSpeakerIds: []
+  - Room Number reads "248".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -494,6 +498,40 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4352913, y: 0.21012497, z: 0.4536233}
   m_Center: {x: 0.021032333, y: -0.13412523, z: 0.27318835}
+--- !u!1 &68772473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 68772474}
+  m_Layer: 0
+  m_Name: Puzzle 2 Chronopads
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &68772474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68772473}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.975, y: 5.111, z: 16.705963}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2001982547}
+  - {fileID: 1231509550}
+  - {fileID: 1520384116}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &111072324
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +634,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor1
+      value: Hotel Room 148
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -661,7 +699,11 @@ MonoBehaviour:
   dialogueLines:
   - The door is locked.
   - Room Number reads "148".
-  dialogueSpeakerIds: []
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -1120,7 +1162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (6)
+      value: Hotel Room 349
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -1184,8 +1226,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "149".
-  dialogueSpeakerIds: []
+  - Room Number reads "349".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -1220,6 +1266,66 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.255353, y: 28.482952, z: 1}
   m_Center: {x: -0.08715032, y: -0.088212475, z: 0}
+--- !u!1 &273730553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &273730554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273730553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &273730555
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273730553}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1 &275251916
 GameObject:
   m_ObjectHideFlags: 0
@@ -1372,6 +1478,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 129.27742, y: 254.61516, z: 21.481514}
   m_Center: {x: -3.7778854, y: 88.41765, z: -29.163933}
+--- !u!4 &343784639 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5206200679800841909, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &350699282
 GameObject:
   m_ObjectHideFlags: 0
@@ -2156,7 +2267,7 @@ GameObject:
   - component: {fileID: 512728218}
   - component: {fileID: 512728217}
   m_Layer: 0
-  m_Name: CheckLobby
+  m_Name: 'Receive all Records '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2176,13 +2287,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlagGate
   target: {fileID: 0}
   requiredFlags:
-  - lobby-checked-1
-  - lobby-checked-2
-  - lobby-checked-3
+  - record1-recieved
+  - record2-recieved
+  - record3-recieved
+  - record4-recieved
+  - record5-recieved
   hideWhenEventComplete: 
   eventId: 
   flagsToSet:
-  - empty-lobby
+  - all-records-received
   activateOnEvent: []
   deactivateOnEvent: []
   animator: {fileID: 0}
@@ -2388,7 +2501,24 @@ MonoBehaviour:
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
-  additionalEvents: []
+  additionalEvents:
+  - eventId: AdditionalTalkin
+    prompt: Talk With Salvatore
+    onceOnly: 0
+    dialogueLines:
+    - 'What''em I payin'' you fou''? '
+    - Get goin' and solve this mystery!!
+    dialogueSpeakerIds:
+    - Salvatore
+    silent: 0
+    requiredFlags: []
+    requiredItems: []
+    consumeRequiredItems: 0
+    flagsToSet: []
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &533112879
 GameObject:
   m_ObjectHideFlags: 0
@@ -3046,7 +3176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor1 (2)
+      value: Hotel Room 348
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3110,8 +3240,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "148".
-  dialogueSpeakerIds: []
+  - Room Number reads "348".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -3439,23 +3573,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
   eventId: broken-clock
   prompt: Inspect Clock
-  onceOnly: 0
+  onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines:
-  - The clock seems to be broken ... but intentionally.
-  - The clock's face has been damaged and cannot work anymore.
-  - 'The minute hand is on the 8 and the hour hand is on the 12. '
+  - There is an ABY Alarm clock on the table.
+  - The clock's face has been damaged due to being shot at.
+  - 'It''s also missing parts. '
+  - Because of this, the hands are stuck at the time 9:25 and cannot move.
   dialogueSpeakerIds: []
   silent: 0
   requiredFlags:
-  - padlock-puzzle
+  - room145-unlocked
   requiredItems: []
   consumeRequiredItems: 0
   lockedLines:
   - I need another clue first.
   lockedSpeakerIds: []
   flagsToSet:
-  - 
+  - clock-interacted
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -3465,18 +3600,17 @@ MonoBehaviour:
     prompt: Fix the clock
     onceOnly: 0
     dialogueLines:
-    - 'You check the hole in the clock, and it matches the size of the cigar. '
-    - 'Pushing the cigar further into the clock you hear a click. '
-    - The face of the clock shattered and the only numbers that stayed intact were 8 and 12.
-    - A chunck of wood also feel out. It looks like the number 81.
+    - You put the parts back into the clock
+    - As you do, the hands of the clock are able to move again.
     dialogueSpeakerIds: []
     silent: 0
     requiredFlags:
     - clock-item-gotten
     requiredItems:
-    - {fileID: 11400000, guid: 0e628ba65f17844fea0bb4d297c4c6c5, type: 2}
-    consumeRequiredItems: 0
-    flagsToSet: []
+    - {fileID: 11400000, guid: f5ab669d13a60471abd2a36ff7b3d0d9, type: 2}
+    consumeRequiredItems: 1
+    flagsToSet:
+    - clock-fixed
     itemToCollect: {fileID: 0}
     onCompleted:
       m_PersistentCalls:
@@ -3502,6 +3636,203 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5876112, y: 0.44816685, z: 0.4423895}
   m_Center: {x: -0.12104082, y: 0.060851574, z: 0.02306223}
+--- !u!114 &624222130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624222127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c650197ac9d4fde93530ccd674a6e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClockPuzzle
+  requiredFlags:
+  - clock-fixed
+  prompt: Set the Time
+  startHour: 9
+  startMinute: 25
+  solutionHour: 12
+  solutionMinute: 25
+  minuteStep: 5
+  speakerId: 
+  instructions: Set the time on the clock.
+  wrongLines:
+  - You set the time, but nothing happens.
+  solvedLines:
+  - Click. A small compartment in the clock swings open.
+  - 'You grabbed a small piece of paper from within the compartment. '
+  solvedFlag: clock-compartment-open
+  itemToGive: {fileID: 11400000, guid: 834133b29269548c7a067f8fdd8db7e8, type: 2}
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
+  knob: {fileID: 343784639}
+  knobAxis: {x: 1, y: 0, z: 0}
+  knobDegreesPerHour: 90
+  knobDegreesPerMinuteStep: 30
+  hourHand: {fileID: 0}
+  minuteHand: {fileID: 0}
+  handAxis: {x: 0, y: 0, z: 1}
+  turnSpeed: 720
+  virtualCamera: {fileID: 958300014}
+  mainCamera: {fileID: 1315658772}
+  disableMainCamera: 1
+--- !u!1001 &629986140
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1497188566}
+    m_Modifications:
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1742.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -81.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1624.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9447515
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.3277874
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -38.269
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _DialogueUI
+      value: 
+      objectReference: {fileID: 5034947678729784802}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _MainCamera
+      value: 
+      objectReference: {fileID: 1315658772}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PuzzleCode
+      value: 1918
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _SolvedFlagName
+      value: cigar-box-unlocked1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PlayerTransform
+      value: 
+      objectReference: {fileID: 2111702032}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[0]'
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[3]'
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6008508077446776472, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: silent
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.941
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.711
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: field of view
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_TargetDisplay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_Name
+      value: Cigar Box Lock 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+--- !u!4 &629986141 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 629986140}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &629986142 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 629986140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b0d9c5dc4dcb4130b1e286b0c29e862, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboLockPuzzle
+--- !u!1 &629986143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 629986140}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &637878789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3788,7 +4119,7 @@ GameObject:
   - component: {fileID: 705433454}
   - component: {fileID: 705433453}
   m_Layer: 0
-  m_Name: FinalTutorialCheck
+  m_Name: 'Unlock Cigar Box Part 2 '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3806,43 +4137,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcced362cb480439a964257418af22a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlagGate
-  target: {fileID: 0}
+  target: {fileID: 934965292}
   requiredFlags:
-  - empty-lobby
-  - empty-reception
-  - luggages-checked
+  - open-hidden-compartment
   hideWhenEventComplete: 
-  eventId: final-tutorial
+  eventId: cigar-box-pt2
   flagsToSet:
-  - final-tutorial
+  - unlock-hidden-compartment
   activateOnEvent: []
-  deactivateOnEvent: []
+  deactivateOnEvent:
+  - {fileID: 629986143}
   animator: {fileID: 0}
   animatorTrigger: 
   dialogue: {fileID: 5034947678729784802}
-  dialogueLines:
-  - '"McGruff!!!"'
-  - '"What''s takin so long?"'
-  - '''Ugh... Guess I should talk to Salvatore and let him know what''s going on.'''
-  dialogueSpeakerIds:
-  - Salvatore
-  - Salvatore
-  - McGruff
+  dialogueLines: []
+  dialogueSpeakerIds: []
   onEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 531292586}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!4 &705433454
 Transform:
   m_ObjectHideFlags: 0
@@ -4278,7 +4590,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (3)
+      value: Hotel Room 249
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -4342,8 +4654,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "149".
-  dialogueSpeakerIds: []
+  - Room Number reads "249".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -4772,7 +5088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2
+      value: Hotel Room 149
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -4837,7 +5153,11 @@ MonoBehaviour:
   dialogueLines:
   - The door is locked.
   - Room Number reads "149".
-  dialogueSpeakerIds: []
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -5218,6 +5538,164 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 2, z: 5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &934965290
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1497188566}
+    m_Modifications:
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 19.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1742.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -81.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1624.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9447515
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.3277874
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -38.269
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _DialogueUI
+      value: 
+      objectReference: {fileID: 5034947678729784802}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _MainCamera
+      value: 
+      objectReference: {fileID: 1315658772}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PuzzleCode
+      value: 1225
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _SolvedFlagName
+      value: cigar-box-unlocked2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: _PlayerTransform
+      value: 
+      objectReference: {fileID: 2111702032}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[1]'
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: '_StartingDigits.Array.data[3]'
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6008508077446776472, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: silent
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.941
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703573206314457986, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.711
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: field of view
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913890877204571492, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_TargetDisplay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_Name
+      value: Cigar Box Lock 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+--- !u!4 &934965291 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4253526292710276227, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 934965290}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &934965292 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8557414345985930278, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 934965290}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &934965293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5150035101869371154, guid: 391b956446a124a1d95e18880074a0a9, type: 3}
+  m_PrefabInstance: {fileID: 934965290}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b0d9c5dc4dcb4130b1e286b0c29e862, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboLockPuzzle
 --- !u!1 &935894710 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -594046975763954334, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
@@ -5517,6 +5995,143 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b0d9c5dc4dcb4130b1e286b0c29e862, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComboLockPuzzle
+--- !u!1 &958300014
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 958300018}
+  - component: {fileID: 958300017}
+  - component: {fileID: 958300016}
+  - component: {fileID: 958300015}
+  m_Layer: 0
+  m_Name: VirtualClockPuzzleCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &958300015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958300014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!81 &958300016
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958300014}
+  m_Enabled: 1
+--- !u!20 &958300017
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958300014}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 37
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &958300018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958300014}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.10584617, y: 0.52938616, z: -0.044747807, w: -0.8405621}
+  m_LocalPosition: {x: 0.631, y: 0.242, z: -0.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1306106656}
+  m_LocalEulerAnglesHint: {x: 13.022, y: -64.653, z: -2.167}
 --- !u!1001 &968174489
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5844,17 +6459,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcced362cb480439a964257418af22a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlagGate
-  target: {fileID: 0}
+  target: {fileID: 68772473}
   requiredFlags:
-  - padlock-puzzle
+  - gramophone-interacted
+  - clock-interacted
+  - cigar-box-interacted
   hideWhenEventComplete: 
   eventId: 
   flagsToSet:
   - chronolocket-active
-  activateOnEvent:
-  - {fileID: 2001982546}
-  - {fileID: 1231509549}
-  - {fileID: 1520384115}
+  - room145-investigated
+  activateOnEvent: []
   deactivateOnEvent: []
   animator: {fileID: 0}
   animatorTrigger: 
@@ -6360,7 +6975,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (4)
+      value: Hotel Room 238
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -6424,8 +7039,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "138".
-  dialogueSpeakerIds: []
+  - Room Number reads "238".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -6872,7 +7491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (5)
+      value: Hotel Fl 2 Maintenence Door
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7042,7 +7661,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (1)
+      value: Hotel Room 138
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7107,7 +7726,11 @@ MonoBehaviour:
   dialogueLines:
   - The door is locked.
   - Room Number reads "138".
-  dialogueSpeakerIds: []
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -7339,7 +7962,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 68772474}
     m_Modifications:
     - target: {fileID: 3305506321093600227, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: toPress
@@ -7407,7 +8030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.486
+      value: -15.219963
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7415,23 +8038,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -18.086
+      value: -8.111
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.11
+      value: -4.001
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7553,7 +8176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (8)
+      value: Hotel fl 3 Maintenence Door
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7707,6 +8330,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1827100004698672662, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!4 &1306106656 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5184498889226462007, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1312699589
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7972,6 +8600,40 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1343635044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
 --- !u!1001 &1356567513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8552,7 +9214,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor3 (2)
+      value: Hotel Room 347
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -8616,8 +9278,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "147".
-  dialogueSpeakerIds: []
+  - Room Number reads "347".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -9457,7 +10123,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 68772474}
     m_Modifications:
     - target: {fileID: 3305506321093600227, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: toPress
@@ -9525,7 +10191,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.586
+      value: -24.291964
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9533,23 +10199,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -50.512
+      value: -40.537003
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.129
+      value: -3.982
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -9925,7 +10591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (7)
+      value: Hotel Room 338
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -9989,8 +10655,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "138".
-  dialogueSpeakerIds: []
+  - Room Number reads "338".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -10606,7 +11276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor2 (2)
+      value: Hotel Fl 1 Maintenence Door
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -10870,7 +11540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor3
+      value: Hotel Room 147
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -10935,7 +11605,11 @@ MonoBehaviour:
   dialogueLines:
   - The door is locked.
   - Room Number reads "147".
-  dialogueSpeakerIds: []
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -11340,11 +12014,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScriptedTriggerZone
   eventId: floor2-entered
-  requiredFlags: []
-  flagsToSet: []
-  dialogue: {fileID: 0}
-  dialogueLines: []
-  dialogueSpeakerIds: []
+  requiredFlags:
+  - tutorial-complete
+  flagsToSet:
+  - floor2-achieved
+  dialogue: {fileID: 5034947678729784802}
+  dialogueLines:
+  - I'm starting to wonder, what would've happened that night...
+  - 'Who went missing last year? And why does it connect to the Testudines? '
+  - 'Is the person who went missing her? The one from the tabloid rumors? '
+  dialogueSpeakerIds:
+  - McGruff
   animator: {fileID: 0}
   animatorTrigger: 
   onTriggered:
@@ -11698,6 +12378,152 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8272505627944588513, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1 &1820760475 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1820760476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1820760477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1820760478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &1820760479
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760475}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
+--- !u!65 &1820760480
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760477}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
+--- !u!114 &1820760481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &1820760482
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760476}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1001 &1833804428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11952,7 +12778,675 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: windingItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 2c3108b4bde04bfbb4ee3e85e0cbfe5a, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: speeds.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'speeds.Array.data[3]'
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: menuRequiredFlags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'menuRequiredFlags.Array.data[0]'
+      value: padlock-puzzle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].label
+      value: Try Padlock
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].recordItem
+      value: 
+      objectReference: {fileID: 11400000, guid: aa1562ebb2d114a318fa4b38b02c8456, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].recordItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 1d895e0216fd8438ca6a9ed6c788e2ca, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].recordItem
+      value: 
+      objectReference: {fileID: 11400000, guid: c29bbd8f5dd124ddd9e98c30470135ac, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].recordItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 81b03e79f7fb64cc2a38703def08a2d1, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].recordItem
+      value: 
+      objectReference: {fileID: 11400000, guid: 432b632a413664fbc871baf9760a8bb7, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].displayName
+      value: Scratched Record
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].displayName
+      value: Rose Record
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].displayName
+      value: Blue Jazz Record
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].displayName
+      value: Amber Country Record
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].displayName
+      value: Yellow Waltz Record
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].noMessageLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].noMessageLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].noMessageLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].noMessageLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].noMessageLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].rpm
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].rpm
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].rpm
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[0].rpm
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].rpm
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[0].rpm
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].rpm
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[0].rpm
+      value: 78
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].rpm
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].noMessageLines.Array.data[0]'
+      value: The record was too scratched to hear anything
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].noMessageLines.Array.data[0]'
+      value: 'The record sounds crystal clear, and Rosalia''s voice sounds beautiful. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].noMessageLines.Array.data[0]'
+      value: Smooth jazz filled the room
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].noMessageLines.Array.data[0]'
+      value: Country music filled the room
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].noMessageLines.Array.data[0]'
+      value: A slow waltz played. Very unsettling.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].requiredFlags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].hiddenWhenFlags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'extraOptions.Array.data[0].requiredFlags.Array.data[0]'
+      value: padlock-puzzle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].itemToGive
+      value: 
+      objectReference: {fileID: 11400000, guid: 0ac1c71a58c7f4b5abcefad82440a0a5, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].itemToGive
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].itemToGive
+      value: 
+      objectReference: {fileID: 11400000, guid: 0ac1c71a58c7f4b5abcefad82440a0a5, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].itemToGive
+      value: 
+      objectReference: {fileID: 11400000, guid: 5d810bb330b1e48228798ac6fb0de9f8, type: 2}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].itemToGive
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'extraOptions.Array.data[0].hiddenWhenFlags.Array.data[0]'
+      value: padlock-solved
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].lines.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].lines.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[0].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[0].lines.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[0].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].lines.Array.data[0]'
+      value: 'A faint voice crackles through ... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].lines.Array.data[1]'
+      value: 'Find ... all ...  5 ... records... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].lines.Array.data[2]'
+      value: Reve...als .. ... code...
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].lines.Array.data[3]'
+      value: 'Nig... Sta...., ..ofa..., lo...ge, Ev...n  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].lines.Array.data[4]'
+      value: 'The record cuts out. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].lines.Array.data[0]'
+      value: 'As the record speeds up, you hear a faint message coming through. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].lines.Array.data[1]'
+      value: '...PAIR the slowest with the fastest for a complete duet. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].lines.Array.data[2]'
+      value: 'For the best triplet, PAIR the remaining three in alphabetical order. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].lines.Array.data[3]'
+      value: 'Nig... Sta.... ..ofa... Ev...  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].lines.Array.data[4]'
+      value: 'The record cuts out. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].lines.Array.data[0]'
+      value: 'A faint voice crackles through ... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].lines.Array.data[1]'
+      value: 'Find ... all ...  5 ... records... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].lines.Array.data[2]'
+      value: Reve...als .. ... code...
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].lines.Array.data[3]'
+      value: 'Nig... Sta.... ..ofa... Ev...  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].lines.Array.data[4]'
+      value: 'The record cuts out. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].lines.Array.data[0]'
+      value: A smooth beat played. The instruments started to sound like a voice...
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].lines.Array.data[1]'
+      value: '... SB BA RA Y ... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].lines.Array.data[2]'
+      value: Weird
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].appendToDescription
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].lines.Array.data[0]'
+      value: As the music slowed down, you could make out a voice hidden in the music
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].lines.Array.data[1]'
+      value: 'A broken clock is always right twice a day.  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].lines.Array.data[2]'
+      value: So don't forget to set the alarm.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].lines.Array.data[3]'
+      value: Don't forget to set the alarm for tomorrow my dear.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].lines.Array.data[0]'
+      value: As the music played, a faint voice came through...
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].lines.Array.data[1]'
+      value: 'Letters can correlate to numbers. 1 through 26. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].lines.Array.data[2]'
+      value: Find the PAIRS, replace their firsts.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].lines.Array.data[3]'
+      value: 'And you have your answers. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].appendToDescription
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].lines.Array.data[0]'
+      value: The music sounds all sped up and scratchy, but you hear something soft in the noise.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].lines.Array.data[1]'
+      value: Hiding in plain sight is where the final message is.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].lines.Array.data[2]'
+      value: 'Just come next door when you''re in need of more Winding and ask for your YELLOW coat. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].lines.Array.data[3]'
+      value: Don't forget to set the alarm for tomorrow my dear.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].lines.Array.data[0]'
+      value: 'As the music played, the record scratched and a voice came through... '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].lines.Array.data[1]'
+      value: 'Solve the BOX, Fix the ALARM, You have your answer. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].lines.Array.data[2]'
+      value: Once you're done, come find me. *Clink*
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].appendToDescription
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].lines.Array.data[0]'
+      value: The music sounds all sped up and scratchy, but you hear something soft in the noise.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].lines.Array.data[1]'
+      value: Hiding in plain sight is where the final message is.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].lines.Array.data[2]'
+      value: 'Just come next door when you''re needing more Winding.  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].flagsToSet.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].speakerIds.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].speakerIds.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[0].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[0].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[0].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[0].speakerIds.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[0].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[0].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].flagsToSet.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].speakerIds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].flagsToSet.Array.data[0]'
+      value: record-hunt
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].flagsToSet.Array.data[1]'
+      value: record1-message
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].speakerIds.Array.data[1]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].speakerIds.Array.data[2]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].speakerIds.Array.data[3]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[0].messages.Array.data[0].speakerIds.Array.data[4]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[0].messages.Array.data[0].updatedRecordDescription
+      value: 'The record said there are 5 records to find. Find all of them, and they''ll reveal a code.  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].flagsToSet.Array.data[0]'
+      value: record2-message
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].speakerIds.Array.data[1]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].speakerIds.Array.data[2]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[0].speakerIds.Array.data[3]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[0].updatedRecordDescription
+      value: 'The record said that TWO records get PAIRED by speed, while THREE records get PAIRED alphabetically. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].flagsToSet.Array.data[0]'
+      value: record-hunt
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].speakerIds.Array.data[1]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].speakerIds.Array.data[2]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[1].messages.Array.data[1].speakerIds.Array.data[3]'
+      value: Rosalia
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[1].messages.Array.data[1].updatedRecordDescription
+      value: 'The record said there are 5 records to find. Find all of them, and they''ll reveal a code.  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].flagsToSet.Array.data[0]'
+      value: record3-message1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].speakerIds.Array.data[1]'
+      value: Evelyn
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[0].speakerIds.Array.data[2]'
+      value: McGruff
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[0].updatedRecordDescription
+      value: The music sounded like it was trying to say something... SB, BA, RA, Y. What could this mean?
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].flagsToSet.Array.data[0]'
+      value: record3-message2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].speakerIds.Array.data[1]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[2].messages.Array.data[1].speakerIds.Array.data[2]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[2].messages.Array.data[1].updatedRecordDescription
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].flagsToSet.Array.data[0]'
+      value: record4-message1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].speakerIds.Array.data[1]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].speakerIds.Array.data[2]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[0].speakerIds.Array.data[3]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[0].updatedRecordDescription
+      value: 'Find the PAIRS and replace each first letter with numbers? 1 - 26 : A - Z '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].flagsToSet.Array.data[0]'
+      value: record4-message2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].speakerIds.Array.data[1]'
+      value: Evelyn
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[3].messages.Array.data[1].speakerIds.Array.data[2]'
+      value: Evelyn
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[3].messages.Array.data[1].updatedRecordDescription
+      value: 'I should go find Evelyn. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].flagsToSet.Array.data[0]'
+      value: record5-message
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].speakerIds.Array.data[1]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[0].speakerIds.Array.data[2]'
+      value: Harry
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[0].updatedRecordDescription
+      value: 'The record says to fix the alarm clock, and solve a box. What box?  '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].flagsToSet.Array.data[0]'
+      value: record4-message2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].speakerIds.Array.data[1]'
+      value: Evelyn
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: 'records.Array.data[4].messages.Array.data[1].speakerIds.Array.data[2]'
+      value: Evelyn
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: records.Array.data[4].messages.Array.data[1].updatedRecordDescription
+      value: 'I should go find Evelyn. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1862653400}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartPuzzle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ComboLockPuzzle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185988248230756150, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: extraOptions.Array.data[0].onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8362597002204948671, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11966,6 +13460,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: 13
       addedObject: {fileID: 1228505747}
+    - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: 20
+      addedObject: {fileID: 629986141}
+    - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: 21
+      addedObject: {fileID: 934965291}
+    - targetCorrespondingSourceObject: {fileID: 5184498889226462007, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 958300018}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 112997447078620488, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
@@ -11988,6 +13491,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 624222128}
+    - targetCorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 624222130}
     - targetCorrespondingSourceObject: {fileID: 1905607213305402593, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1671958453}
@@ -12024,6 +13530,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3884069575506119515, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 764236082}
+    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760480}
+    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1343635044}
+    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760482}
+    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760481}
+    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760479}
+    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760478}
+    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 273730555}
+    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 273730554}
   m_SourcePrefab: {fileID: 100100000, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
 --- !u!1 &1849784834 stripped
 GameObject:
@@ -12053,9 +13583,9 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - There's a gramophone on the console.
-  - It looks very old and dusty.
+  - It looks very old and dusty, and doesn't seem opperational.
   - 'Upon further inspection, you find a padlock connected to the base. '
-  - It needs a 4 digit code.
+  - And you find a scratched vinyl record in the gramophone's tray.
   dialogueSpeakerIds: []
   silent: 0
   requiredFlags:
@@ -12067,38 +13597,13 @@ MonoBehaviour:
   lockedSpeakerIds: []
   flagsToSet:
   - padlock-puzzle
-  itemToCollect: {fileID: 0}
+  - gramophone-interacted
+  - record1-recieved
+  itemToCollect: {fileID: 11400000, guid: aa1562ebb2d114a318fa4b38b02c8456, type: 2}
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
   additionalEvents:
-  - eventId: unlock-gramophone
-    prompt: Unlock Padlock
-    onceOnly: 0
-    dialogueLines: []
-    dialogueSpeakerIds: []
-    silent: 1
-    requiredFlags:
-    - padlock-puzzle
-    requiredItems: []
-    consumeRequiredItems: 0
-    flagsToSet: []
-    itemToCollect: {fileID: 0}
-    onCompleted:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1862653400}
-          m_TargetAssemblyTypeName: ComboLockPuzzle, Assembly-CSharp
-          m_MethodName: StartPuzzle
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
   - eventId: check-compartment
     prompt: Check Compartment
     onceOnly: 1
@@ -12114,7 +13619,7 @@ MonoBehaviour:
     requiredItems: []
     consumeRequiredItems: 0
     flagsToSet:
-    - objective2-finished
+    - unlocked-gramophone
     itemToCollect: {fileID: 11400000, guid: 4b944b47fd1cb43c8beaedc582ed9481, type: 2}
     onCompleted:
       m_PersistentCalls:
@@ -12157,51 +13662,142 @@ MonoBehaviour:
   onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines:
-  - The cigar box looks to be empty.
-  - And the bottom of the container seems to be broken in half.
-  - You notice the etched 8 on the bottom of the box.
-  - '''Good thing this was our room, so I know about the false bottom'''
-  - '''But it looks like the note is missing...'''
-  - '''I wonder...'''
+  - 'This is a SR Cigar Box.  '
+  - It's seen some better days.
+  - There's what looks to be a false bottom in the box, and the compartment is empty.
+  - The mechanism for opening the box, and the false bottom also look to be broken.
+  - Whatever happened here, they wanted to make sure that these secrets stayed secret.
   dialogueSpeakerIds:
   - 
   - 
   - 
-  - McGruff
-  - McGruff
+  - 
   - McGruff
   silent: 0
   requiredFlags:
-  - padlock-puzzle
+  - room145-unlocked
   requiredItems: []
   consumeRequiredItems: 0
   lockedLines:
   - I need another clue first.
   lockedSpeakerIds: []
   flagsToSet:
-  - cigar-box-clue
+  - cigar-box-interacted
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
       m_Calls: []
   additionalEvents:
-  - eventId: etched-cigar-box
-    prompt: Check Cigar Box
+  - eventId: unlock-cigarbox
+    prompt: Unlock Cigar Box
     onceOnly: 0
-    dialogueLines:
-    - The Cigar Box is empty with an 8 etched on the bottom of it.
-    - 'There looks to be spaces to the left of the 8 that have been completely gouged out. '
+    dialogueLines: []
     dialogueSpeakerIds: []
-    silent: 0
+    silent: 1
     requiredFlags:
-    - cigar-box-clue
+    - cigar-box-interacted
     requiredItems: []
     consumeRequiredItems: 0
     flagsToSet: []
     itemToCollect: {fileID: 0}
     onCompleted:
       m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 629986142}
+          m_TargetAssemblyTypeName: ComboLockPuzzle, Assembly-CSharp
+          m_MethodName: StartPuzzle
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventId: check-unlocked-cigarbox
+    prompt: Inspect Cigar Box
+    onceOnly: 1
+    dialogueLines:
+    - 'Inside the cigar box is a note.  '
+    - 'And the false bottom is intact and sealed shut. '
+    - You hear something inside the compartment.
+    - Guess I need to figure out how to open that up as well.
+    - I feel like there's one more code that I kept hearing about.
+    dialogueSpeakerIds:
+    - 
+    - 
+    - 
+    - McGruff
+    - McGruff
+    silent: 0
+    requiredFlags:
+    - cigar-box-unlocked1
+    requiredItems: []
+    consumeRequiredItems: 0
+    flagsToSet:
+    - open-hidden-compartment
+    itemToCollect: {fileID: 11400000, guid: d73f94d814f38464dad306341da93ed5, type: 2}
+    onCompleted:
+      m_PersistentCalls:
         m_Calls: []
+  - eventId: unlock-hidden-compartment
+    prompt: Unlock Hidden Compartment
+    onceOnly: 0
+    dialogueLines: []
+    dialogueSpeakerIds: []
+    silent: 1
+    requiredFlags:
+    - unlock-hidden-compartment
+    requiredItems: []
+    consumeRequiredItems: 0
+    flagsToSet: []
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 934965293}
+          m_TargetAssemblyTypeName: ComboLockPuzzle, Assembly-CSharp
+          m_MethodName: StartPuzzle
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventId: hidden-compartment
+    prompt: Inspect Hidden Compartment
+    onceOnly: 1
+    dialogueLines:
+    - Inside the hidden compartment there seems to be gears and springs.
+    - They look to be spare parts to an ABY clock.
+    dialogueSpeakerIds: []
+    silent: 0
+    requiredFlags:
+    - cigar-box-unlocked2
+    requiredItems: []
+    consumeRequiredItems: 0
+    flagsToSet:
+    - cigar-box-complete
+    itemToCollect: {fileID: 11400000, guid: f5ab669d13a60471abd2a36ff7b3d0d9, type: 2}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 934965293}
+          m_TargetAssemblyTypeName: ComboLockPuzzle, Assembly-CSharp
+          m_MethodName: StartPuzzle
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!65 &1849784839
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12539,7 +14135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1881969559
 Transform:
   m_ObjectHideFlags: 0
@@ -13241,7 +14837,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 68772474}
     m_Modifications:
     - target: {fileID: 3305506321093600227, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: toPress
@@ -13309,7 +14905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 16.705963
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -13317,23 +14913,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -9.975
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 5.111
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -13539,7 +15135,7 @@ GameObject:
   - component: {fileID: 2015031730}
   - component: {fileID: 2015031732}
   m_Layer: 0
-  m_Name: CheckReceptionArea
+  m_Name: All Hidden Messages
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13559,13 +15155,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlagGate
   target: {fileID: 0}
   requiredFlags:
-  - checked-reception-1
-  - checked-reception-2
-  - checked-reception-2
+  - record1-message
+  - record2-message
+  - record3-message1
+  - record3-message2
+  - record4-message1
+  - record4-message2
+  - record5-message
   hideWhenEventComplete: 
   eventId: 
   flagsToSet:
-  - empty-reception
+  - all-hidden-messages
   activateOnEvent: []
   deactivateOnEvent: []
   animator: {fileID: 0}
@@ -14033,7 +15633,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
-      value: TempHotelDoor3 (1)
+      value: Hotel Room 247
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -14097,8 +15697,12 @@ MonoBehaviour:
   hideAfterCompletion: 0
   dialogueLines:
   - The door is locked.
-  - Room Number reads "147".
-  dialogueSpeakerIds: []
+  - Room Number reads "247".
+  - "This doesn\u2019t seem like the right room."
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
   silent: 0
   requiredFlags: []
   requiredItems: []
@@ -15052,9 +16656,7 @@ SceneRoots:
   - {fileID: 1055254362}
   - {fileID: 2095088958}
   - {fileID: 1862653399}
-  - {fileID: 2001982545}
-  - {fileID: 1231509548}
-  - {fileID: 1520384114}
+  - {fileID: 68772474}
   - {fileID: 2004135888}
   - {fileID: 1567406000}
   - {fileID: 1484915697}

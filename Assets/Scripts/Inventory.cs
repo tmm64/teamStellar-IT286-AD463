@@ -117,7 +117,7 @@ public class Inventory : MonoBehaviour
     public void SetUISelected(Item i)
     {
         if (itemName != null) itemName.text = i.itemName;
-        if (itemDescription != null) itemDescription.text = i.itemDescription;
+        if (itemDescription != null) itemDescription.text = Database.GetDescription(i);
         if (itemSpriteChosen != null)
         {
             itemSpriteChosen.sprite = i.itemSprite;
