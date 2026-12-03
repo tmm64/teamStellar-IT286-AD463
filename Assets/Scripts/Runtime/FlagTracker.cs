@@ -36,6 +36,10 @@ and it persists across scene changes without saving to disk. */
             DontDestroyOnLoad(gameObject);
         }
 
+        // Read-only views, used by the Flag Checker window (Tools > Story > Flag Checker) while playing.
+        public IEnumerable<string> Flags => flags;
+        public IEnumerable<string> CompletedEvents => completed;
+
         public bool HasFlag(string flag) => !string.IsNullOrWhiteSpace(flag) && flags.Contains(flag);
         public bool IsComplete(string eventId) => completed.Contains(eventId);
 

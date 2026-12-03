@@ -3078,7 +3078,7 @@ MonoBehaviour:
   linkId: 1
   prompt: Take stairs
   requiredFlags:
-  - tutorial-completed
+  - tutorial-complete
   landingPoint: {fileID: 544135534}
   faceLandingDirection: 1
   lockedPrompt: Take Stairs
@@ -6952,7 +6952,7 @@ MonoBehaviour:
   linkId: 1
   prompt: Take stairs
   requiredFlags:
-  - tutorial-completed
+  - tutorial-complete
   landingPoint: {fileID: 931193565}
   faceLandingDirection: 1
   lockedPrompt: Locked

@@ -17,6 +17,7 @@ MonoBehaviour:
     leadText: Inspect Lobby
     requiredFlags: []
     completionFlag: tutorial-completed
+    finishFlag: tutorial-complete
     tasks:
     - taskId: getting-situated
       text: Understand Your Situation
@@ -39,6 +40,7 @@ MonoBehaviour:
     requiredFlags:
     - tutorial-completed
     completionFlag: objective2-complete
+    finishFlag: unlocked-gramophone
     tasks:
     - taskId: unlock-room-145
       text: Unlock Room 145
@@ -73,6 +75,7 @@ MonoBehaviour:
     requiredFlags:
     - third-objective
     completionFlag: beta-complete
+    finishFlag: 
     tasks:
     - taskId: enter-ballroom
       text: Enter the Ballroom

@@ -23,8 +23,10 @@ public class Objective
     public string leadText;
     [Tooltip("Flags that must all be set before this objective becomes active. Leave empty for the starting objective.")]
     public string[] requiredFlags;
-    [Tooltip("Flag set when every unlocked task in this objective is complete. Use it as a required flag on the next objective.")]
+    [Tooltip("Flag set when this objective completes. Use it as a required flag on the next objective (and on stairs, gates, etc. that should open once this objective is done).")]
     public string completionFlag;
+    [Tooltip("Optional: the objective completes as soon as this flag is set, even if some tasks were skipped (e.g. the player guessed the final lock's code without reading the clue). Leave empty to complete only when every unlocked task is done.")]
+    public string finishFlag;
     public ObjectiveTask[] tasks;
 }
 
