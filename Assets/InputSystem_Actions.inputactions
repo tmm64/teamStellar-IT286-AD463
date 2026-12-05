@@ -80,7 +80,7 @@
                     "name": "Next",
                     "type": "Button",
                     "id": "b7230bb6-fc9b-4f52-8b25-f5e19cb2c2ba",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -120,6 +120,16 @@
                     "name": "Crawl",
                     "type": "Button",
                     "id": "4500d1ee-d294-47fc-95da-e299bbc53590",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "ToggleTasks",
+                    "type": "Button",
+                    "id": "8e812f3f-261b-4c5f-b577-04219356c6d7",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -530,7 +540,7 @@
                     "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Chronolocket",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -543,6 +553,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Crawl",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "072ea63c-0fd3-4530-867e-44b80d2c76ff",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ToggleTasks",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

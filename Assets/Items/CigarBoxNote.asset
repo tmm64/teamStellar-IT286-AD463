@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: CigarBoxNote
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Cigar Box Note
+  itemDescription: 'A note containing some weird notes.
+
+    (P1,P2) -> PSC -> add together'
+  itemID: 20
+  itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}

@@ -52,8 +52,93 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Gramaphone
       objectReference: {fileID: 0}
+    - target: {fileID: 3779745573541866595, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6771553330516008056}
+    - targetCorrespondingSourceObject: {fileID: -7453585471110589473, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2870924220967519137}
+    - targetCorrespondingSourceObject: {fileID: -344004081357383697, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9164304991175504977}
   m_SourcePrefab: {fileID: 100100000, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+--- !u!1 &4423841264241434562 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -344004081357383697, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+  m_PrefabInstance: {fileID: 5070347485763586093}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &9164304991175504977
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423841264241434562}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6307588, y: 0.8160544, z: 1.6307588}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &5376198431854753148 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+  m_PrefabInstance: {fileID: 5070347485763586093}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6771553330516008056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5376198431854753148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04338bff19eef564aa381efea482af54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gramophone
+  gramophoneSpeaker: {fileID: 0}
+  gramophoneMusic: {fileID: 0}
+  volume: 5
+--- !u!1 &6832793710532172786 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7453585471110589473, guid: cb0d4a6e738703a499b3eaec0f68fd49, type: 3}
+  m_PrefabInstance: {fileID: 5070347485763586093}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2870924220967519137
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6832793710532172786}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 132.21782, y: 159.55865, z: 102.189026}
+  m_Center: {x: -0.3303604, y: 22.032934, z: 7.446541}

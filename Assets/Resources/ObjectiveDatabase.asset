@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04fe6d92c16d48ee8c582775e208011b, type: 3}
+  m_Name: ObjectiveDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDatabase
+  objectives:
+  - objectiveId: tutorial
+    leadText: Inspect Lobby
+    requiredFlags: []
+    completionFlag: tutorial-completed
+    finishFlag: tutorial-complete
+    tasks:
+    - taskId: getting-situated
+      text: Understand Your Situation
+      unlockFlag: walkin-here
+      completeFlag: talk-with-salvatore
+    - taskId: check-reception
+      text: 'Check Reception For Hotel Key '
+      unlockFlag: talk-with-salvatore
+      completeFlag: reception-checked
+    - taskId: read-note-in-reception
+      text: Check Reception Area For Clues
+      unlockFlag: reception-checked
+      completeFlag: reception-note
+    - taskId: unlock-hidden-box
+      text: Find Hotel Maint. Key
+      unlockFlag: reception-note
+      completeFlag: tutorial-complete
+  - objectiveId: second-objective
+    leadText: Investigate The Locked Room
+    requiredFlags:
+    - tutorial-completed
+    completionFlag: objective2-complete
+    finishFlag: unlocked-gramophone
+    tasks:
+    - taskId: unlock-room-145
+      text: Unlock Room 145
+      unlockFlag: 
+      completeFlag: room145-unlocked
+    - taskId: check-out-room
+      text: Investigate Room 145
+      unlockFlag: room145-unlocked
+      completeFlag: room145-investigated
+    - taskId: unlock-gramophone
+      text: Unlock Gramophone
+      unlockFlag: gramophone-interacted
+      completeFlag: unlocked-gramophone
+    - taskId: fix-clock
+      text: Fix Alarm Clock
+      unlockFlag: clock-interacted
+      completeFlag: clock-compartment-open
+    - taskId: investigate-cigar-box
+      text: Investigate Cigar Box
+      unlockFlag: cigar-box-interacted
+      completeFlag: cigar-box-complete
+    - taskId: find-records
+      text: Find All 5 Records
+      unlockFlag: gramophone-interacted
+      completeFlag: all-records-received
+    - taskId: play-hidden-messages
+      text: Play All Hidden Messages
+      unlockFlag: gramophone-interacted
+      completeFlag: all-hidden-messages
+  - objectiveId: objective3
+    leadText: Investigate Ballroom
+    requiredFlags:
+    - third-objective
+    completionFlag: beta-complete
+    finishFlag: 
+    tasks:
+    - taskId: enter-ballroom
+      text: Enter the Ballroom
+      unlockFlag: 
+      completeFlag: entered-warp
+    - taskId: meet-jekyll-and-hyde
+      text: Talk to Jekyll and Hyde
+      unlockFlag: entered-warp
+      completeFlag: bartenders-introduced

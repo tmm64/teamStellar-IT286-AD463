@@ -6,16 +6,34 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/mainMenu.unity
+    guid: 99133c30262caa74d881fdef598a29e8
+  - enabled: 1
+    path: Assets/Scenes/testingColliders.unity
+    guid: 8b74cd1de73540343b1213b92c7db50a
+  - enabled: 1
+    path: Assets/Scenes/testingCollidersPastUpdated.unity
+    guid: 0dc7410988d4840b38641509c4386eb2
+  - enabled: 0
+    path: Assets/Scenes/testingColliderPast.unity
+    guid: 9904ed7824cd57d488e45cc488784de9
+  - enabled: 0
     path: Assets/Scenes/PeterTestScene.unity
     guid: 6f055dbd9cace4ecea12a225d84f1087
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/testSceneTANIB-1.unity
     guid: 3721de1de120b354caad133134231eec
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/testSceneTANIB-2.unity
     guid: 7ee508cc2576a9947a3409b1c9e89620
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/Scenes/PeterTestScene2.unity
+    guid: 23f51fb8f63574dea8d76d81e0d3423f
+  - enabled: 1
+    path: Assets/Scenes/TempTesting.unity
+    guid: 30a5a41b4c2eb45afa6e53e887ef0209
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

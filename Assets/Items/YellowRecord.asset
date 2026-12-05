@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: YellowRecord
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Yellow Record
+  itemDescription: A yellow colored record. There's nothing that impressive about it.
+  itemID: 17
+  itemSprite: {fileID: 7482667652216324306, guid: 6fb4b00e95d954ebc9333af557d2cb38, type: 3}
