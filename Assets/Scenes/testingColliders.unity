@@ -941,10 +941,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 768437340}
     m_Modifications:
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa 2
@@ -1004,6 +1000,10 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8303,10 +8303,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 768437340}
     m_Modifications:
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa
@@ -8366,6 +8362,10 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13360,7 +13360,11 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5284030634071281612, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+    - {fileID: 4380832408336948546, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+    - {fileID: 8719150857715484331, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+    - {fileID: 4021168081540136341, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: 11
@@ -16213,6 +16217,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc49daa045cc44a3ea1a805da56123f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stellar.Mystery.MysteryDialogue
+--- !u!1001 &7875684607202083362
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.361387
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.1126418
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.297
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 395291578316276423, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 632733835497946447, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 02becdf1fdbece94488adbf0134c6eee, type: 2}
+    - target: {fileID: 5180182067561238659, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: m_Name
+      value: FrontEntrenceDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 6381104815182319792, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 02becdf1fdbece94488adbf0134c6eee, type: 2}
+    - target: {fileID: 9114657424818227280, guid: dda865cd72245ae47980772ca3369175, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c5de84fb517fe954f8a2d2f23e0fe8b7, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dda865cd72245ae47980772ca3369175, type: 3}
 --- !u!1001 &8061988714390325166
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16743,3 +16816,4 @@ SceneRoots:
   - {fileID: 768437340}
   - {fileID: 2024773736}
   - {fileID: 1849784833}
+  - {fileID: 7875684607202083362}
