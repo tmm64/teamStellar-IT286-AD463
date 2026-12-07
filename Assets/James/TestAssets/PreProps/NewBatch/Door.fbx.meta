@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: openPBR_shader1
-    second: {fileID: 2100000, guid: 7ccbd36a589d6f54286bf7153d8a0f21, type: 2}
+    second: {fileID: 2100000, guid: b923ab30f49fb8744b99553daf58d02f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

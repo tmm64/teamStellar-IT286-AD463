@@ -3,7 +3,12 @@ guid: bc72304a15b703e4da5215725fc0d845
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HotelDoor
+    second: {fileID: 2100000, guid: ce19755f2424a5a4ab9ccbdeb227285f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
