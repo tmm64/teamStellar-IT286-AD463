@@ -1489,9 +1489,7 @@ RectTransform:
   m_LocalScale: {x: 0.45, y: 0.45, z: 0.45}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 1020299819}
   - {fileID: 617227736}
-  - {fileID: 1527684429}
   m_Father: {fileID: 1711996729}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4233,7 +4231,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1020299819}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
@@ -7268,7 +7266,7 @@ GameObject:
   - component: {fileID: 1060798711}
   - component: {fileID: 1060798710}
   m_Layer: 0
-  m_Name: Stairs Door (1)
+  m_Name: trail for collab (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8594,56 +8592,6 @@ PrefabInstance:
 Camera:
   m_CorrespondingSourceObject: {fileID: 579662039841064543, guid: 994cace653220594f875a9da3da2c947, type: 3}
   m_PrefabInstance: {fileID: 2957186774735616591}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1315658768}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 75
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!1 &1334998400 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5238022259775044989, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1334998402
 MonoBehaviour:
@@ -10475,10 +10423,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8150367828700388579, guid: 4eb1e4f9727fe2949b3a9fc3d2330334, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 564958373}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4eb1e4f9727fe2949b3a9fc3d2330334, type: 3}
 --- !u!1 &1559438292
 GameObject:
@@ -13963,7 +13908,7 @@ PrefabInstance:
       addedObject: {fileID: 1820760480}
     - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1343635044}
+      addedObject: {fileID: 1334998402}
     - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1820760482}
@@ -17383,3 +17328,17 @@ SceneRoots:
   - {fileID: 1567406000}
   - {fileID: 1484915697}
   - {fileID: 1559438296}
+  - {fileID: 350699284}
+  - {fileID: 461996771}
+  - {fileID: 520307928}
+  - {fileID: 679933987}
+  - {fileID: 768437340}
+  - {fileID: 1031985696}
+  - {fileID: 1047130547}
+  - {fileID: 1449682593}
+  - {fileID: 1660027709}
+  - {fileID: 1881969559}
+  - {fileID: 1976513018}
+  - {fileID: 1849784833}
+  - {fileID: 1544367175}
+  - {fileID: 2024773736}
