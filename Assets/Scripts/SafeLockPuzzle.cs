@@ -73,7 +73,7 @@ public class SafeLockPuzzle : MonoBehaviour
         _PlayerMovement = _PlayerTransform.GetComponent<player_Movement>();
         _MouseMovement = _PlayerTransform.GetComponentInChildren<mouse_Movement>();
         _PlayerInteract = _PlayerTransform.GetComponent<player_Interact>();
-        _Inventory = FindObjectOfType<Inventory>();
+        _Inventory = FindAnyObjectByType<Inventory>();
         
         // Find DialogueUI if not assigned
         if (_DialogueUI == null)
