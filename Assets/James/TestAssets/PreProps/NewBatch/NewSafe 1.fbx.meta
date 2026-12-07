@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7c007b6f03dd1a14ba94c3c3453f46af
+guid: 1252530ff9d9ce44d80fec771256d807
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: standardSurface4
-    second: {fileID: 2100000, guid: c715e525207354bc0971d5ce822148a0, type: 2}
+    second: {fileID: 2100000, guid: 27c20423fe4d18f4db80d21bb8e85209, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
