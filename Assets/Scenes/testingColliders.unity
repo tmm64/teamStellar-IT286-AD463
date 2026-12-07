@@ -941,6 +941,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 768437340}
     m_Modifications:
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa 2
@@ -1000,10 +1004,6 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8086,6 +8086,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 768437340}
     m_Modifications:
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa
@@ -8145,10 +8149,6 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9822,7 +9822,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1559438293
 BoxCollider:
   m_ObjectHideFlags: 0

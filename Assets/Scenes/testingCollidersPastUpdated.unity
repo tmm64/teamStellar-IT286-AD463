@@ -494,7 +494,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -53.93
+      value: -52.94
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.y
@@ -502,7 +502,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.7
+      value: 1.49
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1578,69 +1578,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.255353, y: 28.482952, z: 1}
   m_Center: {x: -0.08715032, y: -0.088212475, z: 0}
---- !u!1 &273730553 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &273730554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273730553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: MiscLobbyDoor
-  prompt: Inspect Lobby Door
-  onceOnly: 0
-  hideAfterCompletion: 0
-  dialogueLines:
-  - 'This door looks ornate and a bit too gaudy.  '
-  - I don't think I need to be investigating over here.
-  dialogueSpeakerIds:
-  - McGruff
-  silent: 0
-  requiredFlags: []
-  requiredItems: []
-  requiredStance: 0
-  hiddenWhenFlags: []
-  hiddenWhenItems: []
-  consumeRequiredItems: 0
-  lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
-  itemToCollect: {fileID: 0}
-  onCompleted:
-    m_PersistentCalls:
-      m_Calls: []
-  additionalEvents: []
---- !u!65 &273730555
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273730553}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
-  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1 &289455055
 GameObject:
   m_ObjectHideFlags: 0
@@ -4564,7 +4501,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &811924068
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5647,6 +5584,63 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 558753798}
   m_SourcePrefab: {fileID: 100100000, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1001 &972727404
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -64.06699
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2366369
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.852813
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4354387524335352285, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5122836919255155584, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
+      propertyPath: m_Name
+      value: BallRoomGroup
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cb673d4173b26b94ba23cb84c458b15b, type: 3}
 --- !u!1001 &980954716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7845,43 +7839,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1335048654}
   m_Mesh: {fileID: -2080108967766444684, guid: 19a065921f84787479249206513a9e97, type: 3}
---- !u!114 &1343635044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760477}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: MiscLobbyDoor
-  prompt: Inspect Lobby Door
-  onceOnly: 0
-  hideAfterCompletion: 0
-  dialogueLines:
-  - 'This door looks ornate and a bit too gaudy.  '
-  - I don't think I need to be investigating over here.
-  dialogueSpeakerIds:
-  - McGruff
-  silent: 0
-  requiredFlags: []
-  requiredItems: []
-  requiredStance: 0
-  hiddenWhenFlags: []
-  hiddenWhenItems: []
-  consumeRequiredItems: 0
-  lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
-  itemToCollect: {fileID: 0}
-  onCompleted:
-    m_PersistentCalls:
-      m_Calls: []
-  additionalEvents: []
 --- !u!1001 &1356567513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10711,158 +10668,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8272505627944588513, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
---- !u!1 &1820760475 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1820760476 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1820760477 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1820760478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: MiscLobbyDoor
-  prompt: Inspect Lobby Door
-  onceOnly: 0
-  hideAfterCompletion: 0
-  dialogueLines:
-  - 'This door looks ornate and a bit too gaudy.  '
-  - I don't think I need to be investigating over here.
-  dialogueSpeakerIds:
-  - McGruff
-  silent: 0
-  requiredFlags: []
-  requiredItems: []
-  requiredStance: 0
-  hiddenWhenFlags: []
-  hiddenWhenItems: []
-  consumeRequiredItems: 0
-  lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
-  itemToCollect: {fileID: 0}
-  onCompleted:
-    m_PersistentCalls:
-      m_Calls: []
-  additionalEvents: []
---- !u!65 &1820760479
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760475}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
-  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
---- !u!65 &1820760480
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760477}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
-  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
---- !u!114 &1820760481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760476}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: MiscLobbyDoor
-  prompt: Inspect Lobby Door
-  onceOnly: 0
-  hideAfterCompletion: 0
-  dialogueLines:
-  - 'This door looks ornate and a bit too gaudy.  '
-  - I don't think I need to be investigating over here.
-  dialogueSpeakerIds:
-  - McGruff
-  silent: 0
-  requiredFlags: []
-  requiredItems: []
-  requiredStance: 0
-  hiddenWhenFlags: []
-  hiddenWhenItems: []
-  consumeRequiredItems: 0
-  lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
-  itemToCollect: {fileID: 0}
-  onCompleted:
-    m_PersistentCalls:
-      m_Calls: []
-  additionalEvents: []
---- !u!65 &1820760482
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820760476}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
-  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1001 &1833804428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11874,30 +11679,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3884069575506119515, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 764236082}
-    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1820760480}
-    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1343635044}
-    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1820760482}
-    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1820760481}
-    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1820760479}
-    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1820760478}
-    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 273730555}
-    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 273730554}
   m_SourcePrefab: {fileID: 100100000, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
 --- !u!1 &1849784834 stripped
 GameObject:
@@ -12851,7 +12632,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -53.93
+      value: -52.94
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12859,7 +12640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.76
+      value: -7.57
       objectReference: {fileID: 0}
     - target: {fileID: 438908556105818792, guid: 08cfcc7bcf5cc544fb84c5246d136911, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14149,3 +13930,4 @@ SceneRoots:
   - {fileID: 854742512}
   - {fileID: 998838951}
   - {fileID: 1141827061}
+  - {fileID: 972727404}
