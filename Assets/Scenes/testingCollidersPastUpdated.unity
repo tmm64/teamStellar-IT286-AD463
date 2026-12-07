@@ -7415,6 +7415,71 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocketPad
   padID: 2
+--- !u!1001 &1236807220
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3920098631952446707, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5628699920513993950, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -16.53995
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.51824
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.35025
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6983943496767787650, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
+      propertyPath: m_Name
+      value: EffectsParent
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
 --- !u!1001 &1279414294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9675,10 +9740,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1965439823}
     m_Modifications:
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa 2
@@ -9738,6 +9799,10 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12548,10 +12613,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1965439823}
     m_Modifications:
-    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 3967020643735208588, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_Name
       value: Second Floor Decoration Sofa
@@ -12611,6 +12672,10 @@ PrefabInstance:
     - target: {fileID: 4343265462823082038, guid: bdbd8400141dbc044b6960d9cdb0ce7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4852330891286469572, guid: e2452113c732029419c72b723729b7c2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13863,6 +13928,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1364765550}
+  - {fileID: 1236807220}
   - {fileID: 937753464}
   - {fileID: 8061988714390325166}
   - {fileID: 289455057}
