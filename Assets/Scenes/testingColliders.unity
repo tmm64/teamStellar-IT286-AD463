@@ -157,7 +157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -608,7 +608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -747,37 +747,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.3940115, y: 28.059063, z: 1}
   m_Center: {x: 0.02900803, y: 0.30245963, z: 0}
---- !u!1 &134242390
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 134242391}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &134242391
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 134242390}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -27.66001, y: 2.37787, z: 8.29775}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &148215105 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2640849472032539033, guid: 38b1310fabca6f94f803a147baac13ed, type: 3}
@@ -1255,7 +1224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1394,6 +1363,69 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.255353, y: 28.482952, z: 1}
   m_Center: {x: -0.08715032, y: -0.088212475, z: 0}
+--- !u!1 &273730553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &273730554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273730553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &273730555
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273730553}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1 &275251916
 GameObject:
   m_ObjectHideFlags: 0
@@ -1546,6 +1578,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 129.27742, y: 254.61516, z: 21.481514}
   m_Center: {x: -3.7778854, y: 88.41765, z: -29.163933}
+--- !u!4 &343784639 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5206200679800841909, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &350699282
 GameObject:
   m_ObjectHideFlags: 0
@@ -3074,71 +3111,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1443901, y: 2.1829624, z: 0.2903266}
   m_Center: {x: 0.23187447, y: 0.0002963543, z: 0.59546256}
---- !u!1001 &564212374
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5628699920513993950, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -27.66001
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.37787
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 8.29775
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6559854238642901178, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6983943496767787650, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_Name
-      value: EffectsParent
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814686545923548790, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6fc69417d00f1574897f7158af09d1eb, type: 3}
 --- !u!1001 &569154130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3325,7 +3297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3738,6 +3710,170 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df5996fd6dd210946994ead688150ce9, type: 3}
+--- !u!1 &624222127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &624222128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624222127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: broken-clock
+  prompt: Inspect Clock
+  onceOnly: 1
+  hideAfterCompletion: 0
+  dialogueLines:
+  - There is an ABY Alarm clock on the table.
+  - The clock's face has been damaged due to being shot at.
+  - 'It''s also missing parts. '
+  - Because of this, the hands are stuck at the time 9:25 and cannot move.
+  dialogueSpeakerIds: []
+  silent: 0
+  requiredFlags:
+  - room145-unlocked
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet:
+  - clock-interacted
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents:
+  - eventId: fix-clock
+    prompt: Fix the clock
+    onceOnly: 0
+    dialogueLines:
+    - You put the parts back into the clock
+    - As you do, the hands of the clock are able to move again.
+    dialogueSpeakerIds: []
+    silent: 0
+    requiredFlags: []
+    requiredItems:
+    - {fileID: 11400000, guid: f5ab669d13a60471abd2a36ff7b3d0d9, type: 2}
+    requiredStance: 0
+    hiddenWhenFlags:
+    - clock-compartment-open
+    - clock-solved-in-past
+    hiddenWhenItems: []
+    consumeRequiredItems: 1
+    flagsToSet:
+    - clock-fixed
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+  - eventId: clock-opened-in-past
+    prompt: Check the Clock
+    onceOnly: 1
+    dialogueLines:
+    - The clock is still broken, the hands are stuck at 9:25.
+    - You attempt to press the face of the clock where the bullet struck it.
+    - CLICK
+    - I guess the alarm I set back then must have sprung it.
+    - Inside is a small piece of paper.
+    dialogueSpeakerIds:
+    - 
+    - 
+    - Loud SFX
+    - Thought McGruff
+    - 
+    silent: 0
+    requiredFlags:
+    - clock-solved-in-past
+    requiredItems: []
+    requiredStance: 0
+    hiddenWhenFlags:
+    - clock-compartment-open
+    hiddenWhenItems: []
+    consumeRequiredItems: 0
+    flagsToSet:
+    - clock-compartment-open
+    itemToCollect: {fileID: 11400000, guid: 834133b29269548c7a067f8fdd8db7e8, type: 2}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+--- !u!65 &624222129
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624222127}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5876112, y: 0.44816685, z: 0.4423895}
+  m_Center: {x: -0.12104082, y: 0.060851574, z: 0.02306223}
+--- !u!114 &624222130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624222127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c650197ac9d4fde93530ccd674a6e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClockPuzzle
+  requiredFlags:
+  - clock-fixed
+  hiddenWhenFlags: []
+  prompt: Set the Time
+  startHour: 9
+  startMinute: 25
+  solutionHour: 12
+  solutionMinute: 25
+  minuteStep: 5
+  speakerId: 
+  instructions: Set the time on the clock.
+  wrongLines:
+  - You set the time, but nothing happens.
+  solvedLines:
+  - Click. A small compartment in the clock swings open.
+  - 'You grabbed a small piece of paper from within the compartment. '
+  solvedFlag: clock-compartment-open
+  flagsToSet: []
+  itemToGive: {fileID: 11400000, guid: 834133b29269548c7a067f8fdd8db7e8, type: 2}
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
+  knob: {fileID: 343784639}
+  knobAxis: {x: 1, y: 0, z: 0}
+  knobDegreesPerHour: 90
+  knobDegreesPerMinuteStep: 30
+  hourHand: {fileID: 0}
+  minuteHand: {fileID: 0}
+  handAxis: {x: 0, y: 0, z: 1}
+  turnSpeed: 720
+  virtualCamera: {fileID: 958300014}
+  mainCamera: {fileID: 1315658772}
+  disableMainCamera: 1
 --- !u!1001 &637878789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4481,7 +4617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5020,7 +5156,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5825,7 +5961,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1232642776}
+  m_Father: {fileID: 1306106656}
   m_LocalEulerAnglesHint: {x: 13.022, y: -64.653, z: -2.167}
 --- !u!1001 &968174489
 PrefabInstance:
@@ -6371,29 +6507,9 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3629058429640862344, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3629394576903100050, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Enabled
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.22
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4572252589411499210, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalScale.x
@@ -6454,10 +6570,6 @@ PrefabInstance:
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_Name
       value: Room145
-      objectReference: {fileID: 0}
-    - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5517172408461781302, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7837,11 +7949,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocketPad
   padID: 2
---- !u!4 &1232642776 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2579942733459565814, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-  m_PrefabInstance: {fileID: 1849784833}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1279414294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8073,6 +8180,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1827100004698672662, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!4 &1306106656 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5184498889226462007, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1312699589
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8146,6 +8258,43 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 579662039841064543, guid: 994cace653220594f875a9da3da2c947, type: 3}
   m_PrefabInstance: {fileID: 2957186774735616591}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1343635044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
 --- !u!1001 &1344251086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8779,7 +8928,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10700,6 +10849,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1634029677 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 112997447078620488, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1634029678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634029677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: check-nightstand
+  prompt: Check Nightstand
+  onceOnly: 1
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'It''s a nightstand. '
+  - 'It looks like there''s something in the cabinet. '
+  - It looks like the message in the record was right.
+  - There was something here. But why?
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
+  - McGruff
+  silent: 0
+  requiredFlags:
+  - record-hunt
+  - record1-message
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - 'It''s a nightstand. '
+  - I shouldn't get distracted and get back to the investigation.
+  lockedSpeakerIds: []
+  flagsToSet:
+  - record2-recieved
+  itemToCollect: {fileID: 11400000, guid: 1d895e0216fd8438ca6a9ed6c788e2ca, type: 2}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents:
+  - eventId: empty-cabinet
+    prompt: Check Cabinet
+    onceOnly: 0
+    dialogueLines:
+    - The cabinet is now empty
+    dialogueSpeakerIds: []
+    silent: 0
+    requiredFlags:
+    - record2-recieved
+    requiredItems: []
+    requiredStance: 0
+    hiddenWhenFlags: []
+    hiddenWhenItems: []
+    consumeRequiredItems: 0
+    flagsToSet: []
+    itemToCollect: {fileID: 0}
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &1643519877
 GameObject:
   m_ObjectHideFlags: 0
@@ -11056,22 +11275,6 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.125
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.125
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.125
-      objectReference: {fileID: 0}
-    - target: {fileID: 4113705960622600242, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.075785846
@@ -11094,7 +11297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -12040,6 +12243,158 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8272505627944588513, guid: d5f6881e09fcd1443a7c6c03dfd0fd80, type: 3}
+--- !u!1 &1820760475 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1820760476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1820760477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1820760478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &1820760479
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760475}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
+--- !u!65 &1820760480
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760477}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
+--- !u!114 &1820760481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: MiscLobbyDoor
+  prompt: Inspect Lobby Door
+  onceOnly: 0
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'This door looks ornate and a bit too gaudy.  '
+  - I don't think I need to be investigating over here.
+  dialogueSpeakerIds:
+  - McGruff
+  silent: 0
+  requiredFlags: []
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - I need another clue first.
+  lockedSpeakerIds: []
+  flagsToSet: []
+  itemToCollect: {fileID: 0}
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents: []
+--- !u!65 &1820760482
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820760476}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.413597, y: 30.635473, z: 1.7107201}
+  m_Center: {x: 1.661129, y: -0.20364165, z: -0.8678436}
 --- !u!1001 &1833804428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13007,9 +13362,6 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 2579942733459565814, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 958300018}
     - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: 11
       addedObject: {fileID: 1511315447}
@@ -13019,7 +13371,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4597317639349305038, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: 13
       addedObject: {fileID: 1228505747}
+    - targetCorrespondingSourceObject: {fileID: 5184498889226462007, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 958300018}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 112997447078620488, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1634029678}
     - targetCorrespondingSourceObject: {fileID: 5758809448266324219, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1849784839}
@@ -13032,6 +13390,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7421664927018063410, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1849784836}
+    - targetCorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 624222129}
+    - targetCorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 624222128}
+    - targetCorrespondingSourceObject: {fileID: 5528409241094748557, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 624222130}
     - targetCorrespondingSourceObject: {fileID: 1905607213305402593, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1671958453}
@@ -13056,6 +13423,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3884069575506119515, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 764236082}
+    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760480}
+    - targetCorrespondingSourceObject: {fileID: 654463530601128815, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1343635044}
+    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760482}
+    - targetCorrespondingSourceObject: {fileID: 7399814216871707064, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760481}
+    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760479}
+    - targetCorrespondingSourceObject: {fileID: 3251352099384788048, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820760478}
+    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 273730555}
+    - targetCorrespondingSourceObject: {fileID: 2737496960681821632, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 273730554}
   m_SourcePrefab: {fileID: 100100000, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
 --- !u!1 &1849784834 stripped
 GameObject:
@@ -15275,7 +15666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.255
+      value: 6.213
       objectReference: {fileID: 0}
     - target: {fileID: 5177802288718361484, guid: 7e7f3806702c73943bc1f175dd5fdd83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -16279,7 +16670,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1364765550}
-  - {fileID: 564212374}
   - {fileID: 2957186774735616591}
   - {fileID: 8061988714390325166}
   - {fileID: 569154130}
@@ -16353,4 +16743,3 @@ SceneRoots:
   - {fileID: 768437340}
   - {fileID: 2024773736}
   - {fileID: 1849784833}
-  - {fileID: 134242391}
