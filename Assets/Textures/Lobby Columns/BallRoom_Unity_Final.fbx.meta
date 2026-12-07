@@ -3,9 +3,29 @@ guid: 86b7eb59a44523e429282d472bfa010c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_Ceiling
+    second: {fileID: 2100000, guid: a69f957a825a9f943b289e8db56f2d86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_CurvedWall
+    second: {fileID: 2100000, guid: 2ced184a0be900f48aa62533a85f5ff0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_Floor
+    second: {fileID: 2100000, guid: 3d4886b134b106a40a271ed4d72e61ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BallRoom_LeftWindows
+    second: {fileID: 2100000, guid: 388e2d9d3c6e2274dacf096b7dba7348, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 2
     materialName: 0
     materialSearch: 1
     materialLocation: 1
