@@ -1,0 +1,60 @@
+Assets/HauFinalFiles/BallRoom_Curtain.fbx
+Assets/HauFinalFiles/BallRoom_Curtain.fbx.meta
+Assets/HauFinalFiles/BallRoom_Elements_unity.fbx
+Assets/HauFinalFiles/BallRoom_Elements_unity.fbx.meta
+Assets/HauFinalFiles/BallRoom_LeftBar_Unity.fbx
+Assets/HauFinalFiles/BallRoom_LeftBar_Unity.fbx.meta
+Assets/HauFinalFiles/BallRoom_RightBar_Unity.fbx
+Assets/HauFinalFiles/BallRoom_RightBar_Unity.fbx.meta
+Assets/HauFinalFiles/BallRoom_Stage.fbx
+Assets/HauFinalFiles/BallRoom_Stage.fbx.meta
+Assets/HauFinalFiles/Ballroom.fbx
+Assets/HauFinalFiles/Ballroom.fbx.meta
+Assets/HauFinalFiles/LobbyDoorEntrence.fbx
+Assets/HauFinalFiles/LobbyDoorEntrence.fbx.meta
+Assets/HauFinalFiles/LobbyGlassDoorEntrence.fbx
+Assets/HauFinalFiles/LobbyGlassDoorEntrence.fbx.meta
+Assets/HauFinalFiles/chandelier.fbx
+Assets/HauFinalFiles/chandelier.fbx.meta
+Assets/Models/BallRoomDoor_low.fbx.meta
+Assets/Models/BallRoom_Curtain.fbx
+Assets/Models/BallRoom_Curtain.fbx.meta
+Assets/Models/BallRoom_Elements_unity.fbx
+Assets/Models/BallRoom_Elements_unity.fbx.meta
+Assets/Models/BallRoom_LeftBar_Unity.fbx
+Assets/Models/BallRoom_LeftBar_Unity.fbx.meta
+Assets/Models/BallRoom_RightBar_Unity.fbx
+Assets/Models/BallRoom_RightBar_Unity.fbx.meta
+Assets/Models/BallRoom_Stage.fbx
+Assets/Models/BallRoom_Stage.fbx.meta
+Assets/Models/BallRoom_Unity_Final.fbx
+Assets/Models/BallRoom_Unity_Final.fbx.meta
+Assets/Models/LobbyDoorEntrence.fbx
+Assets/Models/LobbyDoorEntrence.fbx.meta
+Assets/Models/LobbyGlassDoorEntrence.fbx
+Assets/Models/LobbyGlassDoorEntrence.fbx.meta
+Assets/Models/chandelier.fbx
+Assets/Models/chandelier.fbx.meta
+Assets/Scenes/James_AssetZoo.unity
+Assets/Textures/Lobby Columns/BallRoomDoor_low.fbx
+Assets/Textures/Lobby Columns/BallRoomDoor_low.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_Curtain.fbx
+Assets/Textures/Lobby Columns/BallRoom_Curtain.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_Elements_unity.fbx
+Assets/Textures/Lobby Columns/BallRoom_Elements_unity.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_LeftBar_Unity.fbx
+Assets/Textures/Lobby Columns/BallRoom_LeftBar_Unity.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_RightBar_Unity.fbx
+Assets/Textures/Lobby Columns/BallRoom_RightBar_Unity.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_Stage.fbx
+Assets/Textures/Lobby Columns/BallRoom_Stage.fbx.meta
+Assets/Textures/Lobby Columns/BallRoom_Unity_Final.fbx
+Assets/Textures/Lobby Columns/BallRoom_Unity_Final.fbx.meta
+Assets/Textures/Lobby Columns/CoatRoomFront.fbx
+Assets/Textures/Lobby Columns/CoatRoomFront.fbx.meta
+Assets/Textures/Lobby Columns/LobbyDoorEntrence.fbx
+Assets/Textures/Lobby Columns/LobbyDoorEntrence.fbx.meta
+Assets/Textures/Lobby Columns/LobbyGlassDoorEntrence.fbx
+Assets/Textures/Lobby Columns/LobbyGlassDoorEntrence.fbx.meta
+Assets/Textures/Lobby Columns/chandelier.fbx
+Assets/Textures/Lobby Columns/chandelier.fbx.meta
