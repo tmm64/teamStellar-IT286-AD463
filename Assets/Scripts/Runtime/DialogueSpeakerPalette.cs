@@ -9,6 +9,16 @@ public class DialogueSpeaker
     [Tooltip("The ID typed into a dialogue line's Speaker ID. Must be unique.")]
     public string id;
     public Color textColor = Color.white;
+
+    [Header("Name Box")]
+    [Tooltip("Name shown in the dialogue box's speaker name. Leave empty to show the ID.")]
+    public string displayName;
+    [Tooltip("Optional: until this flag is set, the name box shows the Unknown Name instead, e.g. a voice on a record the player hasn't met yet (Evelyn: met-with-evelyn). Leave empty if the player always knows who this is.")]
+    public string knownWhenFlag;
+    [Tooltip("Shown while the flag above isn't set, or on a line whose Speaker ID includes \"Unknown\". Leave empty for \"???\".")]
+    public string unknownName;
+    [Tooltip("Tick for speaker IDs that aren't people (e.g. Objective, Chronolocket): they keep their color but show no name.")]
+    public bool noNameBox;
 }
 
 /**
@@ -88,36 +98,69 @@ public class DialogueSpeakerPalette : ScriptableObject
 
     public bool TryGetColor(string id, out Color color)
     {
-        color = default;
-        if (string.IsNullOrWhiteSpace(id) || speakers == null) return false;
+        DialogueSpeaker speaker = FindSpeaker(id);
+        color = speaker != null ? speaker.textColor : default;
+        return speaker != null;
+    }
 
+    public DialogueSpeaker FindSpeaker(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id) || speakers == null) return null;
         string key = id.Trim();
         foreach (DialogueSpeaker speaker in speakers)
-            if (speaker != null && speaker.id != null && speaker.id.Trim() == key) { color = speaker.textColor; return true; }
+            if (speaker != null && speaker.id != null && speaker.id.Trim() == key) return speaker;
         foreach (DialogueSpeaker speaker in speakers) // forgiving: "mcgruff" still finds McGruff
-            if (speaker != null && speaker.id != null && string.Equals(speaker.id.Trim(), key, StringComparison.OrdinalIgnoreCase)) { color = speaker.textColor; return true; }
-        return false;
+            if (speaker != null && speaker.id != null && string.Equals(speaker.id.Trim(), key, StringComparison.OrdinalIgnoreCase)) return speaker;
+        return null;
     }
+
+    // Words in a Speaker ID that hide the name for that line ("Unknown Rosalia" → Rosalia's color, name "???").
+    private static readonly string[] HideNameWords = { "Unknown", "Anonymous", "???" };
+    private static bool IsHideNameWord(string word) =>
+        Array.Exists(HideNameWords, w => string.Equals(w, word, StringComparison.OrdinalIgnoreCase));
 
     /**
      * Splits a Speaker ID like "Thought McGruff" into the speaker ("McGruff") and its styles ("Thought").
      * An ID that exactly matches a speaker is never split, so a speaker may have a style word in its name.
      */
-    public string ParseSpeakerId(string rawId, List<DialogueStyle> foundStyles)
+    public string ParseSpeakerId(string rawId, List<DialogueStyle> foundStyles) => ParseSpeakerId(rawId, foundStyles, out _);
+
+    public string ParseSpeakerId(string rawId, List<DialogueStyle> foundStyles, out bool hideName)
     {
         foundStyles?.Clear();
+        hideName = false;
         if (string.IsNullOrWhiteSpace(rawId)) return null;
         string id = rawId.Trim();
-        if (TryGetColor(id, out _)) return id;
+        if (FindSpeaker(id) != null) return id;
 
         List<string> nameWords = new List<string>();
         foreach (string word in id.Split(new[] { ' ', '+' }, StringSplitOptions.RemoveEmptyEntries))
         {
+            if (IsHideNameWord(word)) { hideName = true; continue; }
             DialogueStyle style = FindStyle(word);
             if (style != null) foundStyles?.Add(style);
             else nameWords.Add(word);
         }
         return nameWords.Count > 0 ? string.Join(" ", nameWords) : null;
+    }
+
+    /**
+     * The name to show in the dialogue box for a Speaker ID, or null for no name (blank ID, style words only, or a
+     * speaker ticked No Name Box). Shows the speaker's Unknown Name ("???") until their Known When Flag is set, or when
+     * the ID includes "Unknown". An ID that isn't in the palette shows as typed (e.g. "Bellhop").
+     */
+    public string DisplayNameFor(string rawId)
+    {
+        string id = ParseSpeakerId(rawId, null, out bool hide);
+        if (id == null) return hide ? "???" : null;
+        DialogueSpeaker speaker = FindSpeaker(id);
+        if (speaker != null && speaker.noNameBox) return null;
+
+        bool unknown = hide || (speaker != null && !string.IsNullOrWhiteSpace(speaker.knownWhenFlag)
+                                && Application.isPlaying && !FlagTracker.Current.HasFlag(speaker.knownWhenFlag.Trim()));
+        if (unknown) return speaker != null && !string.IsNullOrWhiteSpace(speaker.unknownName) ? speaker.unknownName : "???";
+        if (speaker != null && !string.IsNullOrWhiteSpace(speaker.displayName)) return speaker.displayName;
+        return speaker != null ? speaker.id.Trim() : id;
     }
 
     public DialogueStyle FindStyle(string word)
