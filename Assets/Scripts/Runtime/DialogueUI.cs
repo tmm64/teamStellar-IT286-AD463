@@ -25,6 +25,15 @@ including pausing player controls while reading. */
         [Min(0f)] public float advanceDelay = 0.35f;
         [Tooltip("Color of the highlighted option in a choice menu.")]
         public Color choiceHighlightColor = new Color(1f, 0.85f, 0.2f, 1f);
+
+        [Header("Speaker Name (optional)")]
+        [Tooltip("Text that shows who is talking. Leave empty to use a text called \"speakerName\" inside the panel. The name comes from each line's Speaker ID and the Speaker Palette (Display Name, Known When Flag → \"???\").")]
+        public TMP_Text speakerNameText;
+        [Tooltip("Optional: the box/background behind the name, hidden together with it when a line has no speaker. Leave empty to hide just the text.")]
+        public GameObject speakerNameBox;
+        [Tooltip("Color the name like the speaker's lines. Untick to keep the name text's own color.")]
+        public bool colorNameLikeSpeaker = true;
+        private Color defaultNameColor;
         public bool IsOpen { get; private set; }
         // True while a choice menu is showing (W/S or arrows move, Interact picks, number keys pick directly).
         public bool IsChoosing { get; private set; }
@@ -49,9 +58,35 @@ including pausing player controls while reading. */
 
         private void Awake()
         {
+            if (speakerNameText == null && panel != null)
+                foreach (TMP_Text t in panel.GetComponentsInChildren<TMP_Text>(true))
+                    if (t != bodyText && string.Equals(t.gameObject.name, "speakerName", StringComparison.OrdinalIgnoreCase)) { speakerNameText = t; break; }
+            if (speakerNameText != null) defaultNameColor = speakerNameText.color;
             if (panel != null) panel.SetActive(false);
             if (bodyText != null) defaultColor = bodyText.color;
             if (speakers == null) speakers = DialogueSpeakerPalette.LoadDefault();
+        }
+
+        // Fills in (or hides) the speaker name for a line.
+        private void ShowName(string rawSpeakerId)
+        {
+            if (speakerNameText == null) return;
+            string name = speakers != null ? speakers.DisplayNameFor(rawSpeakerId) : null;
+            bool show = !string.IsNullOrWhiteSpace(name);
+            GameObject box = speakerNameBox != null && speakerNameBox != panel && !transform.IsChildOf(speakerNameBox.transform)
+                ? speakerNameBox : speakerNameText.gameObject;
+            box.SetActive(show);
+            if (box != speakerNameText.gameObject) speakerNameText.gameObject.SetActive(show);
+            if (!show) return;
+
+            speakerNameText.text = name;
+            Color color = defaultNameColor;
+            if (colorNameLikeSpeaker && speakers != null)
+            {
+                string id = speakers.ParseSpeakerId(rawSpeakerId, null, out _);
+                if (speakers.TryGetColor(id, out Color c)) color = c;
+            }
+            speakerNameText.color = color;
         }
 
         public bool Show(string[] text, Action<bool> onFinished) => Show(text, null, onFinished);
@@ -86,6 +121,7 @@ including pausing player controls while reading. */
             lineShownAt = Time.unscaledTime;
             Styled("", choiceSpeakerId, out Color color);
             bodyText.color = color;
+            ShowName(choiceSpeakerId);
             RenderChoices();
             return true;
         }
@@ -103,6 +139,7 @@ including pausing player controls while reading. */
             lineShownAt = Time.unscaledTime;
             Styled("", speakerId, out Color color); // live boxes (e.g. the clock) take the color, not the text styles
             bodyText.color = color;
+            ShowName(speakerId);
             bodyText.text = text;
             return true;
         }
@@ -194,6 +231,7 @@ including pausing player controls while reading. */
             else if (speakerIds != null && index < speakerIds.Length) speakerId = speakerIds[index];
             bodyText.text = Styled(lines[index], speakerId, out Color color);
             bodyText.color = color;
+            ShowName(speakerId);
         }
 
         /**

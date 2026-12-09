@@ -14,6 +14,8 @@ using UnityEngine.SceneManagement;
  *   After that, interacting opens or closes the door.
  *
  * Tools → Doors → Set Up Swing Door converts an existing doorOpening door.
+ * Tools → Doors → Make Swing Door From Selected Model(s) makes one from a plain door model (e.g. ReceptionCoat_Door).
+ * Tools → Doors → Add Mirrored Back Side gives a one-sided door model a back with the handle on the correct edge.
  */
 [RequireComponent(typeof(StoryInteractable))]
 [DisallowMultipleComponent]
@@ -29,6 +31,8 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
     public bool startOpen;
     [Tooltip("Remembers whether the door was left open or closed if this scene is loaded again during the same playthrough.")]
     public bool rememberState = true;
+    [Tooltip("Other doors that open and close together with this one, e.g. the other half of a double door. Set it on both halves (Tools → Doors → Link As Double Door does this).")]
+    public SwingDoor[] linkedDoors;
 
     [Header("Locking")]
     [Tooltip("The door can be opened and closed once all of these flags are set, e.g. room145-unlocked. Until then the StoryInteractable's events (locked lines, unlocking with a key) play as usual. Leave empty for a door that is never locked.")]
@@ -134,7 +138,10 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         SetOpen(!IsOpen);
     }
 
-    public void SetOpen(bool open)
+    public void SetOpen(bool open) => SetOpen(open, true);
+
+    // playSound is false for the linked halves, so a double door plays its sound once.
+    private void SetOpen(bool open, bool playSound)
     {
         if (doorLeaf == null || open == IsOpen) return;
         IsOpen = open;
@@ -145,15 +152,20 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         {
             blockerWaiting = false;
             doorwayBlocker.enabled = false;
-            Play(openSound);
+            if (playSound) Play(openSound);
             onOpened.Invoke();
         }
         else
         {
             blockerWaiting = true; // switched on in Update as soon as nobody is standing in the doorway
-            Play(closeSound);
+            if (playSound) Play(closeSound);
             onClosed.Invoke();
         }
+
+        // Linked doors follow (IsOpen is already set, so they can't bounce the call back).
+        if (linkedDoors != null)
+            foreach (SwingDoor other in linkedDoors)
+                if (other != null && other != this && other.IsOpen != open && other.isActiveAndEnabled) other.SetOpen(open, false);
     }
 
     private void Update()

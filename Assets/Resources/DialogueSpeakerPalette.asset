@@ -15,17 +15,512 @@ MonoBehaviour:
   speakers:
   - id: McGruff
     textColor: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 0
   - id: Salvatore
     textColor: {r: 0.4196079, g: 0.5568628, b: 0.1372549, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 0
   - id: Objective
     textColor: {r: 1, g: 0, b: 0, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 1
   - id: Chronolocket
     textColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 1
   - id: Harry
     textColor: {r: 0.015686274, g: 0.41278675, b: 0.7372549, a: 1}
+    displayName: 
+    knownWhenFlag: met-harry
+    unknownName: 
+    noNameBox: 0
   - id: Evelyn
     textColor: {r: 0.879722, g: 0, b: 0.8862745, a: 1}
+    displayName: 
+    knownWhenFlag: met-evelyn
+    unknownName: 
+    noNameBox: 0
   - id: Eleanor
     textColor: {r: 0.47304592, g: 0, b: 0.8862745, a: 1}
+    displayName: 
+    knownWhenFlag: met-eleanor
+    unknownName: 
+    noNameBox: 0
   - id: Rosalia
     textColor: {r: 1, g: 0.11372549, b: 0.5529412, a: 1}
+    displayName: 
+    knownWhenFlag: met-rosalia
+    unknownName: 
+    noNameBox: 0
+  styles:
+  - keywords: Thought, Think, Thinking
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Whisper, Whispering
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 85
+    opacity: 0.7
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Yell, Yelling, Shout, Loud
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 1
+    smallCaps: 0
+    sizePercent: 125
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Angry, Stern
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Mumble, Mutter, Quiet
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 90
+    opacity: 0.8
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Nervous, Scared
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 0.9
+    letterSpacing: 0.04
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Sing, Singing
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: '~ '
+    after: ' ~'
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Sarcastic, Sarcasm
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Happy, Cheerful, Glad
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 105
+    opacity: 1
+    letterSpacing: 0.02
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Excited, Thrilled
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 112
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Jovial, Hearty, Booming
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 115
+    opacity: 1
+    letterSpacing: 0.03
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Joking, Joke, Playful, Teasing
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: ' ~'
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Laugh, Laughing, Giggle
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 105
+    opacity: 1
+    letterSpacing: 0.05
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Sad, Sorrowful, Down
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 0.85
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Somber, Solemn, Grave
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 0.9
+    letterSpacing: 0.06
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Crying, Sobbing, Tearful
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 92
+    opacity: 0.8
+    letterSpacing: 0.03
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Grieving, Mourning
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 90
+    opacity: 0.75
+    letterSpacing: 0.08
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Defeated, Hopeless, Tired
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 88
+    opacity: 0.7
+    letterSpacing: 0
+    before: 
+    after: ...
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Wistful, Nostalgic, Longing
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 0.85
+    letterSpacing: 0.05
+    before: 
+    after: ...
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Smug, Gloating
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0.06
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Mocking, Taunting, Taunt
+    bold: 1
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: ' ~'
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Sweet, Saccharine, Fake
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 92
+    opacity: 1
+    letterSpacing: 0.03
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Sinister, Menacing, Creepy
+    bold: 1
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 1
+    letterSpacing: 0.12
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Maniacal, Cackle, Cackling
+    bold: 1
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 1
+    smallCaps: 0
+    sizePercent: 120
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Memory, Flashback
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 0.8
+    letterSpacing: 0.05
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Echo, Ghost, Distant
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 0.55
+    letterSpacing: 0.12
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Recording, Radio, Phone
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 1
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0.05
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Written, Note, Letter
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: '"'
+    after: '"'
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Action, Sound, SFX, Emote
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 0.85
+    letterSpacing: 0
+    before: '*'
+    after: '*'
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Clue, Important
+    bold: 1
+    italic: 0
+    underline: 1
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Hint, Tip
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 85
+    opacity: 0.85
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: System, Tutorial
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 1
+    sizePercent: 90
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Crossed, Mistake
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 1
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 0.7
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
