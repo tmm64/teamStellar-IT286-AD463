@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Unknown Note
   itemDescription: "A weird grocery list. \nWine, Cheese, Cigar, Paperclip\nI wonder who needed these..."
   itemID: 3
-  itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}
+  itemSprite: {fileID: 7482667652216324306, guid: 43769886e69424a439ce3c0de0ce7b15, type: 3}

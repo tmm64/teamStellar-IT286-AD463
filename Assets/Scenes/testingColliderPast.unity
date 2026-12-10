@@ -1519,7 +1519,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f56dd7d5fee5c674996b5339a4933e4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::teleportPlayer
-  teleportDelay: 1
+  linkId: 
+  prompt: Take stairs
+  requiredFlags: []
+  landingPoint: {fileID: 0}
 --- !u!1001 &1166755958
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2283,6 +2286,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3588390446973994294, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_Name
       value: player_HUD Variant
@@ -2365,6 +2384,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8095075892200335739, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8408818566862917993, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8785590212241318397, guid: b114cf969ae9343b0959999632b3b536, type: 3}

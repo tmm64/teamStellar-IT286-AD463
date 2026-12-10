@@ -203,6 +203,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_DeskLamp
       objectReference: {fileID: 0}
+    - target: {fileID: 7158742969986881087, guid: c7d8ae45a231fd14abb2e3d2d2ba583b, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 5942086413982268935, guid: 4cf83e2b6d7d01b4e9a67cb6e083d7fa, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3779745573541866595, guid: c7d8ae45a231fd14abb2e3d2d2ba583b, type: 3}

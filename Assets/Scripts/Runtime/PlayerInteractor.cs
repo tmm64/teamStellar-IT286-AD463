@@ -39,7 +39,9 @@ using UnityEngine.InputSystem;
             
             if (dialogue.IsOpen)
             {
-                SetPrompt(controlLabel + " — Continue");
+                if (dialogue.IsChoosing) SetPrompt("W/S — Choose, " + controlLabel + " — Select");
+                else if (dialogue.IsLive && !string.IsNullOrEmpty(dialogue.LiveHint)) SetPrompt(dialogue.LiveHint);
+                else SetPrompt(controlLabel + " — Continue");
                 if (interact.WasPressedThisFrame()) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
@@ -52,7 +54,7 @@ using UnityEngine.InputSystem;
             StoryInteractable target = null;
             teleportPlayer stairs = null;
             Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-            if (Physics.Raycast(ray, out RaycastHit hit, reach, raycastLayers, QueryTriggerInteraction.Ignore))
+            if (RaycastInteractable(ray, out RaycastHit hit))
             {
                 target = hit.collider.GetComponentInParent<StoryInteractable>();
                 if (target == null) stairs = hit.collider.GetComponentInParent<teleportPlayer>();
@@ -78,6 +80,22 @@ using UnityEngine.InputSystem;
             SetPrompt(controlLabel + " — " + target.CurrentPrompt);
 
             if (pressed) target.Interact(dialogue);
+        }
+
+        // Nearest solid collider, as before. Trigger colliders are skipped, except on a SwingDoor's panel
+        // (it is a trigger so it can never push or trap the player, but it still has to be aimed at).
+        private bool RaycastInteractable(Ray ray, out RaycastHit result)
+        {
+            result = default;
+            float best = float.PositiveInfinity;
+            foreach (RaycastHit hit in Physics.RaycastAll(ray, reach, raycastLayers, QueryTriggerInteraction.Collide))
+            {
+                if (hit.distance >= best) continue;
+                if (hit.collider.isTrigger && hit.collider.GetComponentInParent<SwingDoor>() == null) continue;
+                best = hit.distance;
+                result = hit;
+            }
+            return best < float.PositiveInfinity;
         }
 
         private void SetPrompt(string value) { if (promptText != null) promptText.text = value; }

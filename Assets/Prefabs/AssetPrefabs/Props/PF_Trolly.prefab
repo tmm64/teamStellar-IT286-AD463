@@ -64,14 +64,30 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5048168453152412398, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 8145136920215169916, guid: 96018ff7498f3e24eb989a4f3887144d, type: 3}
+    - target: {fileID: -264430861247414160, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 992217e7e475e00418253981e0f03413, type: 2}
     - target: {fileID: 919132149155446097, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
       propertyPath: m_Name
       value: PF_Trolly
       objectReference: {fileID: 0}
+    - target: {fileID: 1168571768976804774, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 992217e7e475e00418253981e0f03413, type: 2}
     - target: {fileID: 1784747260517925682, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
       propertyPath: m_Name
       value: PF_Trolley
       objectReference: {fileID: 0}
+    - target: {fileID: 8515543522749379730, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2540817853737639666, guid: 96018ff7498f3e24eb989a4f3887144d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8513424388201257645, guid: 6110d5285476b2441992ac4f5a81276a, type: 3}
