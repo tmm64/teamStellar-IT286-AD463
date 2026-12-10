@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 994fa351b4f4c3f4daad9565c41de6bf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 216.6715
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 994fa351b4f4c3f4daad9565c41de6bf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1139519
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 994fa351b4f4c3f4daad9565c41de6bf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.877241
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 994fa351b4f4c3f4daad9565c41de6bf, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 994fa351b4f4c3f4daad9565c41de6bf, type: 3}
       propertyPath: m_Name
-      value: ReceptionCoat_Door (1)
+      value: PF_ReceptionCoat_Door (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

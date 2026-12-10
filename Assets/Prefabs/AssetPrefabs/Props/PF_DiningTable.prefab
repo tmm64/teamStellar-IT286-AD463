@@ -53,7 +53,45 @@ PrefabInstance:
       value: PF_DiningTable
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1507767883509144192, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -2793727289926329592, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -5731229141766309534, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -7917291961305824890, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -3957782524123411102, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: 3779745573541866595, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -7609145667655734672, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -344004081357383697, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+    - {fileID: -8513424388201257645, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9022215874312191456, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4132143610574861313}
   m_SourcePrefab: {fileID: 100100000, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+--- !u!1 &3361807943805948419 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9022215874312191456, guid: 3fc1a0c43643d3147914b66cf0cf75df, type: 3}
+  m_PrefabInstance: {fileID: 6022107693108916195}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4132143610574861313
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3361807943805948419}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.1492424, y: 6.0078683, z: 7.1492424}
+  m_Center: {x: 0, y: 0.00000035762787, z: 0}

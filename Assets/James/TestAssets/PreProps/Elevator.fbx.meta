@@ -3,9 +3,19 @@ guid: e9d1adb5bd969414e85f794938c3ac36
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ElevatorDoor
+    second: {fileID: 2100000, guid: a52c0ba44e62d2e4b9f551e5fd399512, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Elevator_Sign_Button
+    second: {fileID: 2100000, guid: e0f3b2e93bfd51748a69f760060d50f9, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 2
     materialName: 0
     materialSearch: 1
     materialLocation: 1
