@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 67123bac9bd0a9d4fa200199c7b02c61, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 138.99564
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 67123bac9bd0a9d4fa200199c7b02c61, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 67123bac9bd0a9d4fa200199c7b02c61, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 33.017742
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 67123bac9bd0a9d4fa200199c7b02c61, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 67123bac9bd0a9d4fa200199c7b02c61, type: 3}
       propertyPath: m_Name
-      value: SkyLight
+      value: PF_SkyLight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
