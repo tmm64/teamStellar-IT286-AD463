@@ -6586,57 +6586,9 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5757359635141037935, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
       propertyPath: m_Name
       value: InventoryCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7076984802042122286, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
       propertyPath: m_Pivot.x
