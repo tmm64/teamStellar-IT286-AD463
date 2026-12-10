@@ -59,7 +59,7 @@ public class teleportPlayer : MonoBehaviour
     private teleportPlayer FindPartner()
     {
         if (string.IsNullOrWhiteSpace(linkId)) return null;
-        foreach (teleportPlayer other in FindObjectsByType<teleportPlayer>(FindObjectsSortMode.None))
+        foreach (teleportPlayer other in FindObjectsByType<teleportPlayer>())
             if (other != this && other.linkId == linkId) return other;
         return null;
     }
