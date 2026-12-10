@@ -53,7 +53,85 @@ PrefabInstance:
       value: PF_CoffeeTable
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8152927876048264207, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 2252955306752952866, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -384251247427882252, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -2509730119719524873, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 7290139105190669015, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 8716696373277586248, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 8653909006750398859, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -2627870247053648953, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -3355876208243185018, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 1418097408302940385, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -9030124401459419753, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 3660082303864255234, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -1158255872616842954, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 3808149055157210296, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 6998599260759962775, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: 3220092081770631412, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -3957782524123411102, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -344004081357383697, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -8513424388201257645, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+    - {fileID: -7609145667655734672, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -3181452503744645242, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7120655190080079176}
+    - targetCorrespondingSourceObject: {fileID: 9144935489586427862, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3988443314689875577}
   m_SourcePrefab: {fileID: 100100000, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+--- !u!1 &5841228610675770365 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3181452503744645242, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+  m_PrefabInstance: {fileID: 200695733977379963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7120655190080079176
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5841228610675770365}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 211.11436, y: 40.851837, z: 93.26187}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &8944243232687063981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9144935489586427862, guid: 7ce8f3e091a90424f89ee950e579a4b9, type: 3}
+  m_PrefabInstance: {fileID: 200695733977379963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3988443314689875577
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8944243232687063981}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 210.89256, y: 3.3479004, z: 93.378174}
+  m_Center: {x: 0, y: 0, z: 0}
