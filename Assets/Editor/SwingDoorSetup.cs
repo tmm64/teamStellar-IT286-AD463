@@ -7,19 +7,25 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /**
- * Tools → Doors → Set Up Swing Door: converts a door that uses doorOpening (e.g. Room145's "Door Hinge") into a SwingDoor.
- * Select the hinge (optionally also the frame that holds the door's StoryInteractable) and run it. Everything is undoable.
+ * Tools → Doors → Convert Old doorOpening Door (formerly "Set Up Swing Door"): converts a door that uses the old
+ * doorOpening script into a SwingDoor. Select the hinge (optionally also the frame that holds the door's
+ * StoryInteractable) and run it. Everything is undoable.
+ * For a plain door model (no doorOpening script), use Tools → Doors → Make Swing Door From Selected Model(s); this
+ * command hands over to it automatically when nothing with doorOpening is selected.
  */
 public static class SwingDoorSetup
 {
-    [MenuItem("Tools/Doors/Set Up Swing Door")]
+    [MenuItem("Tools/Doors/Convert Old doorOpening Door")]
     private static void SetUp()
     {
         GameObject hinge = Selection.gameObjects.FirstOrDefault(g => g.GetComponent<doorOpening>() != null || g.GetComponent<SwingDoor>() != null);
         if (hinge == null)
         {
-            EditorUtility.DisplayDialog("Set Up Swing Door",
-                "Select the door's hinge first: the object with the doorOpening script (e.g. \"Door Hinge\") whose child is the part that swings.", "OK");
+            // A plain door model (e.g. BallRoomDoor_low): that's what Make Swing Door From Selected Model(s) is for.
+            if (EditorUtility.DisplayDialog("Convert Old doorOpening Door",
+                    "Nothing selected uses the old doorOpening script.\n\nTo make a plain door model (e.g. BallRoomDoor_low) open and close, " +
+                    "use Tools → Doors → Make Swing Door From Selected Model(s). Run it now on the selection?", "Make Swing Door", "Cancel"))
+                DoubleSidedDoorTools.MakeSwingDoor();
             return;
         }
 
@@ -96,7 +102,7 @@ public static class SwingDoorSetup
         EditorUtility.DisplayDialog("Set Up Swing Door", message, "OK");
     }
 
-    [MenuItem("Tools/Doors/Set Up Swing Door", true)]
+    [MenuItem("Tools/Doors/Convert Old doorOpening Door", true)]
     private static bool CanSetUp() => Selection.gameObjects.Length > 0;
 
     // The other selected object with a StoryInteractable, or any StoryInteractable in the scene whose events call this door.
