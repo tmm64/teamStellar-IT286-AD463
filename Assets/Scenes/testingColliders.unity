@@ -679,7 +679,7 @@ MonoBehaviour:
   linkedDoors:
   - {fileID: 305604626}
   unlockedFlags:
-  - objective2-complete
+  - objective3-complete
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -707,23 +707,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: 7058352bb2ca44d2816cf37560e552a8
-  prompt: Inspect
+  eventId: present-ballroom-door2
+  prompt: Inspect Ballroom Door
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
+  - 'The door seems locked. '
   - It won't budge.
-  dialogueSpeakerIds: []
+  - But there may be another way to get in.
+  - Or another time?
+  dialogueSpeakerIds:
+  - Thought McGruff
+  - Thought McGruff
+  - Thought McGruff
+  - Clue Thought McGruff
   silent: 0
-  requiredFlags: []
+  requiredFlags:
+  - objective2-complete
   requiredItems: []
   requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
+  - 'The door seems locked. '
+  - It won't budge.
+  lockedSpeakerIds:
+  - Thought McGruff
   flagsToSet: []
   itemToCollect: {fileID: 0}
   onCompleted:
@@ -1635,7 +1645,7 @@ MonoBehaviour:
   linkedDoors:
   - {fileID: 96399878}
   unlockedFlags:
-  - objective2-complete
+  - objective3-complete
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -1679,23 +1689,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: 469d140cda434153b7729892e43252a1
-  prompt: Inspect
+  eventId: present-ballroom-door
+  prompt: Inspect Ballroom Door
   onceOnly: 0
   hideAfterCompletion: 0
   dialogueLines:
+  - 'The door seems locked. '
   - It won't budge.
-  dialogueSpeakerIds: []
+  - But there may be another way to get in.
+  - Or another time?
+  dialogueSpeakerIds:
+  - Thought McGruff
+  - Thought McGruff
+  - Thought McGruff
+  - Clue Thought McGruff
   silent: 0
-  requiredFlags: []
+  requiredFlags:
+  - objective2-complete
   requiredItems: []
   requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
+  - 'The door seems locked. '
+  - It won't budge.
+  lockedSpeakerIds:
+  - Thought McGruff
   flagsToSet: []
   itemToCollect: {fileID: 0}
   onCompleted:

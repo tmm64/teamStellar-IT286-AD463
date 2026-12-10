@@ -8197,7 +8197,7 @@ MonoBehaviour:
   linkedDoors:
   - {fileID: 1757631580}
   unlockedFlags:
-  - objective2-complete
+  - ballroom-empty
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -8225,24 +8225,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: 7058352bb2ca44d2816cf37560e552a8
-  prompt: Inspect
-  onceOnly: 0
+  eventId: past-ballroom-door2
+  prompt: Inspect Ballroom Door
+  onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines:
-  - It won't budge.
-  dialogueSpeakerIds: []
+  - 'Inside sounds empty. '
+  - Guess I'll be able to investigate now.
+  dialogueSpeakerIds:
+  - Thought McGruff
   silent: 0
-  requiredFlags: []
+  requiredFlags:
+  - objective2-complete
   requiredItems: []
   requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
+  - It sounds like there's a big event going on in there.
+  - 'I don''t want to interupt and make a big scene. '
+  - I'll come back later.
+  lockedSpeakerIds:
+  - Thought McGruff
+  flagsToSet:
+  - ballroom-empty
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -8640,103 +8647,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 22, y: 45, z: 0}
---- !u!1001 &1402342593
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3371209862630295274, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 14.245476
-      objectReference: {fileID: 0}
-    - target: {fileID: 3371209862630295274, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 68.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3371209862630295274, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3698439501754345479, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_Name
-      value: Front_desk_room(not finished)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.016290117
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.016290117
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.016290117
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -56.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.18
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 12.78
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042173686493967037, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4658817138148141241, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 130.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4658817138148141241, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4679844204878853209, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b3a81457a8e04fa4bb40128a1fc918e0, type: 3}
 --- !u!1 &1408684725 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4048025267581829288, guid: 12464e9fe903aef42a751994e46f0639, type: 3}
@@ -11499,7 +11409,7 @@ MonoBehaviour:
   linkedDoors:
   - {fileID: 1306687271}
   unlockedFlags:
-  - objective2-complete
+  - ballroom-empty
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -11527,24 +11437,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: 469d140cda434153b7729892e43252a1
-  prompt: Inspect
-  onceOnly: 0
+  eventId: past-ballroom-door
+  prompt: Inspect Ballroom Door
+  onceOnly: 1
   hideAfterCompletion: 0
   dialogueLines:
-  - It won't budge.
-  dialogueSpeakerIds: []
+  - 'Inside sounds empty. '
+  - Guess I'll be able to investigate now.
+  dialogueSpeakerIds:
+  - Thought McGruff
   silent: 0
-  requiredFlags: []
+  requiredFlags:
+  - objective2-complete
   requiredItems: []
   requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
-  - I need another clue first.
-  lockedSpeakerIds: []
-  flagsToSet: []
+  - It sounds like there's a big event going on in there.
+  - 'I don''t want to interupt and make a big scene. '
+  - I'll come back later.
+  lockedSpeakerIds:
+  - Thought McGruff
+  flagsToSet:
+  - ballroom-empty
   itemToCollect: {fileID: 0}
   onCompleted:
     m_PersistentCalls:
@@ -14590,7 +14507,6 @@ SceneRoots:
   - {fileID: 1356567513}
   - {fileID: 618781934}
   - {fileID: 1312699589}
-  - {fileID: 1402342593}
   - {fileID: 2015031731}
   - {fileID: 512728218}
   - {fileID: 705433454}
