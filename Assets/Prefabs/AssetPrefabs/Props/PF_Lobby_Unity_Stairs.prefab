@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7fc4c536b8a03ba48be13a404641994f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 230.6295
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7fc4c536b8a03ba48be13a404641994f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7fc4c536b8a03ba48be13a404641994f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.911919
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7fc4c536b8a03ba48be13a404641994f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7fc4c536b8a03ba48be13a404641994f, type: 3}
       propertyPath: m_Name
-      value: Lobby_Unity_Stairs
+      value: PF_Lobby_Unity_Stairs
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
