@@ -1,3 +1,36 @@
+/*
+ * ====================================================================================================
+ * RebuildLostTutorialWork.cs  (Editor tool: Tools > Rebuild Lost Tutorial Work)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  A one-time recovery tool. After the Nov 24 crash lost the newest tutorial objects, this rebuilds them inside the
+ *  TempTesting scene by copying existing, working objects (a tutorial suitcase and the first Reception Note) and filling
+ *  in the new codes, flags, dialogue and rewards.
+ *
+ * FEATURES
+ *  - Builds the Cigar suitcase (code 9753) beside Sofa 2 (16).
+ *  - Builds Reception Notes 2-4 inside a group that a FlagGate shows once 'reception-note' is set.
+ *  - Builds the final reception lock (code 6767) that gives the Room 145 key.
+ *  - Skips anything that already exists, so running it twice doesn't make copies. One Ctrl/Cmd+Z undoes the whole run.
+ *  - Shows a report of what was added or skipped.
+ *
+ * HOW TO ADD ONTO IT
+ *  - This tool was for a one-time recovery and can be deleted once the scene is saved; it is kept as an example of building
+ *    story objects from code.
+ *  - To build another suitcase lock, call BuildSuitcase(...) with new names, code, flags, lines and reward, inside an
+ *    "if (Find(scene, name) != null) skip" check like the ones in Rebuild().
+ *  - To build another note, call BuildNote(...) with the note's name, position, event ID, flag, item and lines.
+ *  - Fields are filled through SerializedObject/FindProperty using the field names in the scripts (e.g. "_PuzzleCode");
+ *    if a field is renamed in ComboLockPuzzle or StoryInteractable, update the matching string here.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -7,11 +40,15 @@ using UnityEngine.SceneManagement;
 // One-time helper that rebuilds the tutorial objects lost in the Nov 24 crash, inside the open TempTesting scene.
 // Run it from Tools > Rebuild Lost Tutorial Work, check the result, then save the scene. Every step can be undone
 // with Ctrl/Cmd+Z. Safe to delete this file once the scene is saved.
+// Static editor class: only exists in the editor, never in the built game.
 public static class RebuildLostTutorialWork
 {
+    // The scene this tool works on, and the suitcase it copies to make new suitcase locks.
     private const string SceneName = "TempTesting";
     private const string SourceSuitcase = "Tutorial Suitcase Key Hunt 2";
 
+    // MAIN STEP: checks the right scene is open and the source objects exist, then builds the three
+    // groups of objects (numbered 1-3 below). Everything is grouped into one undo step and the scene is marked as changed.
     [MenuItem("Tools/Rebuild Lost Tutorial Work")]
     private static void Rebuild()
     {
@@ -122,6 +159,10 @@ public static class RebuildLostTutorialWork
         EditorUtility.DisplayDialog("Rebuild Lost Tutorial Work", message, "OK");
     }
 
+    // Copies a working suitcase (case + combo lock), renames the parts and fills in:
+    //  - the ComboLockPuzzle: code, solved flag, starting digits all 0, no cylinders locked;
+    //  - the StoryInteractable: the intro lines, then additionalEvents[0] = "unlock" (opens the lock once unlockRequiredFlag is set)
+    //    and additionalEvents[1] = "opened" (plays once the lock is solved and gives the reward item).
     private static void BuildSuitcase(GameObject source, string rootName, string caseName, string lockName, Vector3 position,
         string code, string solvedFlag, string lockedEventId, string unlockEventId, string openedEventId,
         string[] introLines, string[] introSpeakers, string unlockRequiredFlag, string[] openedLines, Item reward)
@@ -177,6 +218,8 @@ public static class RebuildLostTutorialWork
         so.ApplyModifiedProperties();
     }
 
+    // Copies the first Reception Note and fills in its event ID, lines, the flag it sets and the item it gives.
+    // Each note needs 'reception-note' and hides itself once read (hideAfterCompletion).
     private static void BuildNote(GameObject source, GameObject parent, string name, Vector3 position, string eventId,
         string flag, Item item, string[] lines, string[] speakers)
     {
@@ -209,6 +252,7 @@ public static class RebuildLostTutorialWork
         return Selection.activeGameObject;
     }
 
+    // Loads an item asset from Assets/Items by file name (warns in the Console if it's missing).
     private static Item LoadItem(string assetName)
     {
         Item item = AssetDatabase.LoadAssetAtPath<Item>($"Assets/Items/{assetName}.asset");
@@ -216,12 +260,14 @@ public static class RebuildLostTutorialWork
         return item;
     }
 
+    // Helper: replaces a string array field (lines, flags, speaker IDs) with the given values.
     private static void SetStrings(SerializedProperty array, params string[] values)
     {
         array.arraySize = values.Length;
         for (int i = 0; i < values.Length; i++) array.GetArrayElementAtIndex(i).stringValue = values[i];
     }
 
+    // Helper: finds an object anywhere in the scene by exact name, including inactive objects.
     private static GameObject Find(Scene scene, string name)
     {
         foreach (GameObject root in scene.GetRootGameObjects())

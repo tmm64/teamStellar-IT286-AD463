@@ -1,3 +1,37 @@
+/*
+ * ====================================================================================================
+ * StoryInteractable.cs  (any object the player can interact with in the story)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Tanib Momen (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  The main story component. Put it on anything the player can interact with (notes, NPCs, suitcases, doors, puzzles).
+ *  It holds one or more events: each has a prompt, dialogue lines, requirements (flags, items, stance) and results (flags
+ *  to set, an item to collect, a UnityEvent). When the player interacts, it picks the first event that can play, shows its
+ *  lines, then records it as complete in FlagTracker. Components that implement IInteractionMenu on the same object
+ *  (SwingDoor, ClockPuzzle, SafeLockPuzzle, Gramophone, DialogueChoices) can take the interaction over.
+ *
+ * FEATURES
+ *  - Main event plus Additional Events, chosen in list order; once-only events finish for good, others repeat.
+ *  - Locked lines (with speaker IDs) play when nothing's requirements are met yet.  [Claude Code: speaker IDs]
+ *  - IInteractionMenu hand-over: pending once-only events still play first, then the component's menu opens.  [Claude Code]
+ *  - Required Stance (standing, crouching, crawling), Hidden When Flags, Hidden When Items, and Consume Required Items
+ *    (e.g. using up a key).  [Claude Code]
+ *  - Hide After Completion hides the object once every event is finished (e.g. a picked-up note).
+ *
+ * HOW TO ADD ONTO IT
+ *  - Add events in the Inspector; no code needed for normal story beats.
+ *  - For new interactive behaviour (a new puzzle, a machine with a menu), write a component that implements IInteractionMenu
+ *    and put it next to the StoryInteractable, like ClockPuzzle or SafeLockPuzzle, instead of adding special cases to Interact().
+ *  - A new event requirement goes in StoryEvent, the main fields, EventAt() (to copy it), and RequirementsMet().
+ *    A new result goes in CompleteEvent(). If it's a flag field, add its name to StoryFlagChecker's Fields table.
+ * ====================================================================================================
+ */
+
 using System;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,6 +42,7 @@ using UnityEngine.Events;
 // A component on the same GameObject as a StoryInteractable that takes over the interaction with its own menu
 // (for example the Gramophone). Once MenuAvailable is true, the StoryInteractable still plays any pending
 // once-only event first, then opens this menu instead of its repeatable events or locked lines.
+// [Claude Code] Added: the hand-over interface used by SwingDoor, ClockPuzzle, SafeLockPuzzle, Gramophone and DialogueChoices.
 public interface IInteractionMenu
 {
     bool MenuAvailable { get; }
@@ -16,6 +51,7 @@ public interface IInteractionMenu
 }
 
     // How the player has to be positioned for an event to happen (see player_Movement's crouch and crawl).
+    // [Claude Code] Added: stance requirement options.
     public enum PlayerStance { Any, Standing, Crouching, Crawling, CrouchingOrCrawling }
 
     [Serializable]
@@ -34,6 +70,7 @@ public interface IInteractionMenu
         [Tooltip("Flags that must all be set before this event can run.")]
         public string[] requiredFlags;
         public Item[] requiredItems;
+        // [Claude Code] Added: stance, hide-when and consume-items settings for additional events.
         [Tooltip("The player has to be standing, crouching or crawling for this event. Events with a stance are checked before events set to Any.")]
         public PlayerStance requiredStance = PlayerStance.Any;
         [Tooltip("This event disappears for good once any of these flags is set, e.g. a path the player didn't take.")]
@@ -61,6 +98,7 @@ public interface IInteractionMenu
         public bool silent;
         public string[] requiredFlags;
         public Item[] requiredItems;
+        // [Claude Code] Added: the same settings for the main event.
         [Tooltip("The player has to be standing, crouching or crawling for this event. If nothing on this object fits the player's stance, it can't be interacted with at all (no prompt).")]
         public PlayerStance requiredStance = PlayerStance.Any;
         [Tooltip("This event disappears for good once any of these flags is set (no locked lines either), e.g. a path the player didn't take.")]
@@ -70,6 +108,7 @@ public interface IInteractionMenu
         [Tooltip("Removes the Required Items from the inventory when this event completes (one-time use, e.g. a key).")]
         public bool consumeRequiredItems;
         [TextArea(2, 6)] public string[] lockedLines = { "I need another clue first." };
+        // [Claude Code] Added: speaker IDs for the locked lines.
         [Tooltip("Optional: speaker ID for each locked line above, in the same order. A single ID applies to every line. Blank uses the default text color.")]
         public string[] lockedSpeakerIds;
         public string[] flagsToSet;
@@ -83,6 +122,7 @@ public interface IInteractionMenu
         private FlagTracker progress;
         
 
+        // [Claude Code] Changed: an object can also be interacted with when its menu component is available.
         public bool CanInteract => isActiveAndEnabled && !busy && (MenuReady(out _, out _) || SelectEvent(out _) != null);
 
         public string CurrentPrompt
@@ -99,6 +139,7 @@ public interface IInteractionMenu
 
         // True when a menu component (e.g. Gramophone) on this object is available. Once-only events whose
         // requirements are met still play first: pending is that event, or null when the menu should open.
+        // [Claude Code] Added method.
         private bool MenuReady(out IInteractionMenu menu, out StoryEvent pending)
         {
             pending = null;
@@ -158,6 +199,7 @@ public interface IInteractionMenu
         private static bool IsFinished(StoryEvent e) =>
             e.onceOnly && !string.IsNullOrWhiteSpace(e.eventId) && FlagTracker.Current.IsComplete(e.eventId);
 
+        // [Claude Code] Added: an event is unavailable if it has no ID, is finished, or is hidden by flags or items.
         private static bool IsUnavailable(StoryEvent e) =>
             string.IsNullOrWhiteSpace(e.eventId) || IsFinished(e) || ClosedByFlags(e) || HiddenByItems(e);
 
@@ -170,6 +212,7 @@ public interface IInteractionMenu
             return false;
         }
 
+        // [Claude Code] Added method.
         private static bool HiddenByItems(StoryEvent e)
         {
             if (e.hiddenWhenItems == null) return false;
@@ -185,6 +228,7 @@ public interface IInteractionMenu
         private StoryEvent SelectEvent(out bool locked)
         {
             locked = false;
+            // [Claude Code] Changed: two passes, so events that need a stance are checked before general ones.
             for (int pass = 0; pass < 2; pass++)
                 for (int i = 0; i < EventCount; i++)
                 {
@@ -201,6 +245,7 @@ public interface IInteractionMenu
             return main;
         }
 
+        // [Claude Code] Added: checks the player's stance (cached lookup of player_Movement).
         private static player_Movement player;
 
         private static bool StanceMatches(PlayerStance stance)
@@ -232,6 +277,7 @@ public interface IInteractionMenu
 
         private static bool RequirementsMet(StoryEvent e)
         {
+            // [Claude Code] Added: stance requirement.
             if (!StanceMatches(e.requiredStance)) return false;
             if (!FlagTracker.Current.HasAll(e.requiredFlags)) return false;
             if (e.requiredItems != null)
@@ -246,6 +292,7 @@ public interface IInteractionMenu
                 return false;
 
             StoryEvent e = SelectEvent(out bool locked);
+            // [Claude Code] Added: hand over to the menu component, after any pending once-only event.
             bool useMenu = MenuReady(out IInteractionMenu menu, out StoryEvent pending);
             if (useMenu && pending != null)
             {
@@ -261,13 +308,7 @@ public interface IInteractionMenu
                 return true;
             }
             
-            // Check if this is part of a safe lock puzzle
-            SafeLockPuzzle safeLock = GetComponentInParent<SafeLockPuzzle>();
-            if (safeLock != null)
-            {
-                safeLock.StartPuzzle();
-                return true;
-            }
+            // SafeLockPuzzle is an IInteractionMenu now (like ClockPuzzle), so it opens through the menu below.
 
             if (useMenu && pending == null)
             {
@@ -313,6 +354,7 @@ public interface IInteractionMenu
             if (e.itemToCollect != null && !Database.TryAddItem(e.itemToCollect)) return;
             // Record progress before callbacks, so the same event cannot award twice.
             FlagTracker.Current.Complete(e.eventId, e.flagsToSet);
+            // [Claude Code] Added: use up the required items when the event completes.
             if (e.consumeRequiredItems && e.requiredItems != null)
                 foreach (Item item in e.requiredItems)
                     Database.RemoveItem(item);

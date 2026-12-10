@@ -1,3 +1,31 @@
+/*
+ * ====================================================================================================
+ * DialogueSpeakerPalette.cs  (ScriptableObject asset: Assets/Resources/DialogueSpeakerPalette)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter (the first version: speaker IDs and colours) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  The shared list of speakers for dialogue. Each line's Speaker ID (e.g. "McGruff", "Thought McGruff") is looked up
+ *  here to decide the text colour, the style of the line, and the name shown in the dialogue box's name box.
+ *
+ * FEATURES
+ *  - Speaker colours by ID (the first version).
+ *  - Styles: words added to a Speaker ID ("Thought", "Whisper", "Yell"...) change how the line looks: bold, italic, size,
+ *    opacity, spacing, capitals, extra text before/after, colour. Several can be combined.  [Claude Code]
+ *  - Name box: Display Name, No Name Box (e.g. Objective, Chronolocket), and Known When Flag / Unknown Name to show "???"
+ *    until the player knows who's speaking. "Unknown" in a Speaker ID hides the name for one line.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - Add speakers and styles in the asset's Inspector; no code needed. Right-click > Reset Styles To Defaults restores the built-in styles.
+ *  - To add a new style effect, add a field to DialogueStyle and apply it in DialogueStyle.Apply() with a TextMeshPro rich-text tag.
+ *  - To add a new name rule, change DisplayNameFor(); DialogueUI calls it for every line.
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,6 +38,7 @@ public class DialogueSpeaker
     public string id;
     public Color textColor = Color.white;
 
+    // [Claude Code] Added: name box settings for each speaker.
     [Header("Name Box")]
     [Tooltip("Name shown in the dialogue box's speaker name. Leave empty to show the ID.")]
     public string displayName;
@@ -26,6 +55,7 @@ public class DialogueSpeaker
  * the speaker's name, e.g. "Thought McGruff" or "McGruff Thought": the line keeps McGruff's color and gets this style.
  * Several can be combined ("Whisper Thought McGruff"), and a keyword alone ("Thought") styles a line with no speaker.
  */
+// [Claude Code] Added class: a way of saying a line, turned on by keywords in the Speaker ID.
 [Serializable]
 public class DialogueStyle
 {
@@ -53,6 +83,7 @@ public class DialogueStyle
     public bool overrideColor;
     public Color color = Color.white;
 
+    // True if the word is one of this style's keywords (not case-sensitive).
     public bool Matches(string word)
     {
         if (string.IsNullOrWhiteSpace(keywords) || string.IsNullOrWhiteSpace(word)) return false;
@@ -61,6 +92,7 @@ public class DialogueStyle
         return false;
     }
 
+    // Wraps the line's text in the TextMeshPro rich-text tags for this style.
     public string Apply(string text)
     {
         StringBuilder open = new StringBuilder();
@@ -91,6 +123,7 @@ public class DialogueSpeakerPalette : ScriptableObject
 
     public DialogueSpeaker[] speakers;
 
+    // [Claude Code] Added: the style list (starts with the built-in styles).
     [Tooltip("Words that can be added to a Speaker ID to change how the line looks, e.g. \"Thought McGruff\". If this list is empty, the built-in styles are used. Right-click the component header → Reset Styles To Defaults to restore them.")]
     public DialogueStyle[] styles = DefaultStyles();
 
@@ -103,6 +136,7 @@ public class DialogueSpeakerPalette : ScriptableObject
         return speaker != null;
     }
 
+    // [Claude Code] Added: finds a speaker by ID, ignoring case and spaces.
     public DialogueSpeaker FindSpeaker(string id)
     {
         if (string.IsNullOrWhiteSpace(id) || speakers == null) return null;
@@ -114,6 +148,7 @@ public class DialogueSpeakerPalette : ScriptableObject
         return null;
     }
 
+    // [Claude Code] Added: name hiding, Speaker ID parsing and display names.
     // Words in a Speaker ID that hide the name for that line ("Unknown Rosalia" → Rosalia's color, name "???").
     private static readonly string[] HideNameWords = { "Unknown", "Anonymous", "???" };
     private static bool IsHideNameWord(string word) =>
@@ -163,6 +198,7 @@ public class DialogueSpeakerPalette : ScriptableObject
         return speaker != null ? speaker.id.Trim() : id;
     }
 
+    // [Claude Code] Added: style lookup, the editor reset option, and the built-in styles.
     public DialogueStyle FindStyle(string word)
     {
         DialogueStyle[] list = styles != null && styles.Length > 0 ? styles : Builtin;

@@ -1,3 +1,37 @@
+/*
+ * ====================================================================================================
+ * RestoreLostInteractions.cs  (Editor window: Tools > Story > Restore Lost Interactions)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Puts back interactions that were lost when teammates swapped models on 7 Dec 2026 (Unity drops components that were
+ *  added onto a part of a model when that part no longer exists). The original settings were recovered from git
+ *  commit 1323606 and are stored in this file, so they can be applied onto the new model. It also finds objects that
+ *  ended up with two copies of the same interaction and lets you keep the scene's own version.
+ *
+ * FEATURES
+ *  - Nightstand: restores 'Check Nightstand' (needs record-hunt + record1-message, gives the Rose Record, sets record2-recieved)
+ *    and the follow-up 'Check Cabinet' onto the object you choose (or the one it finds automatically).
+ *  - Lobby doors: restores the 'Inspect Lobby Door' flavor text onto the selected door objects.
+ *  - Adds a Box Collider sized to the model if the object has none, so the player can aim at it.
+ *  - Duplicates: lists objects with two interactions of the same kind (one from a prefab, one from the scene) and can remove
+ *    the prefab's copy in this scene only.
+ *  - Everything is undoable; save the scene afterwards.
+ *
+ * HOW TO ADD ONTO IT
+ *  - To restore another lost interaction: copy its settings from an old commit (git show <commit>:<scene>), write them as a new
+ *    string[] in the Data section using the same "path|kind|value" lines, and add a button in OnGUI that calls Restore(targets, NewData, "name").
+ *  - The data format is explained above Apply(): s = text, n = number/bool/enum, r = asset reference (guid:fileID), z = array size.
+ *    Array sizes must come before the array's elements.
+ *  - If StoryInteractable fields are renamed, update the property paths in the Data section to match.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -24,6 +58,7 @@ using UnityEngine.SceneManagement;
  *
  * Everything is undoable. Save the scene afterwards.
  */
+// Editor window class. The fields below hold what the window remembers while it's open.
 public class RestoreLostInteractions : EditorWindow
 {
     private GameObject nightstandTarget;
@@ -31,6 +66,7 @@ public class RestoreLostInteractions : EditorWindow
     private List<Duplicate> duplicates;
     private Vector2 scroll;
 
+    // One object that has the same kind of interaction twice: which copies came from the prefab and which from the scene.
     private class Duplicate
     {
         public GameObject go;
@@ -39,6 +75,7 @@ public class RestoreLostInteractions : EditorWindow
         public string summary;
     }
 
+    // MENU: opens the window.
     [MenuItem("Tools/Story/Restore Lost Interactions")]
     private static void Open()
     {
@@ -46,6 +83,7 @@ public class RestoreLostInteractions : EditorWindow
         w.FindNightstand();
     }
 
+    // WINDOW LAYOUT: draws the three sections (Nightstand, Lobby doors, Duplicates) and their buttons every repaint.
     private void OnGUI()
     {
         scroll = EditorGUILayout.BeginScrollView(scroll);
@@ -107,6 +145,7 @@ public class RestoreLostInteractions : EditorWindow
 
     // ------------------------------------------------------------------ Restore
 
+    // Looks for the new nightstand model in the open scene so the target field can be filled automatically.
     private void FindNightstand()
     {
         foreach (Transform t in AllTransforms())
@@ -114,6 +153,8 @@ public class RestoreLostInteractions : EditorWindow
             { nightstandTarget = t.gameObject; return; }
     }
 
+    // RESTORE: for each target object, adds a StoryInteractable (and a BoxCollider if there's no collider), then writes the
+    // saved settings onto it with Apply(). Reports any setting that couldn't be written.
     private void Restore(IEnumerable<GameObject> targets, string[] data, string what)
     {
         string eventId = data[0].Split('\t')[2];
@@ -190,6 +231,7 @@ public class RestoreLostInteractions : EditorWindow
         return problems;
     }
 
+    // Measures the model's renderers in the object's own space, used to size the added BoxCollider.
     private static bool TryLocalBounds(Transform root, out Bounds bounds)
     {
         bounds = default;
@@ -210,6 +252,7 @@ public class RestoreLostInteractions : EditorWindow
 
     // ------------------------------------------------------------------ Duplicates
 
+    // DUPLICATE SCAN: finds objects whose interaction components come both from a prefab and from the scene.
     private void ScanDuplicates()
     {
         duplicates = new List<Duplicate>();
@@ -237,6 +280,7 @@ public class RestoreLostInteractions : EditorWindow
         }
     }
 
+    // Removes the prefab-provided copies on that object (in this scene only), so the scene's own setup is used.
     private void KeepSceneVersion(Duplicate d)
     {
         Undo.SetCurrentGroupName("Keep scene's interaction");

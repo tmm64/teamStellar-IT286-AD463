@@ -1,3 +1,31 @@
+/*
+ * ====================================================================================================
+ * ComboLockPuzzle.cs  (number-cylinder padlock, e.g. on the suitcases)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter (with later changes by teammates) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  A padlock with turning number cylinders. The player switches between cylinders with A/D, turns them with W/S, and
+ *  submits with F; when the digits match the code, the lock is solved, a flag is set and the Puzzle Solved event runs.
+ *
+ * FEATURES
+ *  - Virtual camera close-up while solving; player controls are paused and restored afterwards.
+ *  - Starting Digits: the digit each cylinder shows when the game starts.  [Claude Code]
+ *  - Locked Cylinders: ticked cylinders can't be turned and are outlined in the Locked Highlight Color.  [Claude Code]
+ *  - Ignores input on the frame the puzzle opens, so the press that opened it isn't read as a submit.  [Claude Code]
+ *  - Warns in the editor if a locked cylinder makes the code impossible.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - The per-cylinder lists (Starting Digits, Locked Cylinders) follow the order of Cylinders and resize automatically.
+ *  - To add another per-cylinder setting, add an array next to _LockedCylinders, resize it in OnValidate(), and read it
+ *    through a safe getter like IsCylinderLocked().
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -25,6 +53,7 @@ public class ComboLockPuzzle : MonoBehaviour
     [SerializeField] private Camera _MainCamera;
     [SerializeField] private DialogueUI _DialogueUI;
     
+    // [Claude Code] Added: starting digits and locked cylinders.
     [Header("Cylinder Settings")]
     [SerializeField] private List<Transform> _Cylinders = new List<Transform>();
     [SerializeField] private float _SnapAngle = 36f; // 360 / 10 digits
@@ -61,6 +90,7 @@ public class ComboLockPuzzle : MonoBehaviour
     
     // Track rotation amount per cylinder (in degrees) to avoid euler angle ambiguity
     private float[] _CylinderRotations; // tracks cumulative rotation for each cylinder
+    // [Claude Code] Added: cached outlines and their original colours (locked cylinders switch to the locked colour).
     private Outline[] _CylinderOutlines;
     private Color[] _CylinderOutlineColors; // each outline's own (unlocked) color from the Inspector
 
@@ -73,6 +103,7 @@ public class ComboLockPuzzle : MonoBehaviour
         for (int i = 0; i < _CylinderRotations.Length; i++)
             _CylinderRotations[i] = 0f;
 
+        // [Claude Code] Added: apply the starting digits and cache the outlines.
         // Turn each cylinder to its starting digit. Digit = -rotation / 36, so digit d is a rotation of -36 * d.
         for (int i = 0; i < _Cylinders.Count; i++)
         {
@@ -118,6 +149,7 @@ public class ComboLockPuzzle : MonoBehaviour
             _VirtualCamera.gameObject.SetActive(false);
     }
 
+    // [Claude Code] Added: ignore input on the frame the puzzle opened.
     // Frame the puzzle was opened on. The F press that opened it is still "pressed this frame", so input is ignored
     // until the next frame, or it would be read as a submit and show the wrong-code message right away.
     private int _StartedFrame = -1;
@@ -169,6 +201,7 @@ public class ComboLockPuzzle : MonoBehaviour
         bool sPressed = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
         
         // Detect key press (transition from not pressed to pressed). Locked cylinders ignore W/S.
+        // [Claude Code] Changed: locked cylinders ignore W/S.
         bool locked = IsCylinderLocked(_ActiveCylinderIndex);
         if (wPressed && !_WKeyWasPressedLastFrame && !locked)
         {
@@ -360,6 +393,7 @@ public class ComboLockPuzzle : MonoBehaviour
         }
     }
 
+    // [Claude Code] Added methods: safe lookups for the per-cylinder settings, and the editor check below.
     private bool IsCylinderLocked(int cylinderIndex)
     {
         return _LockedCylinders != null && cylinderIndex >= 0 && cylinderIndex < _LockedCylinders.Length
@@ -401,6 +435,7 @@ public class ComboLockPuzzle : MonoBehaviour
 
         _IsPuzzleActive = true;
         _IsSubmitInProgress = false; // Reset flag for new attempt
+        // [Claude Code] Added: remember the opening frame and highlight the first cylinder right away.
         _StartedFrame = Time.frameCount;
 
         // Show the outline on the selected cylinder right away (red if it is locked)

@@ -1,3 +1,28 @@
+/*
+ * ====================================================================================================
+ * player_Movement.cs  (on the player)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Steven Flores Camacho for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Handles player movement: walking, sprinting, crouching, crawling and jumping, using Unity's CharacterController and
+ *  the Input System, plus camera height for each stance and view bobbing.
+ *
+ * FEATURES
+ *  - Walk, sprint, crouch, crawl and jump, with a check that there's room to stand back up.
+ *  - Camera height follows the stance smoothly; view bobbing while moving.
+ *  - IsCrouching / IsCrawling: read by StoryInteractable so an interaction can require a stance.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - Expose any new state other scripts need as a read-only property next to IsCrouching/IsCrawling, rather than making
+ *    the stance field public.
+ * ====================================================================================================
+ */
+
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +37,7 @@ public class player_Movement : MonoBehaviour
 {
     private enum Stance { Standing, Crouching, Crawling };
     // Read by StoryInteractable so an interaction can depend on how the player is positioned.
+    // [Claude Code] Added: read-only stance checks for StoryInteractable's Required Stance.
     public bool IsCrouching => stance == Stance.Crouching;
     public bool IsCrawling => stance == Stance.Crawling;
     [SerializeField] private float speedWalk = 5.5f;

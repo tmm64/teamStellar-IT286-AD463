@@ -1,3 +1,35 @@
+/*
+ * ====================================================================================================
+ * StoryFlagChecker.cs  (Editor window: Tools > Story > Flag Checker)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Checks the whole story setup for flag mistakes without having to play the game. It reads every flag and event ID in
+ *  the chosen scenes and in the ObjectiveDatabase, and reports problems that would otherwise only show up as "nothing
+ *  happens" during play.
+ *
+ * FEATURES
+ *  - Problems tab: flags that something needs but nothing ever sets (with a "did you mean" suggestion), flags with a stray space,
+ *    events with no Event ID, two objects sharing a once-only Event ID, events that can never play because an earlier event always
+ *    wins, and FlagGates pointing at events that don't exist.
+ *  - All Flags tab: every flag with who sets it and who needs it; click an entry to select that object in the scene.
+ *  - Live tab (Play mode): shows the flags set so far and lets you set a flag to skip ahead while testing.
+ *  - Scenes that aren't open are opened in the background for the check and closed again; disabled components are skipped.
+ *
+ * HOW TO ADD ONTO IT
+ *  - New script with flag fields: add its field names to the Fields table at the top with what they mean (Sets, Needs,
+ *    HiddenWhen, EventId, NeedsEvent). Any component with those field names is picked up automatically.
+ *  - New kind of check: add it in Analyse(), using refs (everything collected) and AddProblem(type, title, detail, where).
+ *  - Things that set flags from UnityEvents (e.g. a button calling FlagTracker.SetFlag) are read in Collect(); extend it there
+ *    for other method names.
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +57,7 @@ using Object = UnityEngine.Object;
  */
 public class StoryFlagChecker : EditorWindow
 {
+    // What a value in a field means: it SETS a flag, NEEDS a flag, HIDES when a flag is set, is an EVENT ID, or NEEDS an event.
     private enum Use { Sets, Needs, HiddenWhen, EventId, NeedsEvent }
 
     // Field name -> what a value in that field means. Field names are shared across the story scripts.
@@ -47,6 +80,7 @@ public class StoryFlagChecker : EditorWindow
         { "hideWhenEventComplete", Use.NeedsEvent }, // FlagGate
     };
 
+    // One flag/event value found somewhere: the value, what it means, and where it was found (scene, object, component, field).
     private class Ref
     {
         public string value;
@@ -64,6 +98,7 @@ public class StoryFlagChecker : EditorWindow
         public string Owner => asset != null ? asset.name + "|" + field : scenePath + "|" + string.Join("/", objectPath) + "|" + component;
     }
 
+    // One reported mistake: a title, an explanation, and the places involved (clickable in the window).
     private class Problem
     {
         public string title;
@@ -87,12 +122,15 @@ public class StoryFlagChecker : EditorWindow
     private readonly HashSet<string> openFlags = new HashSet<string>();
     private readonly HashSet<Problem> openProblems = new HashSet<Problem>();
 
+    // MENU: opens the window.
     [MenuItem("Tools/Story/Flag Checker")]
     private static void Open() => GetWindow<StoryFlagChecker>("Flag Checker");
 
+    // Window lifecycle: load the scene list when opened, and refresh the Live tab while playing.
     private void OnEnable() => LoadSceneList();
     private void OnInspectorUpdate() { if (tab == 2 && Application.isPlaying) Repaint(); }
 
+    // Fills the scene list from the Build Settings; whether each scene is included is remembered per computer.
     private void LoadSceneList()
     {
         scenes = EditorBuildSettings.scenes
@@ -105,6 +143,7 @@ public class StoryFlagChecker : EditorWindow
 
     // ---------------------------------------------------------------- UI
 
+    // WINDOW LAYOUT: scene ticks, the Check button, and the three tabs.
     private void OnGUI()
     {
         EditorGUILayout.Space(4);
@@ -137,6 +176,7 @@ public class StoryFlagChecker : EditorWindow
         EditorGUILayout.EndScrollView();
     }
 
+    // Problems tab: each problem as a foldout with its explanation and clickable locations.
     private void DrawProblems()
     {
         if (!hasRun) { EditorGUILayout.HelpBox("Press Run Check.", MessageType.Info); return; }
@@ -156,6 +196,7 @@ public class StoryFlagChecker : EditorWindow
         }
     }
 
+    // All Flags tab: every flag (searchable), with what sets it and what needs it.
     private void DrawAllFlags()
     {
         if (!hasRun) { EditorGUILayout.HelpBox("Press Run Check.", MessageType.Info); return; }
@@ -175,6 +216,7 @@ public class StoryFlagChecker : EditorWindow
         }
     }
 
+    // One clickable location line; clicking selects the object (opening its scene if needed).
     private void DrawRef(Ref r, string label)
     {
         using (new EditorGUILayout.HorizontalScope())
@@ -185,6 +227,7 @@ public class StoryFlagChecker : EditorWindow
         }
     }
 
+    // Live tab: the flags and completed events in FlagTracker right now, plus a box to set a flag while playing.
     private void DrawLive()
     {
         if (!Application.isPlaying)
@@ -219,6 +262,8 @@ public class StoryFlagChecker : EditorWindow
 
     private readonly List<Problem> orderProblems = new List<Problem>();
 
+    // CHECK: opens each chosen scene (in the background if needed), collects every component's flags, reads the
+    // ObjectiveDatabase, closes scenes it opened, then runs Analyse().
     private void RunCheck()
     {
         refs.Clear();
@@ -268,6 +313,8 @@ public class StoryFlagChecker : EditorWindow
         Debug.Log("Flag Checker:\n" + report);
     }
 
+    // Walks every field of one component and records each value whose field name is in the Fields table,
+    // plus SetFlag calls in its UnityEvents.
     private void Collect(SerializedObject so, string scenePath, string[] objectPath, string component, Object asset)
     {
         SerializedProperty it = so.GetIterator();
@@ -357,6 +404,7 @@ public class StoryFlagChecker : EditorWindow
             }
     }
 
+    // Helper: the non-empty strings in a string array field.
     private static HashSet<string> Strings(SerializedProperty array)
     {
         var set = new HashSet<string>();
@@ -369,6 +417,7 @@ public class StoryFlagChecker : EditorWindow
         return set;
     }
 
+    // Helper: the non-null objects in an object array field.
     private static HashSet<Object> Objects(SerializedProperty array)
     {
         var set = new HashSet<Object>();
@@ -381,6 +430,7 @@ public class StoryFlagChecker : EditorWindow
         return set;
     }
 
+    // Records one found value (trimmed values are compared later, so stray spaces can be reported).
     private void Add(string value, Use use, string scenePath, string[] objectPath, string component, string field, Object asset)
     {
         refs.Add(new Ref { value = value, use = use, scenePath = scenePath, objectPath = objectPath, component = component, field = field, asset = asset });
@@ -403,6 +453,7 @@ public class StoryFlagChecker : EditorWindow
     // "additionalEvents.Array.data[2].requiredFlags.Array.data[0]" -> "additionalEvents[2].requiredFlags[0]"
     private static string Pretty(string path) => path.Replace(".Array.data[", "[");
 
+    // Helper: the hierarchy names from the root down to this object.
     private static string[] PathOf(Transform t)
     {
         var names = new List<string>();
@@ -413,6 +464,7 @@ public class StoryFlagChecker : EditorWindow
 
     // ---------------------------------------------------------------- Analyse
 
+    // ANALYSE: compares everything collected and builds the problem list (each check is commented inside).
     private void Analyse()
     {
         var setFlags = new HashSet<string>(refs.Where(r => r.use == Use.Sets).Select(r => r.value));
@@ -481,6 +533,7 @@ public class StoryFlagChecker : EditorWindow
         report = sb.ToString();
     }
 
+    // Adds one problem to the list.
     private void AddProblem(MessageType type, string title, string detail, IEnumerable<Ref> where)
     {
         problems.Add(new Problem { type = type, title = title, detail = detail, refs = where.ToList() });
@@ -495,6 +548,7 @@ public class StoryFlagChecker : EditorWindow
         return best.Count == 0 ? "" : $" Did you mean {string.Join(" or ", best)}?";
     }
 
+    // Edit distance between two strings, used by Suggest() to find the closest real flag to a typo.
     private static int Distance(string a, string b)
     {
         var d = new int[a.Length + 1, b.Length + 1];
@@ -508,6 +562,7 @@ public class StoryFlagChecker : EditorWindow
 
     // ---------------------------------------------------------------- Select
 
+    // Selects and pings the object a location refers to, opening its scene first if it isn't open.
     private void Select(Ref r)
     {
         if (r.asset != null) { Selection.activeObject = r.asset; EditorGUIUtility.PingObject(r.asset); return; }

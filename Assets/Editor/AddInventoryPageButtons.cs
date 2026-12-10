@@ -1,3 +1,32 @@
+/*
+ * ====================================================================================================
+ * AddInventoryPageButtons.cs  (Editor tool: Tools > Inventory > Add Page Buttons To InventoryCanvas)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  A one-time setup tool. It opens the InventoryCanvas prefab, adds a Previous button, a Next button and a page label
+ *  ("1 / 2") to the inventory grid, connects them to the Inventory component's previousPageButton, nextPageButton and
+ *  pageLabel fields, and saves the prefab. Every scene that uses the prefab gets the buttons automatically.
+ *
+ * FEATURES
+ *  - Safe to run more than once: anything already assigned on the Inventory component is kept, not duplicated.
+ *  - The buttons are parented to inventoryMenu so they hide together with the grid (e.g. while inspecting an item).
+ *  - The buttons start hidden. Inventory.cs shows them only when there is more than one page of items.
+ *  - Uses the same font as the item name text so the buttons match the rest of the UI.
+ *
+ * HOW TO ADD ONTO IT
+ *  - To change the look, edit the created objects in the prefab afterwards (or change the sizes/colours in CreateButton and CreateLabel).
+ *  - To add another control, write a Create... helper like CreateButton, call it from Run() only when the matching Inventory field is empty,
+ *    and assign the result to that field so Inventory.cs can use it.
+ *  - PrefabPath must point at the inventory prefab if it is ever moved or renamed.
+ * ====================================================================================================
+ */
+
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -5,10 +34,13 @@ using UnityEngine.UI;
 
 // One-time setup: adds Previous/Next page buttons and a page label to the InventoryCanvas prefab and wires them
 // into the Inventory component. Every scene using the prefab picks them up. Safe to run again: existing ones are kept.
+// Static editor class: it only exists in the editor and is never part of the built game.
 public static class AddInventoryPageButtons
 {
     private const string PrefabPath = "Assets/Prefabs/InventoryCanvas.prefab";
 
+    // MAIN STEP: loads the prefab into an isolated editing copy, adds whatever is missing, saves it back,
+    // and always unloads the copy (the finally block) even if something fails part-way.
     [MenuItem("Tools/Inventory/Add Page Buttons To InventoryCanvas")]
     private static void Run()
     {
@@ -42,6 +74,8 @@ public static class AddInventoryPageButtons
         }
     }
 
+    // Builds one page button: a dark Image background, a Button using that image, and a big arrow text.
+    // LayoutElement.ignoreLayout stops inventoryMenu's layout group from moving the button into the item grid.
     private static Button CreateButton(RectTransform parent, string name, string arrow, Vector2 anchor, Vector2 position, TMP_FontAsset font)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
@@ -62,6 +96,7 @@ public static class AddInventoryPageButtons
         return go.GetComponent<Button>();
     }
 
+    // Builds the "page X / Y" label under the grid. Inventory.cs updates its text when the page changes.
     private static TextMeshProUGUI CreateLabel(RectTransform parent, TMP_FontAsset font)
     {
         TextMeshProUGUI text = CreateText(parent, "1 / 1", 64f, font);
@@ -73,6 +108,7 @@ public static class AddInventoryPageButtons
         return text;
     }
 
+    // Shared helper: a centred white TextMeshPro text with the given size and font.
     private static TextMeshProUGUI CreateText(RectTransform parent, string value, float size, TMP_FontAsset font)
     {
         GameObject go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -86,6 +122,7 @@ public static class AddInventoryPageButtons
         return text;
     }
 
+    // Shared helper: parents a UI object, anchors it to one point of the parent and sets its offset and size.
     private static RectTransform Place(GameObject go, RectTransform parent, Vector2 anchor, Vector2 position, Vector2 size)
     {
         RectTransform rect = (RectTransform)go.transform;
