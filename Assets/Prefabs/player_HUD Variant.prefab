@@ -2387,11 +2387,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7628159360195505013, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 189
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 7628159360195505013, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 114
+      value: 136
       objectReference: {fileID: 0}
     - target: {fileID: 8193417462759828739, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
       propertyPath: m_enableAutoSizing
@@ -2520,6 +2520,9 @@ MonoBehaviour:
   autoPausePlayerControls: 1
   advanceDelay: 0.35
   choiceHighlightColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  speakerNameText: {fileID: 0}
+  speakerNameBox: {fileID: 0}
+  colorNameLikeSpeaker: 1
 --- !u!224 &5591252994959736703 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7628159360195505013, guid: aafcf2a3b636ebe4b9886fa32ce59f21, type: 3}
