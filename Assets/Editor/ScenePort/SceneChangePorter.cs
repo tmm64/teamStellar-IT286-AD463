@@ -1,3 +1,33 @@
+/*
+ * ====================================================================================================
+ * SceneChangePorter.cs  (Editor window: Tools > Scene Change Porter)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Copies the changes you made in one scene (e.g. TempTesting) into other scenes (testingColliders,
+ *  testingCollidersPastUpdated) without overwriting anything else in them. It compares your edited scene with the
+ *  version it was copied from (an older git commit), lists every change, and applies only the ones you tick, using
+ *  Unity's own scene merge tool (UnityYAMLMerge) so teammates' changes in the target scenes are kept.
+ *
+ * FEATURES
+ *  - Finds the base version automatically from git history (or you choose the commit).
+ *  - Lists changes grouped as New, Removed, Changed, Minor and Scene settings, with details of each; tick per target scene.
+ *  - Backs up every target scene before writing it, and reports conflicts, references it fixed and references it had to clear.
+ *  - The scene-file reading, comparing and merging is in ScenePortCore.cs; this file is only the window and git/file handling.
+ *
+ * HOW TO ADD ONTO IT
+ *  - The window layout is in OnGUI()/DrawRows(); the work is in Scan() (find changes) and Apply() (write targets).
+ *  - To change the default scenes, edit DefaultSource / DefaultBase / DefaultTargets at the top.
+ *  - New kinds of change should be added in ScenePortCore (ChangeKind + Diff), then given a heading in SectionNames here.
+ *  - Always close the target scenes in Unity before applying, because the files are written directly.
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -35,6 +65,7 @@ public class SceneChangePorter : EditorWindow
         { ChangeKind.SceneSettings, "Scene settings (lighting, fog, etc.)" },
     };
 
+    // One target scene: the scene file, whether it's ticked, and its parsed contents.
     private class Target
     {
         public SceneAsset asset;
@@ -42,6 +73,7 @@ public class SceneChangePorter : EditorWindow
         public YScene scene;
     }
 
+    // One change in the list: the change, which targets to apply it to, which targets it can apply to, and whether it's expanded.
     private class Row
     {
         public ChangeGroup group;
@@ -70,9 +102,11 @@ public class SceneChangePorter : EditorWindow
 
     private static string ProjectRoot => Path.GetDirectoryName(Application.dataPath);
 
+    // MENU: opens the window.
     [MenuItem("Tools/Scene Change Porter")]
     private static void OpenWindow() => GetWindow<SceneChangePorter>("Scene Change Porter");
 
+    // Fills in the default scenes and the remembered base commit when the window opens.
     private void OnEnable()
     {
         if (sourceAsset == null) sourceAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(DefaultSource);
@@ -85,6 +119,7 @@ public class SceneChangePorter : EditorWindow
 
     // ---------------- GUI ----------------
 
+    // WINDOW LAYOUT: source/base/targets, Find Base, Scan, the change list and Apply.
     private void OnGUI()
     {
         EditorGUILayout.HelpBox(
@@ -137,6 +172,7 @@ public class SceneChangePorter : EditorWindow
         }
     }
 
+    // Draws the change list in sections, with a tick box per target scene and expandable details.
     private void DrawRows()
     {
         List<Target> active = targets.Where(t => t.asset != null).ToList();
@@ -200,10 +236,12 @@ public class SceneChangePorter : EditorWindow
             if (GUILayout.Button($"Apply Ticked Changes ({ticked})", GUILayout.Height(30))) Apply();
     }
 
+    // Shortens a scene name to fit a column header.
     private static string Short(string name) => name.Length <= 14 ? name : name.Substring(0, 13) + "…";
 
     // ---------------- Find base ----------------
 
+    // Finds the git commit the source scene was copied from (the version of the base scene it matches best).
     private void FindBase()
     {
         string sourcePath = AssetDatabase.GetAssetPath(sourceAsset);
@@ -254,6 +292,7 @@ public class SceneChangePorter : EditorWindow
         }
     }
 
+    // Remembers the chosen base commit for next time.
     private void SaveCommit()
     {
         EditorPrefs.SetString(CommitPref, baseCommit ?? "");
@@ -262,6 +301,7 @@ public class SceneChangePorter : EditorWindow
 
     // ---------------- Scan ----------------
 
+    // SCAN: reads the base (from git) and the edited scene, and lists every change between them (see ScenePortCore.Diff).
     private void Scan()
     {
         results = null;
@@ -300,6 +340,8 @@ public class SceneChangePorter : EditorWindow
 
     // ---------------- Apply ----------------
 
+    // APPLY: for each ticked target, backs it up, merges in the ticked changes with UnityYAMLMerge, fixes references,
+    // writes the file, and shows a report.
     private void Apply()
     {
         List<Target> active = targets.Where(t => t.asset != null).ToList();
@@ -368,6 +410,7 @@ public class SceneChangePorter : EditorWindow
         results = report.ToString();
     }
 
+    // Report helper: adds a titled list to the report text.
     private static void AppendList(StringBuilder sb, string title, List<string> items)
     {
         if (items.Count == 0) return;
@@ -375,6 +418,7 @@ public class SceneChangePorter : EditorWindow
         foreach (string item in items) sb.AppendLine("  - " + item);
     }
 
+    // Copies a scene file to a timestamped backup before it's changed.
     private static string Backup(string fullPath)
     {
         string folder = Path.Combine(ProjectRoot, "SceneBackups");
@@ -384,6 +428,7 @@ public class SceneChangePorter : EditorWindow
         return file;
     }
 
+    // Finds Unity's UnityYAMLMerge tool inside the installed editor.
     private static string FindMergeTool()
     {
         string contents = EditorApplication.applicationContentsPath;
@@ -399,6 +444,7 @@ public class SceneChangePorter : EditorWindow
 
     // ---------------- Unity lookups ----------------
 
+    // Looks up a prefab's name from its GUID, for readable change descriptions.
     private static string PrefabName(string guid)
     {
         string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -439,6 +485,7 @@ public class SceneChangePorter : EditorWindow
         return null;
     }
 
+    // Runs a git command in the project folder and returns its output.
     private static string Git(string arguments, out bool ok)
     {
         ok = false;

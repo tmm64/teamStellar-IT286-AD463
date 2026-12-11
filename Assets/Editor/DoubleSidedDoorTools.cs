@@ -1,3 +1,37 @@
+/*
+ * ====================================================================================================
+ * DoubleSidedDoorTools.cs  (Editor tools: Tools > Doors > ...)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Tools for turning door models into working, openable doors, and fixing doors that were only modelled from one side
+ *  (see-through from behind, or with a handle on one side only).
+ *
+ * FEATURES
+ *  - Make Swing Door From Selected Model(s): creates a hinge with SwingDoor + StoryInteractable on the panel's edge (away
+ *    from the handle), copies the panel under it, fixes its back side and switches the original off. If an existing door hinge
+ *    is also selected, it replaces that door's model and keeps its dialogue, key and flags.
+ *  - Add Mirrored Back Side: a panel with the handle on one face gets a mirrored handle on the other face (saved in
+ *    Assets/Models/Generated); a one-sided model gets a mirror-image back. Works mesh by mesh, so frames and panels each get the right fix.
+ *  - Flip Hinge Side: moves the hinge to the other edge and reverses Open Angle.
+ *  - Link As Double Door (Open Toward Scene Camera): links two doors so they open together, copies the locking from the first
+ *    one clicked, and makes both swing toward the side the Scene view camera is on.
+ *  - Turns on the model's Read/Write import setting when it needs to read the mesh. Everything else is undoable.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Add a new door tool as another [MenuItem("Tools/Doors/...")] method in its own ==== section, with a matching validate
+ *    method (the Can... methods) so it's greyed out when it can't run.
+ *  - Analyze(mesh) is the shared mesh analysis (front/back faces, thickness axis, handle position) used by these tools and by
+ *    DoorFitToWall; improve detection there.
+ *  - MakeSwingDoor() is internal so other editor tools (e.g. SwingDoorSetup) can call it.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -36,6 +70,8 @@ public static class DoubleSidedDoorTools
 
     // ================================================================== Make Swing Door
 
+    // MAKE SWING DOOR: works out which selected model is the panel, finds or creates the hinge, puts the hinge on the edge away
+    // from the handle, copies the panel under it as the swinging part, fixes the back side, and switches the originals off.
     [MenuItem("Tools/Doors/Make Swing Door From Selected Model(s)")]
     internal static void MakeSwingDoor()
     {
@@ -189,11 +225,13 @@ public static class DoubleSidedDoorTools
                   "Swings into the wrong room: make Open Angle negative.", hinge);
     }
 
+    // Greys out the menu item unless a scene object is selected (same for the other Can... methods).
     [MenuItem("Tools/Doors/Make Swing Door From Selected Model(s)", true)]
     private static bool CanMakeSwingDoor() => Selection.gameObjects.Any(InScene);
 
     // ================================================================== Add Mirrored Back Side
 
+    // ADD MIRRORED BACK SIDE: runs FixBackSide() on the selected models, or on every piece of a selected door.
     [MenuItem("Tools/Doors/Add Mirrored Back Side")]
     private static void AddBackSide()
     {
@@ -300,6 +338,8 @@ public static class DoubleSidedDoorTools
 
     // ================================================================== Flip Hinge Side
 
+    // FLIP HINGE SIDE: moves the hinge across the panel's width to the other edge, keeping the panel where it is,
+    // and negates Open Angle so the door still opens into the same room.
     [MenuItem("Tools/Doors/Flip Hinge Side")]
     private static void FlipHinge()
     {
@@ -369,6 +409,7 @@ public static class DoubleSidedDoorTools
         return parts.Count > 0 ? string.Join(" ", parts) : "Nothing to fix on the back.";
     }
 
+    // What Analyze() found out about a mesh (all positions are in the mesh's own space).
     internal class PanelInfo
     {
         public bool valid;       // a clear front and back face were found
@@ -383,6 +424,8 @@ public static class DoubleSidedDoorTools
         public Vector3 protrusionCenter; // mesh space; used to put the hinge on the other edge
     }
 
+    // MESH ANALYSIS: groups the triangles by which way they face to find the panel's thickness axis and its front and back faces,
+    // then finds anything sticking out past a face (the handle) and which face it's on.
     internal static PanelInfo Analyze(Mesh mesh)
     {
         var info = new PanelInfo();
@@ -607,6 +650,7 @@ public static class DoubleSidedDoorTools
         return -1;
     }
 
+    // Turns on Read/Write in the model's import settings so the mesh's vertices can be read.
     internal static void EnsureReadable(Mesh mesh)
     {
         if (mesh == null || mesh.isReadable) return;
@@ -617,9 +661,12 @@ public static class DoubleSidedDoorTools
         }
     }
 
+    // The part of a SwingDoor that swings (doorLeaf, or the hinge's first child).
     internal static Transform LeafOf(SwingDoor door) =>
         door.doorLeaf != null ? door.doorLeaf : door.transform.childCount > 0 ? door.transform.GetChild(0) : null;
 
+    // Small helpers: whether a transform is a door's swinging part, grouping pieces by parent, whether an object is in a scene,
+    // and copying an object in place.
     private static bool IsLeaf(Transform t)
     {
         SwingDoor door = t.parent != null ? t.parent.GetComponent<SwingDoor>() : null;
@@ -668,12 +715,14 @@ public static class DoubleSidedDoorTools
         return any;
     }
 
+    // Sets a string field only if it's empty, so existing settings are never overwritten.
     private static void SetIfBlank(SerializedObject so, string field, string value)
     {
         SerializedProperty p = so.FindProperty(field);
         if (p != null && string.IsNullOrWhiteSpace(p.stringValue)) p.stringValue = value;
     }
 
+    // Math helpers: average of points, a file-safe name, avoiding divide-by-zero, and absolute value of a vector.
     private static Vector3 Average(List<Vector3> pts)
     {
         Vector3 s = Vector3.zero;

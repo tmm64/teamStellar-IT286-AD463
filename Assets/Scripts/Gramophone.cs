@@ -1,3 +1,35 @@
+/*
+ * ====================================================================================================
+ * Gramophone.cs  (component on a gramophone, next to its StoryInteractable)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - The original version was written by Tanib Momen (a starting script with the speaker and music fields). It was rewritten by Peter using Claude Code (Anthropic's
+ *    AI coding assistant), then edited, updated and iterated on with Claude Code.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  The gramophone menu: play collected records at different speeds to hear hidden messages, wind it up with a Winding
+ *  item when it runs down, and use any extra options (like trying the padlock). The StoryInteractable's events still play
+ *  first (the first inspection and any once-only events); after that, interacting opens this menu once Menu Required
+ *  Flags are set.
+ *
+ * FEATURES
+ *  - Play: lists the records the player has; each speed (RPM) either plays a hidden message or just music at a higher/lower pitch.
+ *  - Messages (GramophoneMessage): lines, speaker IDs, optional audio, flags to set, and the first time only: update the
+ *    record's inventory description, give an item (e.g. a Memory), or remove the record.
+ *  - Winding: limited plays (Max Plays); a Winding item refills it. The first time it runs down a hint is shown and
+ *    Unwound Flag is set. Plays and speed are remembered across scene changes (session-only).
+ *  - Broken: the present-day gramophone can't play records until Repaired Flag is set (extra options still show).
+ *  - Extra Options (GramophoneOption): menu entries that run a UnityEvent, shown/hidden by flags.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Add records, messages and options in the Inspector; no code needed. Each message's RPM must match one of the Speeds.
+ *  - To add a new menu entry with code, add it in ShowMainMenu() and write a method for it like Wind().
+ *  - To add a new effect when a message is heard, add a field to GramophoneMessage and apply it in Play().
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -28,6 +60,7 @@ public class GramophoneMessage
     public bool removeRecord;
 }
 
+// DATA: one record the gramophone can play, its music and its hidden messages.
 [Serializable]
 public class GramophoneRecord
 {
@@ -118,6 +151,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
 
     private DialogueUI dialogue;
 
+    // SAVED STATE: plays left and current speed for each gramophone, kept for the whole playthrough by Gramophone ID.
     private class State { public int plays; public int speedIndex; }
     // Session-only, like FlagTracker: survives scene loads, resets each time the game starts.
     private static readonly Dictionary<string, State> states = new Dictionary<string, State>();
@@ -159,6 +193,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     public bool MenuAvailable => isActiveAndEnabled && FlagTracker.Current.HasAll(menuRequiredFlags);
     public string MenuPrompt => menuPrompt;
 
+    // IInteractionMenu: called by StoryInteractable when the player uses the gramophone and the menu is available.
     public void OpenMenu(DialogueUI dialogueUI)
     {
         dialogue = dialogueUI;
@@ -175,6 +210,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     // Can also be called from a UnityEvent, e.g. a different refill source.
     public void Rewind() { Current.plays = maxPlays; }
 
+    // MAIN MENU: Play a record, Change speed, Wind it up (only when needed and possible), extra options, and Leave.
     private void ShowMainMenu()
     {
         List<string> labels = new List<string>();
@@ -204,6 +240,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         });
     }
 
+    // RECORD MENU: the records the player is carrying.
     private void ShowRecordMenu()
     {
         if (IsBroken)
@@ -235,6 +272,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         });
     }
 
+    // SPEED MENU: pick one of the Speeds (remembered for next time).
     private void ShowSpeedMenu()
     {
         string[] labels = new string[speeds.Length + 1];
@@ -250,6 +288,8 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         });
     }
 
+    // PLAYING: uses one play, plays the audio at the current speed, then shows the hidden message for this speed (and applies
+    // its first-time results) or the no-message lines. If it has run down, shows the unwound lines instead.
     private void Play(GramophoneRecord record)
     {
         if (IsBroken)
@@ -308,6 +348,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         Say(firstUnwoundLines, firstUnwoundSpeakerIds, ShowMainMenu);
     }
 
+    // WINDING: uses up a Winding item and refills the plays.
     private void Wind()
     {
         if (!Database.RemoveItem(windingItem)) { ShowMainMenu(); return; }
@@ -323,6 +364,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         dialogue.Show(lines, ids, readToEnd => { if (readToEnd) next?.Invoke(); });
     }
 
+    // Plays a clip at the pitch matching the speed (normal RPM = normal pitch).
     private void PlayAudio(AudioClip clip, float pitch)
     {
         if (gramophoneSpeaker == null || clip == null) return;
@@ -333,6 +375,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         gramophoneSpeaker.Play();
     }
 
+    // The record's message for this speed, if any.
     private static GramophoneMessage FindMessage(GramophoneRecord record, float rpm)
     {
         if (record.messages == null) return null;
@@ -341,6 +384,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
         return null;
     }
 
+    // Small helpers: any flag set, and speed text like "45 RPM".
     private static bool HasAny(string[] flags)
     {
         if (flags == null) return false;
@@ -352,6 +396,7 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     private static string SpeedLabel(float rpm) => $"{rpm:0.#} RPM";
 
 #if UNITY_EDITOR
+    // Editor only: warns about messages whose RPM doesn't match any speed (they could never be heard).
     private void OnValidate()
     {
         if (records == null || speeds == null) return;

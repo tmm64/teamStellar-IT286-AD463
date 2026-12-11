@@ -1,3 +1,35 @@
+/*
+ * ====================================================================================================
+ * Chronolocket.cs  (on the player: switch between the Present and Past)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Tanib Momen (with later changes by tmm64 and Steven Flores Camacho) for the team. Edited, updated and iterated on by Peter using
+ *    GitHub Copilot in Visual Studio (Copilot's Claude agent). Sections added or changed with Copilot are marked "[Copilot]".
+ *  - These explanatory comments were added afterwards with Claude Code; the code itself was not changed.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  The game's main mechanic. When the player stands in a Chronolocket area (a trigger tagged "LocketActive") and
+ *  presses the Chronolocket button, the other timeline's scene is loaded. Story progress carries over through
+ *  FlagTracker. The player arrives on the matching pad in the other scene (same LocketPad ID).
+ *
+ * FEATURES
+ *  - Only works inside a LocketActive area, and not while the inventory is open.
+ *  - Loads the other scene asynchronously; the two scene build indexes are set in the Inspector (Scene Index 1 and 2).  [Copilot]
+ *  - Pads: remembers which LocketPad the player is standing on, saves its ID across the scene load (PlayerPrefs), and
+ *    places the player on the pad with the same ID in the new scene.  [Copilot]
+ *  - Holds the player on the pad for half a second after loading so other scripts can't move them away.  [Copilot]
+ *
+ * HOW TO ADD ONTO IT
+ *  - To add a transition (fade/animation), use the commented-out LoadLevelAnimator() idea and start it before LoadAsyncScene().
+ *  - If the scenes' order in Build Settings changes, update Scene Index 1 and 2 in the Inspector.
+ *  - RepositionPlayerToPad() is an earlier version of the pad move and isn't called anymore; FindAndSetTargetPosition()
+ *    replaced it. It can be removed once nobody needs it for reference.
+ *  - The many Debug.Log lines were for testing the pad system and can be removed or shortened.
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -16,6 +48,7 @@ public class Chronolocket : MonoBehaviour
     private bool canUseLocket;
     private Inventory inventoryRef; //This gets populated at runtime !!!
     
+    // [Copilot] Added: the two scene build indexes to switch between, and the pad/reposition state.
     [SerializeField] private int sceneIndex1 = 4;
     [SerializeField] private int sceneIndex2 = 5;
     private Transform playerTransform;
@@ -25,6 +58,7 @@ public class Chronolocket : MonoBehaviour
 
     // public Animator animatorTransition; var for the animation transition
     // public float timeTransition = 2f; for the animation transition time 
+    // [Copilot] Added: debug messages for testing when the Chronolocket turns on and off.
     void OnEnable()
     {
         Debug.Log("===== Chronolocket OnEnable() called =====");
@@ -40,6 +74,7 @@ public class Chronolocket : MonoBehaviour
         inputChronolocket = InputSystem.actions.FindAction("Chronolocket");
         canUseLocket = false;
         inventoryRef = FindAnyObjectByType<Inventory>();
+        // [Copilot] Added (below): after arriving from the other scene, read the saved pad ID and move the player onto that pad.
         playerTransform = gameObject.transform;
         
         Debug.Log("===== START() CALLED =====");
@@ -61,6 +96,8 @@ public class Chronolocket : MonoBehaviour
         }
     }
     
+    // [Copilot] Added method: waits two frames (so the new scene's scripts have started), moves the player to the pad,
+    // then keeps them there for 0.5 seconds.
     IEnumerator RepositionWithDelay()
     {
         // Wait just 2 frames to reposition
@@ -79,6 +116,7 @@ public class Chronolocket : MonoBehaviour
         }
     }
     
+    // [Copilot] Added method: finds the LocketPad with the saved ID and moves the player 1 unit above it.
     private bool FindAndSetTargetPosition()
     {
         if (activatedPadID == -1)
@@ -104,6 +142,7 @@ public class Chronolocket : MonoBehaviour
         return false;
     }
     
+    // [Copilot] Added: holds the player on the pad while repositioning (runs after other scripts move the player).
     void LateUpdate()
     {
         // If we're repositioning, keep setting the position every frame until it sticks
@@ -113,10 +152,12 @@ public class Chronolocket : MonoBehaviour
         }
     }
 
+    // Chronolocket button: switch scenes when allowed.
     void Update()
     {
         if (inputChronolocket.WasPressedThisFrame() && canUseLocket && !inventoryRef.menuOpened)
         {
+            // [Copilot] Added: only switch while standing on a pad, and save the pad ID so the next scene can find it.
             Debug.Log($"[TELEPORT REQUEST] Current Pad ID: {activatedPadID}");
             if (activatedPadID == -1)
             {
@@ -143,6 +184,7 @@ public class Chronolocket : MonoBehaviour
         AsyncOperation asyncLoad;
         int nextSceneIndex;
         
+        // [Copilot] Changed: uses the Inspector's scene indexes instead of fixed numbers.
         if (SceneManager.GetActiveScene().buildIndex == sceneIndex1)
         {
             nextSceneIndex = sceneIndex2;
@@ -174,6 +216,7 @@ public class Chronolocket : MonoBehaviour
     /**
     * Repositions the player to the chronolocketPad with matching ID in the newly loaded scene.
     */
+    // [Copilot] Added method (no longer called; replaced by FindAndSetTargetPosition).
     private void RepositionPlayerToPad()
     {
         Debug.Log($"[REPOSITION] Called with activatedPadID: {activatedPadID}");
@@ -213,6 +256,7 @@ public class Chronolocket : MonoBehaviour
         {
             canUseLocket = true;
             
+            // [Copilot] Added: remember which pad the player is standing on.
             // Try to get the LocketPad script from the collider or its parent
             LocketPad pad = other.GetComponent<LocketPad>();
             if (pad == null)
@@ -238,6 +282,7 @@ public class Chronolocket : MonoBehaviour
         {
             Debug.Log($"[LEFT PAD] Exiting pad, was on ID: {activatedPadID}");
             canUseLocket = false;
+            // [Copilot] Added: forget the pad when the player leaves it.
             activatedPadID = -1;
         }
     }

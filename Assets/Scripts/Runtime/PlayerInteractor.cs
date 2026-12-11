@@ -1,3 +1,31 @@
+/*
+ * ====================================================================================================
+ * PlayerInteractor.cs  (on the player)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Finds what the player is aiming at, shows its prompt on the HUD (e.g. "E — Inspect Note"), and interacts with it
+ *  when Interact is pressed. Handles StoryInteractables (which hand over to doors, puzzles and menus) and stairs
+ *  (teleportPlayer). While a dialogue is open, the prompt shows the right controls for it.
+ *
+ * FEATURES
+ *  - Aims from the camera centre; picks the nearest solid collider, but also accepts a SwingDoor's trigger panel.  [Claude Code]
+ *  - Prompt shows dialogue controls: Continue, choosing (W/S + Select), or a live puzzle's own hint.  [Claude Code]
+ *  - Ignores the press that just closed a dialogue so it can't start a new interaction.  [Claude Code]
+ *  - Stairs show a locked prompt and lines while their flags aren't set.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - For new interactable objects, add a StoryInteractable (and an IInteractionMenu component for custom behaviour)
+ *    instead of adding new cases here.
+ *  - To aim at another kind of trigger collider, add an exception in RaycastInteractable().
+ * ====================================================================================================
+ */
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,12 +67,14 @@ using UnityEngine.InputSystem;
             
             if (dialogue.IsOpen)
             {
+                // [Claude Code] Added: the prompt shows the controls for choice menus and live puzzle boxes.
                 if (dialogue.IsChoosing) SetPrompt("W/S — Choose, " + controlLabel + " — Select");
                 else if (dialogue.IsLive && !string.IsNullOrEmpty(dialogue.LiveHint)) SetPrompt(dialogue.LiveHint);
                 else SetPrompt(controlLabel + " — Continue");
                 if (interact.WasPressedThisFrame()) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
+            // [Claude Code] Added.
             // Briefly ignore Interact after a dialogue closes, so the closing press cannot start another interaction.
             bool pressed = interact.WasPressedThisFrame() && !dialogue.RecentlyClosed;
             if (inventory != null && inventory.inventoryMenu != null &&
@@ -62,6 +92,7 @@ using UnityEngine.InputSystem;
 
             if (stairs != null)
             {
+                // [Claude Code] Changed: stairs that are still locked show their locked prompt and lines.
                 if (stairs.CanUse)
                 {
                     SetPrompt(controlLabel + " — " + stairs.Prompt);
@@ -82,6 +113,7 @@ using UnityEngine.InputSystem;
             if (pressed) target.Interact(dialogue);
         }
 
+        // [Claude Code] Added method: lets SwingDoor trigger panels be aimed at while ignoring other triggers.
         // Nearest solid collider, as before. Trigger colliders are skipped, except on a SwingDoor's panel
         // (it is a trigger so it can never push or trap the player, but it still has to be aimed at).
         private bool RaycastInteractable(Ray ray, out RaycastHit result)
