@@ -3,7 +3,7 @@
  * DialogueUI.cs  (the dialogue box on the player's HUD)
  * ====================================================================================================
  * AUTHORSHIP & VERIFICATION
- *  - Originally written by Tanib Momen (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
  *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
  *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
  *    and authenticated by me, Peter, and I understand everything that was generated in it.

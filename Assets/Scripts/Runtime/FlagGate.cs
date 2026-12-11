@@ -3,7 +3,7 @@
  * FlagGate.cs  (turns objects on/off and runs an event once flags are set)
  * ====================================================================================================
  * AUTHORSHIP & VERIFICATION
- *  - Originally written by the team (tmm64; generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
  *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
  *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
  *    and authenticated by me, Peter, and I understand everything that was generated in it.
