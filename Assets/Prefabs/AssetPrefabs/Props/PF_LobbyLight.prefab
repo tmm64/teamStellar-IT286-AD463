@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_LobbyLight
       objectReference: {fileID: 0}
+    - target: {fileID: 6834180376676788074, guid: 3df28b462cbaa144d8df1796a29552a5, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2381890483179193753, guid: e3e6ced2231097240bf54e5147957181, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -9070748969904699067, guid: 3df28b462cbaa144d8df1796a29552a5, type: 3}
