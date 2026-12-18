@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: standardSurface3
-    second: {fileID: 2100000, guid: 5b2c489dc8549174b8181104f6123fc4, type: 2}
+    second: {fileID: 2100000, guid: 809e004f9bba5e842bf961c780988711, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
