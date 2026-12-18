@@ -1,3 +1,34 @@
+/*
+ * ====================================================================================================
+ * DoorFitToWall.cs  (Editor window: Tools > Doors > Fit Door To Wall)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Makes a SwingDoor's panel as thick as the wall it sits in, so a closed door fills the wall opening instead of
+ *  leaving a gap you can see into (e.g. Room 145 in the SecondFloor wall).
+ *
+ * FEATURES
+ *  - Measure: finds the wall's thickness at the door. First it looks for the opening's side faces (the jambs) next to the
+ *    door, merging faces that are split across pieces; if that fails it casts rays through the wall beside the door.
+ *    Shows the thickness, how much it varies and how far off-centre the door is.
+ *  - Apply: saves a thickened copy of the panel mesh ("... Thick") in Assets/Models/Generated. The flat slab is stretched,
+ *    while the handle and trim keep their shape and move out with the faces. The back handle is rebuilt.
+ *  - Can also move the hinge so the door sits in the middle of the wall.
+ *  - Undoable, apart from the saved mesh file.
+ *
+ * HOW TO ADD ONTO IT
+ *  - The wall is read from its mesh triangles (WallTriangles), so it works without colliders. To support another wall shape,
+ *    adjust Measure() or WallTriangles.DepthAlong().
+ *  - The panel analysis (which faces are front/back, where the handle is) is shared with DoubleSidedDoorTools.Analyze();
+ *    change it there so both tools stay in agreement.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -10,7 +41,8 @@ using UnityEngine;
  * Makes a SwingDoor's panel as thick as the wall it sits in (e.g. Room 145 in "SecondFloor ... group47"), so the closed
  * door fills the opening instead of leaving a gap you can see into.
  *   1. Select the door's hinge (the object with SwingDoor) and drag the wall object (e.g. group47) into "Wall".
- *   2. Press Measure: rays are cast through the wall just beside the door to find how thick it is and where its middle is.
+ *   2. Press Measure: it finds the opening's side faces (jambs) next to the door to get the wall's thickness and middle,
+ *      or, if there are none, casts rays through the wall just beside the door.
  *   3. Adjust the thickness if you like, then press Apply.
  * The panel's flat slab is stretched to the new thickness; the handle and trim keep their shape and move out with the
  * faces. The back handle is rebuilt. The thickened mesh is saved in Assets/Models/Generated. Undoable (Ctrl/Cmd+Z),
@@ -29,6 +61,7 @@ public class DoorFitToWall : EditorWindow
     private bool centerInWall = true;
     private string message = "";
 
+    // MENU: opens the window (with the selected door filled in).
     [MenuItem("Tools/Doors/Fit Door To Wall")]
     private static void Open()
     {
@@ -36,8 +69,10 @@ public class DoorFitToWall : EditorWindow
         w.TakeSelection();
     }
 
+    // Picks up a selected door automatically while no door is set.
     private void OnSelectionChange() { if (door == null) { TakeSelection(); Repaint(); } }
 
+    // Uses the selected SwingDoor (or the door above the selected object) as the door to fit.
     private void TakeSelection()
     {
         if (Selection.activeGameObject != null)
@@ -47,6 +82,7 @@ public class DoorFitToWall : EditorWindow
         }
     }
 
+    // WINDOW LAYOUT: door and wall fields, Measure, the thickness to use, Centre In Wall, and Apply.
     private void OnGUI()
     {
         EditorGUILayout.HelpBox("Select the door's hinge, drag the wall it sits in (e.g. group47) into Wall, then Measure and Apply.", MessageType.None);
@@ -77,6 +113,7 @@ public class DoorFitToWall : EditorWindow
 
     // ------------------------------------------------------------------ Measure
 
+    // Finds the door's panel mesh (the part that swings) and analyses it (thickness axis, faces, handle).
     private bool GetPanel(out Transform leaf, out MeshFilter panel, out DoubleSidedDoorTools.PanelInfo info)
     {
         leaf = door != null ? DoubleSidedDoorTools.LeafOf(door) : null;
@@ -93,6 +130,7 @@ public class DoorFitToWall : EditorWindow
         return false;
     }
 
+    // MEASURE: works out the wall's thickness and middle at the door (jamb faces first, rays through the wall as a fallback).
     private void Measure()
     {
         measured = false;
@@ -182,6 +220,8 @@ public class DoorFitToWall : EditorWindow
 
     // ------------------------------------------------------------------ Apply
 
+    // APPLY: builds and saves the thickened mesh, swaps it onto the panel, rebuilds the back handle,
+    // and optionally centres the hinge in the wall.
     private void Apply()
     {
         if (!GetPanel(out Transform leaf, out MeshFilter panel, out var info)) return;
@@ -262,6 +302,8 @@ public class DoorFitToWall : EditorWindow
 
     // ------------------------------------------------------------------ Helpers
 
+    // Small helpers: axis vector by index, the panel's centre in world space, half its size along a direction,
+    // the median of a list, and removing the " Thick" suffix from a mesh name.
     private static Vector3 Axis(int k) => k == 0 ? Vector3.right : k == 1 ? Vector3.up : Vector3.forward;
 
     private static Vector3 PanelCenterWorld(MeshFilter panel, DoubleSidedDoorTools.PanelInfo info)
@@ -295,6 +337,7 @@ public class DoorFitToWall : EditorWindow
     {
         private readonly List<Vector3> tris = new List<Vector3>();
 
+        // Collects the wall's triangles within radius of the door, in world space, so rays can be tested against them.
         public WallTriangles(GameObject wall, Vector3 center, float radius)
         {
             var box = new Bounds(center, Vector3.one * radius * 2f);
@@ -362,6 +405,7 @@ public class DoorFitToWall : EditorWindow
             return max - min > tol;
         }
 
+        // The facing direction of triangle i.
         private Vector3 Normal(int i) => Vector3.Cross(tris[i * 3 + 1] - tris[i * 3], tris[i * 3 + 2] - tris[i * 3]).normalized;
 
         // Nearest hit along the ray, either face direction.

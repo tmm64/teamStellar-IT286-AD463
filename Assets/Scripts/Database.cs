@@ -1,3 +1,31 @@
+/*
+ * ====================================================================================================
+ * Database.cs  (the player's inventory data)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Tanib Momen for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Holds and changes the player's items: adding, checking, removing and looking up items, and notifying the inventory
+ *  UI when anything changes. There is one Database (Database.Instance) that any script can use.
+ *
+ * FEATURES
+ *  - Works on a runtime copy of the ItemDatabase asset, rebuilt from the starting lists every time the game starts, so
+ *    playing never changes the asset.  [Claude Code]
+ *  - HasItem compares the item asset itself; RemoveItem takes an item away (e.g. a used key).  [Claude Code]
+ *  - GetDescription / SetDescription: an item's description can change during play (e.g. after hearing a record's message)
+ *    without changing the asset.  [Claude Code]
+ *  - AddItem / TryAddItem / GetItemByID / RemoveItemByID, and the inventoryUpdate event for the UI.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Use the static methods (Database.TryAddItem, HasItem, RemoveItem...) from other scripts.
+ *  - Anything that changes the items should end with inventoryUpdate?.Invoke() so the inventory UI refreshes.
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +41,7 @@ public class Database : MonoBehaviour
     public static Database Instance { get; private set; } //Singleton instance, accessible from any script. 
     public event Action inventoryUpdate;
     // Descriptions changed during play (e.g. after hearing a record's message). Session-only; item assets are never changed.
+    // [Claude Code] Added: changed descriptions for this playthrough.
     private readonly Dictionary<Item, string> descriptionOverrides = new Dictionary<Item, string>();
 
     private void Awake() //Singleton pattern, makes sure duplicate instances aren't made and if they are, destroy them. 
@@ -30,6 +59,7 @@ public class Database : MonoBehaviour
             return;
         }
 
+        // [Claude Code] Added: runtime copy and starting items.
         // Work on a runtime copy, so collecting or using items never changes the asset on disk or in the editor.
         // Every time the game starts, the inventory is rebuilt from the starting lists.
         items = Instantiate(items);
@@ -39,6 +69,7 @@ public class Database : MonoBehaviour
         if (Application.isEditor) GiveStartingItems(items.editorTestItems);
     }
 
+    // [Claude Code] Added: clears the singleton when the game starts (needed with fast Play mode), and gives the starting items.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { Instance = null; }
 
@@ -82,6 +113,7 @@ public class Database : MonoBehaviour
      * @param item The item to remove.
      * @return True if the player had the item and it was removed.
      */
+    // [Claude Code] Added method.
     public static bool RemoveItem(Item item)
     {
         if (!HasItem(item)) return false;
@@ -93,6 +125,7 @@ public class Database : MonoBehaviour
     /**
      * The item's description as the player should see it: the updated one if it was changed this playthrough.
      */
+    // [Claude Code] Added method.
     public static string GetDescription(Item item)
     {
         if (item == null) return string.Empty;
@@ -104,6 +137,7 @@ public class Database : MonoBehaviour
      * Changes an item's description for the rest of this playthrough.
      * @param append True adds the text on a new paragraph after the current description; false replaces it.
      */
+    // [Claude Code] Added method.
     public static void SetDescription(Item item, string text, bool append)
     {
         if (item == null || Instance == null || string.IsNullOrWhiteSpace(text)) return;

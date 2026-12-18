@@ -1,3 +1,30 @@
+/*
+ * ====================================================================================================
+ * Inventory.cs  (the inventory screen)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Tanib Momen for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Runs the inventory UI: opening and closing the inventory, building a slot for each item in the player's Database,
+ *  and showing an item's name, picture and description when it's selected.
+ *
+ * FEATURES
+ *  - Opens/closes the inventory and rebuilds the slots whenever the Database reports a change.
+ *  - Pages: when there are more items than fit (Slots Per Page), Previous/Next buttons, a "1 / 2" label and the arrow keys
+ *    (or A/D) flip pages. The controls hide when everything fits on one page.  [Claude Code]
+ *  - Shows the item's current description from Database.GetDescription, so descriptions changed during play appear.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - Tools > Inventory > Add Page Buttons To InventoryCanvas creates the page controls in the prefab.
+ *  - If the slot art changes size, change Slots Per Page to match how many fit.
+ *  - Anything that changes what's shown should finish by calling UpdateSlots().
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
@@ -27,6 +54,7 @@ public class Inventory : MonoBehaviour
     public GameObject[] InventoryCanvas;
     private bool slotChosen;
 
+    // [Claude Code] Added: inventory pages (settings, optional controls, and how many pages there are).
     [Header("Pages")]
     [Tooltip("How many slots fit on one page of the grid. The current art fits 12 (6 columns x 2 rows).")]
     [Min(1)] public int slotsPerPage = 12;
@@ -57,6 +85,7 @@ public class Inventory : MonoBehaviour
         inventoryMenu.SetActive(false);
         menuOpened = false;
         slotChosen = false;
+        // [Claude Code] Added: hook up the page buttons.
         if (previousPageButton != null) previousPageButton.onClick.AddListener(PreviousPage);
         if (nextPageButton != null) nextPageButton.onClick.AddListener(NextPage);
         Database.Instance.inventoryUpdate += UpdateSlots;
@@ -91,6 +120,7 @@ public class Inventory : MonoBehaviour
             CloseInventory();
         }
 
+        // [Claude Code] Added.
         // Arrow keys (or A/D) flip pages while the grid is showing.
         if (menuOpened && inventoryMenu.activeSelf && Keyboard.current != null)
         {
@@ -99,6 +129,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    // [Claude Code] Added: page controls (also callable from buttons).
     public void NextPage() => GoToPage(currentPage + 1);
     public void PreviousPage() => GoToPage(currentPage - 1);
 
@@ -117,6 +148,7 @@ public class Inventory : MonoBehaviour
     public void SetUISelected(Item i)
     {
         if (itemName != null) itemName.text = i.itemName;
+        // [Claude Code] Changed: shows the description as updated this playthrough.
         if (itemDescription != null) itemDescription.text = Database.GetDescription(i);
         if (itemSpriteChosen != null)
         {
@@ -135,6 +167,7 @@ public class Inventory : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+        // [Claude Code] Changed: only the current page's items get slots.
         // Stay on the same page, unless removing items made it disappear.
         int pageCount = PageCount;
         currentPage = Mathf.Clamp(currentPage, 0, pageCount - 1);
@@ -156,6 +189,7 @@ public class Inventory : MonoBehaviour
         UpdatePageControls(pageCount);
     }
 
+    // [Claude Code] Added method: shows/hides and enables the page controls and updates the label.
     private void UpdatePageControls(int pageCount)
     {
         bool multiplePages = pageCount > 1;

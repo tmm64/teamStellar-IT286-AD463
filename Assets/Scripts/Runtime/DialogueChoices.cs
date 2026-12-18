@@ -1,9 +1,38 @@
+/*
+ * ====================================================================================================
+ * DialogueChoices.cs  (component next to a StoryInteractable, e.g. on an NPC)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  A conversation menu: the player picks what to talk about from a list of options (like "Ask about the clock").
+ *  Put it on the same object as the StoryInteractable. The StoryInteractable's own once-only events still play first (e.g.
+ *  an introduction); after that, once Menu Required Flags are set, interacting opens this menu.
+ *
+ * FEATURES
+ *  - Each option (DialogueOption) can require flags or items to show up, and hide once flags are set or while items are held.
+ *  - Options can be once-only, give an item, take the required items (handing something over), set flags and run UnityEvents.
+ *  - Return To Menu brings the player back to the menu after an option's lines; a Goodbye option leaves.
+ *  - Completed options are recorded in FlagTracker by Event ID (filled in automatically if blank).
+ *
+ * HOW TO ADD ONTO IT
+ *  - Add new options in the Inspector; no code needed.
+ *  - To add a new condition (e.g. requires a stance), add a field to DialogueOption and check it in IsVisible().
+ *  - To add a new result (e.g. play a sound), add a field to DialogueOption and apply it in Complete().
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 // One option in an NPC's conversation menu.
+// DATA: one option in the menu. All of its settings are edited in the Inspector.
 [Serializable]
 public class DialogueOption
 {
@@ -45,6 +74,7 @@ public class DialogueOption
  * and set flags. Put it on the same GameObject as the StoryInteractable. The StoryInteractable's own events still
  * play first (e.g. a once-only introduction); after that, interacting opens this menu once Menu Required Flags are set.
  */
+// THE MENU COMPONENT. Implements IInteractionMenu, which is how StoryInteractable hands interaction over to it.
 [RequireComponent(typeof(StoryInteractable))]
 public class DialogueChoices : MonoBehaviour, IInteractionMenu
 {
@@ -66,12 +96,14 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
     public bool MenuAvailable => isActiveAndEnabled && FlagTracker.Current.HasAll(menuRequiredFlags);
     public string MenuPrompt => menuPrompt;
 
+    // IInteractionMenu: called by StoryInteractable when the player interacts and the menu is available.
     public void OpenMenu(DialogueUI dialogueUI)
     {
         dialogue = dialogueUI;
         ShowMenu();
     }
 
+    // Builds the list of visible options (plus Goodbye) and shows it as choices in the dialogue box.
     private void ShowMenu()
     {
         List<DialogueOption> visible = new List<DialogueOption>();
@@ -89,6 +121,7 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
         });
     }
 
+    // Whether an option should be shown right now (flags, items, and once-only options already used).
     private static bool IsVisible(DialogueOption option)
     {
         if (option == null) return false;
@@ -107,6 +140,7 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
         return true;
     }
 
+    // Plays the chosen option's lines, then completes it.
     private void Choose(DialogueOption option)
     {
         if (option.dialogueLines == null || option.dialogueLines.Length == 0)
@@ -120,6 +154,7 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
         });
     }
 
+    // Applies the option's results (flags, items, events, completion record), then returns to the menu or ends.
     private void Complete(DialogueOption option)
     {
         if (option.itemToCollect != null && !Database.TryAddItem(option.itemToCollect))
@@ -137,6 +172,7 @@ public class DialogueChoices : MonoBehaviour, IInteractionMenu
         if (option.returnToMenu && this != null && isActiveAndEnabled) ShowMenu();
     }
 
+    // Editor only: fills in blank Event IDs so each option can be recorded.
     private void OnValidate()
     {
         if (options == null) return;
