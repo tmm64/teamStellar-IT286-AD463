@@ -81,6 +81,8 @@ public class AutoMaterialConfigurator : EditorWindow
 
     private void OnGUI()
     {
+        scrollPosition = EditorGUILayout.BeginScrollView(scrollPosition);
+
         GUILayout.Space(8);
 
         EditorGUILayout.LabelField(
@@ -110,9 +112,7 @@ public class AutoMaterialConfigurator : EditorWindow
 
         GUI.enabled =
             materialFolder != null &&
-            textureFolders.Any(
-                x => x.folder != null
-            );
+            textureFolders.Any(x => x.folder != null);
 
         if (GUILayout.Button(
             "SCAN MATERIALS",
@@ -129,6 +129,7 @@ public class AutoMaterialConfigurator : EditorWindow
         {
             DrawResults();
         }
+
     }
 
     // =========================================================
@@ -829,12 +830,6 @@ public class AutoMaterialConfigurator : EditorWindow
         }
 
         GUILayout.Space(8);
-
-        scrollPosition =
-            EditorGUILayout.BeginScrollView(
-                scrollPosition,
-                GUILayout.Height(300)
-            );
 
         foreach (MaterialMatch match
             in matches)
