@@ -31,4 +31,16 @@ public class loadingStart : MonoBehaviour
         Debug.Log($"Loading scene at index: {levelIndex}");
         SceneManager.LoadScene(levelIndex);
     }
+
+    /**
+     * [Claude Code] Added: the same transition, but loads a scene by its name (used by Continue, which loads whichever
+     * scene the game was saved in).
+     * @param sceneName The scene's name, e.g. "testingColliders". It must be in File > Build Profiles' scene list.
+     */
+    public IEnumerator LoadingSequence(string sceneName)
+    {
+        if (animatorTransition != null) animatorTransition.SetTrigger("Start");
+        yield return new WaitForSecondsRealtime(timeTransition);
+        SceneManager.LoadScene(sceneName);
+    }
 }

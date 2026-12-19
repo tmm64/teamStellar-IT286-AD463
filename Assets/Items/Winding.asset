@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Winding
   itemDescription: A winding key for an old gramophone. It should give the spring enough tension for a few more plays.
   itemID: 11
-  itemSprite: {fileID: 3197998635365230619, guid: 09811beb3ea8f864f9c1ac255b6e3d8e, type: 3}
+  itemSprite: {fileID: 1235406998690026371, guid: b0a2284de29200a418990c769ed0e2d5, type: 3}

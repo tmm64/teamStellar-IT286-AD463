@@ -16,5 +16,5 @@ MonoBehaviour:
   itemDescription: 'A note containing some weird notes.
 
     (P1,P2) -> PSC -> add together'
-  itemID: 20
+  itemID: 21
   itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}
