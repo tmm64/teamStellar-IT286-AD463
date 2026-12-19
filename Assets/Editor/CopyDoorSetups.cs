@@ -1,3 +1,36 @@
+/*
+ * ====================================================================================================
+ * CopyDoorSetups.cs  (Editor window: Tools > Doors > Copy Door Setups To Another Scene)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Repeats the door work done in one scene in the other scene (the Present and Past scenes started as copies, so they
+ *  share their doors). For every SwingDoor in the source scene it copies the door over, or updates the existing one, and
+ *  repeats the model changes made around it.
+ *
+ * FEATURES
+ *  - New doors are copied over with their hinge, SwingDoor, StoryInteractable and swinging model (back handle / thick mesh).
+ *  - Doors that already exist in the target keep their own StoryInteractable and locking flags; only position, swing settings
+ *    and the swinging model are replaced.
+ *  - Plain models around each door that were switched off, switched on, added or deleted are changed the same way.
+ *    Only visual-only objects (no scripts or colliders) near a door are ever touched.
+ *  - Preview first, untick anything you don't want, then Apply. Double doors are re-linked to their copies. Nothing is saved
+ *    automatically; save the target scene after checking it.
+ *
+ * HOW TO ADD ONTO IT
+ *  - To copy another kind of change, add a value to the Kind enum, a heading in Heading(), find the changes in Preview(),
+ *    and perform them in Apply()'s switch.
+ *  - Objects are matched across scenes by ObjectIndex (shared object IDs first, then hierarchy path); doors by position.
+ *    Adjust ObjectIndex if objects stop matching after a reorganisation.
+ *  - The search area around each door comes from DoorArea(); widen b.Expand(...) to include objects further from the door.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -27,8 +60,10 @@ public class CopyDoorSetups : EditorWindow
     private Vector2 scroll;
     private string message = "";
 
+    // The kinds of change this tool can make; each preview line is one Action of one Kind.
     private enum Kind { NewDoor, UpdateDoor, SwitchOff, SwitchOn, Add, Remove }
 
+    // One planned change: what kind, which objects in the source/target scene, a description, and whether it's ticked.
     private class Action
     {
         public bool apply = true;
@@ -39,6 +74,7 @@ public class CopyDoorSetups : EditorWindow
         public Transform targetParent;  // for Add
     }
 
+    // MENU: opens the window.
     [MenuItem("Tools/Doors/Copy Door Setups To Another Scene")]
     private static void Open()
     {
@@ -48,6 +84,7 @@ public class CopyDoorSetups : EditorWindow
         if (past != null && past != SceneManager.GetActiveScene().path) w.targetScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(past);
     }
 
+    // WINDOW LAYOUT: choose source and target scenes, Preview, the list of changes (grouped by Kind) and Apply.
     private void OnGUI()
     {
         EditorGUILayout.HelpBox("Copies every SwingDoor and the door-model changes around it from the source scene into the target scene. " +
@@ -89,6 +126,7 @@ public class CopyDoorSetups : EditorWindow
         EditorGUILayout.EndScrollView();
     }
 
+    // The heading shown above each group of changes in the preview.
     private static string Heading(Kind k) => k switch
     {
         Kind.NewDoor => "Copy door (new in target)",
@@ -102,6 +140,7 @@ public class CopyDoorSetups : EditorWindow
 
     // ------------------------------------------------------------------ Preview
 
+    // Makes sure both chosen scenes are open (opening them alongside the current one if needed).
     private bool LoadScenes(out Scene src, out Scene dst)
     {
         src = Load(AssetDatabase.GetAssetPath(sourceScene));
@@ -109,6 +148,7 @@ public class CopyDoorSetups : EditorWindow
         return src.IsValid() && dst.IsValid();
     }
 
+    // Returns the scene if it's open, otherwise opens it additively.
     private static Scene Load(string path)
     {
         Scene s = SceneManager.GetSceneByPath(path);
@@ -116,6 +156,7 @@ public class CopyDoorSetups : EditorWindow
         return EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
     }
 
+    // PREVIEW: compares every door in the source with the target and builds the list of changes (nothing is changed yet).
     private void Preview()
     {
         actions.Clear();
@@ -191,6 +232,7 @@ public class CopyDoorSetups : EditorWindow
 
     // ------------------------------------------------------------------ Apply
 
+    // APPLY: performs every ticked change in the target scene as one undo step, then re-links double doors to their copies.
     private void Apply()
     {
         if (!LoadScenes(out Scene src, out Scene dst)) { message = "Couldn't open both scenes."; return; }
@@ -311,6 +353,7 @@ public class CopyDoorSetups : EditorWindow
         return b;
     }
 
+    // Helper: a mesh object's box in world space.
     private static Bounds WorldBounds(Transform t)
     {
         MeshFilter f = t.GetComponent<MeshFilter>();
@@ -326,6 +369,7 @@ public class CopyDoorSetups : EditorWindow
     private static bool VisualOnly(Transform t) =>
         t.GetComponentsInChildren<Component>(true).All(c => c is Transform || c is MeshFilter || c is MeshRenderer || c is LODGroup);
 
+    // Helpers: every component of a type / every transform in a scene, and an object's hierarchy path.
     private static List<T> All<T>(Scene s) where T : Component =>
         s.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<T>(true)).ToList();
 
@@ -361,6 +405,7 @@ public class CopyDoorSetups : EditorWindow
         private readonly Dictionary<(ulong, ulong), GameObject> byId = new Dictionary<(ulong, ulong), GameObject>();
         private readonly Dictionary<string, GameObject> byPath = new Dictionary<string, GameObject>();
 
+        // Builds the lookup tables for one scene: by shared object ID and by hierarchy path.
         public ObjectIndex(Scene s)
         {
             foreach (Transform t in AllTransforms(s))
@@ -371,6 +416,7 @@ public class CopyDoorSetups : EditorWindow
             }
         }
 
+        // Finds the object in this scene matching an object from the other scene (ID first, then path).
         public GameObject Find(GameObject other)
         {
             GlobalObjectId id = GlobalObjectId.GetGlobalObjectIdSlow(other);
@@ -378,6 +424,7 @@ public class CopyDoorSetups : EditorWindow
             return byPath.TryGetValue(Key(other.transform), out g) ? g : null;
         }
 
+        // Hierarchy path used as a fallback key when IDs don't match.
         private static string Key(Transform t)
         {
             string self = t.name;

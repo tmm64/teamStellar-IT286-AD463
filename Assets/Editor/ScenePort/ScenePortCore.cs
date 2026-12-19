@@ -1,3 +1,36 @@
+/*
+ * ====================================================================================================
+ * ScenePortCore.cs  (used by SceneChangePorter)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  The engine behind the Scene Change Porter. Unity scene files are text (YAML): a list of blocks, one per object or
+ *  component. This file reads them into YScene/YBlock objects, finds what changed between two versions of a scene,
+ *  builds a version of the base scene containing only the chosen changes, and merges that into a target scene with
+ *  Unity's UnityYAMLMerge, then repairs references that point at objects missing from the target.
+ *
+ * FEATURES
+ *  - YScene / YBlock: parse and write scene files; look up parents, children, names and paths of objects.
+ *  - Diff(): groups raw block changes into per-object changes (added, removed, changed, minor, scene settings) with readable details.
+ *  - BuildFiltered(): the base scene plus only the chosen changes, so nothing else is carried over.
+ *  - Port(): three-way merge (base, chosen changes, target) with UnityYAMLMerge, then NormalizeHierarchy() and FixDangling()
+ *    fix parent/child lists and references (prefab objects are resolved by path inside the prefab).
+ *  - No UnityEngine/UnityEditor dependencies, so it can be tested outside Unity.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Unity's class IDs used here are the constants in YScene (1 = GameObject, 4 = Transform, 114 = script, 1001 = prefab instance).
+ *    Add new ones there if other object types need special handling.
+ *  - To classify a new kind of change, add it to ChangeKind and set it in Diff(); SceneChangePorter shows it automatically
+ *    once it has a heading.
+ *  - Keep this file free of Unity APIs so it stays testable as plain C#.
+ * ====================================================================================================
+ */
+
 // Scene Change Porter core: reads Unity scene files as text, finds what changed between a base scene and an edited
 // copy of it, and applies chosen changes to other scenes with Unity's own merge tool (UnityYAMLMerge).
 // No UnityEngine/UnityEditor dependencies, so it can be tested outside Unity.
@@ -11,6 +44,7 @@ using System.Text.RegularExpressions;
 
 namespace ScenePort
 {
+    // One block of a scene file: one object, component or prefab instance. Id is its local fileID.
     public class YBlock
     {
         public string Id;
@@ -24,6 +58,7 @@ namespace ScenePort
         public bool SameAs(YBlock other) => other != null && Header == other.Header && Body == other.Body;
     }
 
+    // A whole scene file as a list of blocks, with lookups between objects, their transforms, parents and children.
     public class YScene
     {
         public const int ClassGameObject = 1, ClassTransform = 4, ClassRectTransform = 224, ClassMonoBehaviour = 114,
@@ -39,6 +74,7 @@ namespace ScenePort
         private Dictionary<string, string> goTransform;
         private Dictionary<string, string> parentNode;
 
+        // Splits the scene text into blocks at each "--- !u!<class> &<id>" header line.
         public static YScene Parse(string text)
         {
             text = text.Replace("\r\n", "\n");
@@ -64,6 +100,7 @@ namespace ScenePort
             return scene;
         }
 
+        // Editing helpers: add or remove a block (and clear the cached parent/child lookups).
         public void Add(YBlock block)
         {
             if (ById.ContainsKey(block.Id)) Blocks.RemoveAll(b => b.Id == block.Id);
@@ -80,6 +117,7 @@ namespace ScenePort
 
         public void Invalidate() { goTransform = null; parentNode = null; }
 
+        // Writes the scene back to text in the same format Unity uses.
         public string Serialize()
         {
             StringBuilder sb = new StringBuilder(Preamble);
@@ -87,6 +125,7 @@ namespace ScenePort
             return sb.ToString();
         }
 
+        // A deep copy, so a scene can be changed without affecting the original.
         public YScene Clone()
         {
             YScene copy = new YScene { Preamble = Preamble };
@@ -96,6 +135,7 @@ namespace ScenePort
 
         // ---------- fields ----------
 
+        // Reads a reference field ("field: {fileID: N}") from a block, and lists every local reference in a block.
         public static string Ref(YBlock block, string field)
         {
             if (block == null) return null;
@@ -112,6 +152,7 @@ namespace ScenePort
 
         // ---------- hierarchy ----------
 
+        // Hierarchy helpers: what counts as an object in the hierarchy (GameObject or prefab instance), and its parent/children.
         public bool IsNode(string id) => ById.TryGetValue(id, out YBlock b) && !b.Stripped && (b.ClassId == ClassGameObject || b.ClassId == ClassPrefabInstance);
 
         public IEnumerable<string> Nodes => Blocks.Where(b => !b.Stripped && (b.ClassId == ClassGameObject || b.ClassId == ClassPrefabInstance)).Select(b => b.Id);
@@ -156,6 +197,7 @@ namespace ScenePort
                 if (pair.Value == node) yield return pair.Key;
         }
 
+        // Builds the cached object -> transform and child -> parent lookups from the transform blocks.
         private void BuildGraph()
         {
             goTransform = new Dictionary<string, string>();
@@ -176,6 +218,7 @@ namespace ScenePort
             }
         }
 
+        // Readable names and hierarchy paths for objects (prefab instances use their name override or the prefab's name).
         public string NameOf(string node, Func<string, string> prefabNameFromGuid)
         {
             if (node == "scene") return "Scene Settings";
@@ -204,6 +247,7 @@ namespace ScenePort
         public string PathOf(string node, Func<string, string> prefabNameFromGuid) =>
             node == "scene" ? "Scene Settings" : string.Join(" / ", NamePath(node, prefabNameFromGuid));
 
+        // A readable label for a component block (its type, or the script name).
         public string ComponentLabel(string id)
         {
             if (!ById.TryGetValue(id, out YBlock b)) return id;
@@ -215,6 +259,7 @@ namespace ScenePort
             return b.TypeName;
         }
 
+        // Removes YAML quotes from a value.
         public static string Unquote(string s)
         {
             s = s.Trim();
@@ -224,6 +269,7 @@ namespace ScenePort
         }
     }
 
+    // CHANGE MODEL: the kinds of change, one group per changed object, and the result of porting into a target.
     public enum ChangeKind { Added, Removed, Changed, Minor, SceneSettings }
 
     public class ChangeGroup
@@ -258,6 +304,7 @@ namespace ScenePort
 
         // ---------- scanning ----------
 
+        // SCANNING: compares base and edited scenes block by block and groups the differences by the object they belong to.
         public static List<ChangeGroup> Diff(YScene baseScene, YScene mine, Func<string, string> prefabName)
         {
             HashSet<string> baseNodes = new HashSet<string>(baseScene.Nodes);
@@ -309,6 +356,7 @@ namespace ScenePort
                 .ToList();
         }
 
+        // Writes the human-readable details for one change (which fields changed, what was added/removed).
         private static void Describe(ChangeGroup g, YScene baseScene, YScene mine, Func<string, string> prefabName)
         {
             if (g.Kind == ChangeKind.Added || g.Kind == ChangeKind.Removed)
@@ -354,6 +402,7 @@ namespace ScenePort
                 g.Warnings.Add("Changes a scene number from Build Settings. TempTesting has its own slot there, so this may be a testing-only change.");
         }
 
+        // Lists an added object's children so the preview shows everything that comes with it.
         private static void CollectSubtree(YScene scene, string node, int depth, List<string> output, Func<string, string> prefabName)
         {
             if (depth > 20) return;
@@ -485,6 +534,7 @@ namespace ScenePort
         private static readonly Regex ChildrenRx = new Regex(@"^  m_Children:( \[\])?\n((?:  - \{fileID: -?\d+\}\n)*)", RegexOptions.Multiline);
         private static readonly Regex RootsRx = new Regex(@"^  m_Roots:( \[\])?\n((?:  - \{fileID: -?\d+\}\n)*)", RegexOptions.Multiline);
 
+        // Helpers to read and rewrite the m_Children / m_Roots lists inside a block.
         private static List<string> ChildList(YBlock t) => ListIn(ChildrenRx, t.Body);
         private static List<string> RootList(YBlock r) => ListIn(RootsRx, r.Body);
 
@@ -547,6 +597,7 @@ namespace ScenePort
             }
         }
 
+        // Finds the target scene's matching object for a reference that the merge left dangling (by name path / prefab object).
         private static string MapIntoTarget(YScene merged, YScene mine, YBlock source, string node, PrefabObjectResolver resolver, Func<string, string> prefabName)
         {
             List<string> path = mine.NamePath(node, prefabName);
@@ -608,6 +659,7 @@ namespace ScenePort
             return null;
         }
 
+        // Rewrites every reference to one fileID so it points at another.
         private static void ReplaceRef(YScene scene, string from, string to)
         {
             string pattern = $"{{fileID: {from}}}";
@@ -694,6 +746,7 @@ namespace ScenePort
             return result;
         }
 
+        // Trims long text for the report.
         private static string Shorten(string s) => s.Length > 80 ? s.Substring(0, 77) + "..." : s;
     }
 }

@@ -1,3 +1,34 @@
+/*
+ * ====================================================================================================
+ * ClockPuzzle.cs  (component on a clock, next to its StoryInteractable)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Lets the player set the time on a clock in a live dialogue box. When the time matches the solution, a compartment
+ *  opens. The StoryInteractable's events still play first (inspecting and fixing the clock); once Required Flags are set
+ *  (e.g. clock-fixed), interacting opens the time box instead, until it's solved.
+ *
+ * FEATURES
+ *  - Live time box: W/S change the hour or minutes (hold to repeat), A/D switch between hour and minutes, F sets the time, Esc leaves.
+ *  - Minutes carry into the hour like a real clock. Minute Step can make it faster (e.g. 5).
+ *  - Wrong time shows the wrong lines and lets the player try again; the right time sets Solved Flag and Flags To Set,
+ *    can give an item, runs On Solved and shows the solved lines.
+ *  - Optional visuals: turns the winding knob, and moves hour/minute hands if the model has them.
+ *  - Optional virtual camera while setting the time. Hidden When Flags hides it (e.g. the other timeline's clock was solved).
+ *
+ * HOW TO ADD ONTO IT
+ *  - Change the start time, solution and text in the Inspector.
+ *  - To add more controls, add key checks in Update() and update BuildText() so the player can see the change.
+ *  - SafeLockPuzzle follows the same pattern (IInteractionMenu + DialogueUI.ShowLive); copy this structure for new
+ *    live-input puzzles.
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -85,6 +116,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     // IInteractionMenu
     public bool MenuAvailable => isActiveAndEnabled && !Solved && FlagTracker.Current.HasAll(requiredFlags) && !HasAny(hiddenWhenFlags);
 
+    // Helper: true if any of the flags is set.
     private static bool HasAny(string[] flags)
     {
         if (flags == null) return false;
@@ -94,6 +126,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     }
     public string MenuPrompt => prompt;
 
+    // SETUP: start time, remember the knob/hands' starting rotations, and make sure the virtual camera starts off.
     private void Awake()
     {
         hour = startHour;
@@ -105,11 +138,13 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         UpdateHands();
     }
 
+    // If the object is turned off mid-puzzle, give the camera back.
     private void OnDisable()
     {
         if (active) Exit();
     }
 
+    // IInteractionMenu: called by StoryInteractable when the player chooses "Set the Time".
     public void OpenMenu(DialogueUI dialogueUI)
     {
         dialogue = dialogueUI;
@@ -119,6 +154,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         ShowTimeBox();
     }
 
+    // Opens the live time box; OnTimeBoxClosed runs when the player sets the time (F) or leaves (Esc).
     private void ShowTimeBox()
     {
         if (!dialogue.ShowLive(BuildText(), speakerId, Hint, OnTimeBoxClosed)) Exit();
@@ -132,6 +168,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         else Say(wrongLines, ShowTimeBox);
     }
 
+    // SOLVED: set flags, give the item, run events, then show the solved lines.
     private void Solve()
     {
         solved = true;
@@ -155,12 +192,14 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         if (!shown) next();
     }
 
+    // Leaves the puzzle and gives the camera back.
     private void Exit()
     {
         active = false;
         ExitCamera();
     }
 
+    // INPUT: while the time box is open, Esc leaves, A/D switch hour/minutes, W/S change the time (holding repeats).
     private void Update()
     {
         AnimateKnob();
@@ -202,6 +241,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         }
     }
 
+    // Changes the hour or minutes by one step, turns the knob and refreshes the box.
     private void Change(int direction)
     {
         if (editingMinutes)
@@ -222,6 +262,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         dialogue.UpdateLive(BuildText());
     }
 
+    // The text in the time box, with the part being changed highlighted.
     private string BuildText()
     {
         string highlight = ColorUtility.ToHtmlStringRGBA(dialogue != null ? dialogue.choiceHighlightColor : Color.yellow);
@@ -234,6 +275,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
                $"<size=70%>Changing the {(editingMinutes ? "minutes" : "hour")}</size>";
     }
 
+    // VISUALS: turns the knob smoothly toward its new angle, and points the hands at the current time.
     private void AnimateKnob()
     {
         if (knob == null || Mathf.Approximately(knobAngle, knobTargetAngle)) return;
@@ -247,6 +289,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         if (hourHand != null) hourHand.localRotation = hourHandBase * Quaternion.AngleAxis((hour % 12) * 30f + minute * 0.5f, handAxis);
     }
 
+    // Optional camera switch while setting the time.
     private void EnterCamera()
     {
         if (virtualCamera == null) return;

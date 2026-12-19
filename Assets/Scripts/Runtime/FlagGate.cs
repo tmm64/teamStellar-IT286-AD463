@@ -1,3 +1,30 @@
+/*
+ * ====================================================================================================
+ * FlagGate.cs  (turns objects on/off and runs an event once flags are set)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Watches FlagTracker and, once all Required Flags are set, shows its Target object and optionally runs a one-time
+ *  event: set flags, turn objects on or off, trigger an animation, show dialogue and run a UnityEvent. Keep the gate
+ *  object active and outside the object it controls.
+ *
+ * FEATURES
+ *  - Shows Target only while Required Flags are set; Hide When Event Complete hides it once an event is finished.
+ *  - The event runs once (recorded by Event ID, even across scene changes) or every time the gate is enabled if no ID is set.
+ *  - When the scene is loaded again after the event already happened, the objects it turned on/off are put back that way
+ *    without repeating its dialogue or flags.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - To add a new kind of action, add a field and perform it in RunEvent(); if it changes what's visible, also apply it in
+ *    RestoreObjects() so it survives scene reloads.
+ * ====================================================================================================
+ */
+
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -69,9 +96,11 @@ using UnityEngine.Events;
 
             bool eventDone = !string.IsNullOrWhiteSpace(eventId) && progress.IsComplete(eventId);
             if (flagsMet && !fired && !eventDone) RunEvent();
+            // [Claude Code] Added: if the event already happened before this scene loaded, restore its object changes.
             else if (flagsMet && !fired && eventDone) RestoreObjects();
         }
 
+        // [Claude Code] Added method.
         // The event already happened (e.g. before a scene change): put the objects it turned on/off back that way,
         // without repeating its dialogue, flags or extra actions.
         private void RestoreObjects()

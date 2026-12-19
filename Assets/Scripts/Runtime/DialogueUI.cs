@@ -1,3 +1,36 @@
+/*
+ * ====================================================================================================
+ * DialogueUI.cs  (the dialogue box on the player's HUD)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Shows all dialogue in the game: lines of text the player reads one by one, choice menus, and "live" boxes whose text
+ *  another script keeps updating (the clock and safe puzzles). While it's open, the player's movement and mouse look are
+ *  paused. Every other story script shows text through this component.
+ *
+ * FEATURES
+ *  - Show(lines, speakerIds, onFinished): lines read one at a time with Interact; reports whether they were read to the end.
+ *  - Speaker colours and styles from the DialogueSpeakerPalette ("Thought McGruff", "Whisper Eleanor").  [Claude Code]
+ *  - Speaker name box: shows who's talking (or "???" until known), coloured like the speaker; hidden for narration.  [Claude Code]
+ *  - ShowChoices(): a menu chosen with W/S or arrows (or number keys 1-9) and Interact.  [Claude Code]
+ *  - ShowLive() / UpdateLive() / Cancel(): a box another script updates live, with its own control hint.  [Claude Code]
+ *  - Advance delay, and RecentlyClosed so a single press can't skip a line or reopen dialogue by accident.  [Claude Code]
+ *  - Pauses player controls automatically (movement, mouse look, Chronolocket) in every scene.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - Other scripts should only use the public methods (Show, ShowChoices, ShowLive, UpdateLive, Cancel, Advance) and the
+ *    IsOpen / IsChoosing / IsLive properties.
+ *  - Every way of opening the box must go through CanOpen() and Open(), and every way of closing it through Finish(), so
+ *    controls are paused/resumed and callbacks run exactly once.
+ *  - New text effects belong in DialogueSpeakerPalette (styles), not here.
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,6 +52,7 @@ including pausing player controls while reading. */
         public DialogueSpeakerPalette speakers;
         [Tooltip("Player movement, mouse look, and Chronolocket components. Do not include this component or the interactor.")]
         public Behaviour[] pauseWhileReading;
+        // [Claude Code] Added: automatic pausing, the advance delay and the choice highlight colour.
         [Tooltip("Also finds and pauses the player's movement, mouse look and Chronolocket automatically, so the list above can stay empty. This also covers choice menus and the clock's time box.")]
         public bool autoPausePlayerControls = true;
         [Tooltip("Seconds each line stays up before Interact can advance it, and after the dialogue closes before Interact can start a new interaction. Stops spamming or a bouncing key from skipping lines.")]
@@ -26,6 +60,7 @@ including pausing player controls while reading. */
         [Tooltip("Color of the highlighted option in a choice menu.")]
         public Color choiceHighlightColor = new Color(1f, 0.85f, 0.2f, 1f);
 
+        // [Claude Code] Added: speaker name box settings.
         [Header("Speaker Name (optional)")]
         [Tooltip("Text that shows who is talking. Leave empty to use a text called \"speakerName\" inside the panel. The name comes from each line's Speaker ID and the Speaker Palette (Display Name, Known When Flag → \"???\").")]
         public TMP_Text speakerNameText;
@@ -35,6 +70,7 @@ including pausing player controls while reading. */
         public bool colorNameLikeSpeaker = true;
         private Color defaultNameColor;
         public bool IsOpen { get; private set; }
+        // [Claude Code] Added: dialogue state other scripts can read.
         // True while a choice menu is showing (W/S or arrows move, Interact picks, number keys pick directly).
         public bool IsChoosing { get; private set; }
         // True while a live box is showing (text updated by another script, e.g. the clock). Interact confirms.
@@ -58,6 +94,7 @@ including pausing player controls while reading. */
 
         private void Awake()
         {
+            // [Claude Code] Added: find the "speakerName" text automatically, and load the palette if none is assigned.
             if (speakerNameText == null && panel != null)
                 foreach (TMP_Text t in panel.GetComponentsInChildren<TMP_Text>(true))
                     if (t != bodyText && string.Equals(t.gameObject.name, "speakerName", StringComparison.OrdinalIgnoreCase)) { speakerNameText = t; break; }
@@ -68,6 +105,7 @@ including pausing player controls while reading. */
         }
 
         // Fills in (or hides) the speaker name for a line.
+        // [Claude Code] Added method: the name box for the current line.
         private void ShowName(string rawSpeakerId)
         {
             if (speakerNameText == null) return;
@@ -107,6 +145,7 @@ including pausing player controls while reading. */
          * Shows a question with a list of options. onChosen gets the index of the picked option,
          * or -1 if the menu was closed without picking (e.g. the dialogue was disabled).
          */
+        // [Claude Code] Added method: choice menus.
         public bool ShowChoices(string prompt, string[] options, string speakerId, Action<int> onChosen)
         {
             if (options == null || options.Length == 0) return false;
@@ -130,6 +169,7 @@ including pausing player controls while reading. */
          * Shows a box whose text the caller keeps updating with UpdateLive (e.g. a clock's time).
          * Interact closes it with true; Cancel() closes it with false.
          */
+        // [Claude Code] Added methods: live boxes (ShowLive, UpdateLive) and Cancel.
         public bool ShowLive(string text, string speakerId, string hint, Action<bool> onClosed)
         {
             if (!CanOpen()) return false;
@@ -152,6 +192,7 @@ including pausing player controls while reading. */
         // Closes whatever is showing without confirming (choices report -1, lines report not read to the end).
         public void Cancel() { Finish(false); }
 
+        // [Claude Code] Added: shared opening checks and setup used by Show, ShowChoices and ShowLive.
         private bool CanOpen()
         {
             if (IsOpen || !isActiveAndEnabled) return false;
@@ -180,6 +221,7 @@ including pausing player controls while reading. */
             panel.SetActive(true);
         }
 
+        // [Claude Code] Added: choice menu input (W/S or arrows, D-pad, number keys).
         private void Update()
         {
             if (!IsOpen || !IsChoosing) return;
@@ -209,6 +251,7 @@ including pausing player controls while reading. */
                     }
         }
 
+        // [Claude Code] Added: draws the menu with the selected option highlighted.
         private void RenderChoices()
         {
             StringBuilder text = new StringBuilder();
@@ -238,6 +281,7 @@ including pausing player controls while reading. */
          * Applies a Speaker ID to a line. The ID can mix a speaker with style words in any order, e.g. "Thought McGruff",
          * "McGruff Thought" or "Whisper Eleanor": the speaker gives the color, the style words format the text.
          */
+        // [Claude Code] Added method: speaker colour and styles for a line.
         private string Styled(string text, string rawSpeakerId, out Color color)
         {
             color = defaultColor;
@@ -276,6 +320,7 @@ including pausing player controls while reading. */
         public void Advance()
         {
             if (!IsOpen) return;
+            // [Claude Code] Added: advance delay, and Interact confirms choices/live boxes.
             // Ignore presses until the current line has been up for advanceDelay seconds.
             if (Time.unscaledTime < lineShownAt + advanceDelay) return;
             if (IsChoosing || IsLive) { Finish(true); return; }
@@ -290,6 +335,7 @@ including pausing player controls while reading. */
             IsChoosing = false;
             IsLive = false;
             LiveHint = null;
+            // [Claude Code] Added: clear the choice/live state (lines above) and remember when it closed, for RecentlyClosed.
             closedAt = Time.unscaledTime;
             if (panel != null) panel.SetActive(false);
             foreach (Behaviour behaviour in paused)

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ReceptionNote3
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Unknown Note
-  itemDescription: "A weird grocery list. \nWine, Cheese, Cigar, Paperclip\nI wonder who needed these..."
+  itemDescription: "A weird grocery list. \nWine, Cheese, Paperclip, Cigar\nI wonder who needed these..."
   itemID: 3
   itemSprite: {fileID: 7482667652216324306, guid: 43769886e69424a439ce3c0de0ce7b15, type: 3}

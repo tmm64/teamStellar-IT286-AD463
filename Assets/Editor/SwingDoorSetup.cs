@@ -1,3 +1,31 @@
+/*
+ * ====================================================================================================
+ * SwingDoorSetup.cs  (Editor tool: Tools > Doors > Convert Old doorOpening Door)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Converts a door that used the old doorOpening script into the new SwingDoor setup. It moves the door's
+ *  StoryInteractable onto the hinge, adds SwingDoor, copies the open angle, works out the unlock flags for locked
+ *  doors, removes the old doorOpening script and its event calls, and turns off the old aim collider.
+ *
+ * FEATURES
+ *  - Select the hinge (and optionally the object that has the door's StoryInteractable) and run it.
+ *  - Locked doors: the flags set by the unlock event become SwingDoor's Unlocked Flags, so the door only opens after unlocking.
+ *  - If nothing with doorOpening is selected, it offers to run Make Swing Door From Selected Model(s) (DoubleSidedDoorTools) instead.
+ *  - Everything is one undo step, and a report explains exactly what changed.
+ *
+ * HOW TO ADD ONTO IT
+ *  - For new doors, use DoubleSidedDoorTools (Make Swing Door From Selected Model(s)); this tool is only for converting old doors.
+ *  - To copy another setting from doorOpening to SwingDoor, add it next to "door.openAngle = oldScript.openAngle" in SetUp().
+ *  - FindSource() decides which StoryInteractable belongs to the door; extend it there if doors are wired up differently.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -13,8 +41,11 @@ using UnityEngine.Events;
  * For a plain door model (no doorOpening script), use Tools → Doors → Make Swing Door From Selected Model(s); this
  * command hands over to it automatically when nothing with doorOpening is selected.
  */
+// Static editor class: only exists in the editor, never in the built game.
 public static class SwingDoorSetup
 {
+    // MAIN STEP: find the hinge, find the door's StoryInteractable, then (in order) copy the StoryInteractable onto the hinge,
+    // add SwingDoor, work out the unlock flags, remove the old doorOpening script and its calls, and turn off the old collider.
     [MenuItem("Tools/Doors/Convert Old doorOpening Door")]
     private static void SetUp()
     {
@@ -102,6 +133,7 @@ public static class SwingDoorSetup
         EditorUtility.DisplayDialog("Set Up Swing Door", message, "OK");
     }
 
+    // Greys out the menu item when nothing is selected.
     [MenuItem("Tools/Doors/Convert Old doorOpening Door", true)]
     private static bool CanSetUp() => Selection.gameObjects.Length > 0;
 
@@ -125,6 +157,7 @@ public static class SwingDoorSetup
         return null;
     }
 
+    // True if a UnityEvent has a persistent call targeting the given object (e.g. the old doorOpening).
     private static bool CallsTo(UnityEventBase evt, Object target)
     {
         if (evt == null) return false;
@@ -133,6 +166,7 @@ public static class SwingDoorSetup
         return false;
     }
 
+    // Removes every persistent call to the given object from a UnityEvent and returns how many were removed.
     private static int RemoveCallsTo(UnityEventBase evt, Object target)
     {
         if (evt == null) return 0;
