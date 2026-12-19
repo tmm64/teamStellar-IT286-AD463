@@ -236,6 +236,9 @@ public static class SaveSystem
         pendingSpot = null;
         pendingItems = null;
         Apply(new GameState(), giveItemsNow: false);
+        // [Claude Code] Fixed: Apply() queues the fresh state's (empty) item list to be given when the scene loads, which
+        // replaced the starting items (Salvatore's Request) with nothing. A new game keeps the starting items instead.
+        pendingItems = null;
         Database.ResetToStart(); // only does something if the Database already exists (e.g. after Exit Game)
         PlayerPrefs.DeleteKey("ActivatedPadID"); // so the Chronolocket doesn't move the player onto a pad
     }

@@ -914,7 +914,8 @@ MonoBehaviour:
   requiredItems: []
   requiredStance: 0
   hiddenWhenFlags: []
-  hiddenWhenItems: []
+  hiddenWhenItems:
+  - {fileID: 11400000, guid: 46f844cac0d0d4fb9aaf9ab2e9483245, type: 2}
   consumeRequiredItems: 0
   lockedLines:
   - I need another clue first.
@@ -942,6 +943,33 @@ MonoBehaviour:
     hiddenWhenFlags: []
     hiddenWhenItems: []
     consumeRequiredItems: 1
+    flagsToSet:
+    - coat-room-door-unlock
+    itemToCollect: {fileID: 0}
+    alsoCollect: []
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+  - eventId: coat-room-key
+    prompt: Unlock Door
+    onceOnly: 1
+    dialogueLines:
+    - Looks like the key's insignia matches this door.
+    - Cl-chunk
+    - The door unlocked.
+    dialogueSpeakerIds:
+    - Thought McGruff
+    - SFX
+    - 
+    silent: 0
+    requiredFlags: []
+    requiredItems:
+    - {fileID: 11400000, guid: 46f844cac0d0d4fb9aaf9ab2e9483245, type: 2}
+    requiredStance: 0
+    hiddenWhenFlags:
+    - coat-room-door-unlock
+    hiddenWhenItems: []
+    consumeRequiredItems: 0
     flagsToSet:
     - coat-room-door-unlock
     itemToCollect: {fileID: 0}
@@ -48316,7 +48344,8 @@ MonoBehaviour:
   rememberState: 1
   linkedDoors: []
   shareEventsWithLinkedDoors: 1
-  unlockedFlags: []
+  unlockedFlags:
+  - hidden-message
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -78028,7 +78057,8 @@ MonoBehaviour:
   rememberState: 1
   linkedDoors: []
   shareEventsWithLinkedDoors: 1
-  unlockedFlags: []
+  unlockedFlags:
+  - hidden-message
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
