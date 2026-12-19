@@ -38,6 +38,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 /**
  * The player's controls for puzzles and menus, read from the project's Input Actions (keyboard and gamepad).
@@ -56,7 +57,8 @@ public static class PlayerControls
     public const string PauseName = "Player/Pause";               // Esc, gamepad Start (pause menu)  [Claude Code]
 
     // How the action is found. InputSystem.actions is the project-wide Input Actions asset (the same one the player
-    // controller uses). Unity turns it on when the game starts; Enable() is only a safety net in case it isn't.
+    // controller uses). EnableAll() above turns all of it on when the game starts (a build doesn't do that by itself);
+    // Enable() here is only a safety net.
     public static InputAction Find(string name)
     {
         InputAction action = InputSystem.actions != null ? InputSystem.actions.FindAction(name) : null;
@@ -78,6 +80,27 @@ public static class PlayerControls
         UsingGamepad = false;
         InputSystem.onActionChange -= OnActionChange;
         InputSystem.onActionChange += OnActionChange;
+    }
+
+    // [Claude Code] Added: switches on every action in the project's Input Actions when the game starts and again after
+    // each scene loads. In the editor, Play mode does this by itself, but a build doesn't, so the actions that scripts
+    // look up directly with InputSystem.actions.FindAction (Inventory, Chronolocket, Jump, Crouch, Crawl, Sprint,
+    // ToggleTasks) never responded in a build. Only actions switched on one by one through Find() below worked.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void EnableAllOnStart()
+    {
+        EnableAll();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => EnableAll();
+
+    // Switches on the whole project-wide Input Actions asset (both the Player and UI maps), if it isn't already.
+    public static void EnableAll()
+    {
+        InputActionAsset actions = InputSystem.actions;
+        if (actions != null && !actions.enabled) actions.Enable();
     }
 
     private static void OnActionChange(object actionOrMap, InputActionChange change)
