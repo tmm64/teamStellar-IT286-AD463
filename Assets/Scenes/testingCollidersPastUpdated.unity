@@ -14952,7 +14952,7 @@ MonoBehaviour:
   additionalEvents:
   - eventId: ChangeThePast
     prompt: Talk with Sal
-    onceOnly: 0
+    onceOnly: 1
     dialogueLines:
     - Sal!!
     - Hey Gruffy! How're you doin'?
@@ -27896,57 +27896,9 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2922896107876112855, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5757359635141037935, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
       propertyPath: m_Name
       value: InventoryCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6142609487483811651, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6266870544593278667, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7076984802042122286, guid: 5f90113f9f7e6f54aa5735b6fcce9b6e, type: 3}
       propertyPath: m_Pivot.x
@@ -43986,7 +43938,8 @@ MonoBehaviour:
   - traitors-fled
   requiredItems: []
   requiredStance: 0
-  hiddenWhenFlags: []
+  hiddenWhenFlags:
+  - past-safe-opened
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines: []
@@ -43999,8 +43952,8 @@ MonoBehaviour:
       m_Calls: []
   additionalEvents:
   - eventId: 032c3bc8030f49898121970556311a49
-    prompt: 
-    onceOnly: 0
+    prompt: Take What's Inside
+    onceOnly: 1
     dialogueLines:
     - It looks like there's a card in there, and a key.
     - I wonder what the key unlocks.
@@ -61506,6 +61459,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 937185317438203686, guid: b114cf969ae9343b0959999632b3b536, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1534966868032211984, guid: 02c2377fccd7f9c4e9ce4a66e386c046, type: 3}
     - target: {fileID: 2299422604665029035, guid: b114cf969ae9343b0959999632b3b536, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
