@@ -2255,6 +2255,11 @@ Transform:
   - {fileID: 1520384116}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &69081433 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2822357924585048870, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &70314794
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -17584,13 +17589,13 @@ MonoBehaviour:
   onSolved:
     m_PersistentCalls:
       m_Calls: []
-  knob: {fileID: 343784639}
+  knob: {fileID: 0}
   knobAxis: {x: 1, y: 0, z: 0}
   knobDegreesPerHour: 90
   knobDegreesPerMinuteStep: 30
-  hourHand: {fileID: 0}
-  minuteHand: {fileID: 0}
-  handAxis: {x: 0, y: 0, z: 1}
+  hourHand: {fileID: 69081433}
+  minuteHand: {fileID: 69081433}
+  handAxis: {x: 0, y: 1, z: 0}
   turnSpeed: 720
   virtualCamera: {fileID: 958300014}
   mainCamera: {fileID: 1315658772}
@@ -52243,6 +52248,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 843602c1f4d8749d7bf92a7de3397cf2, type: 2}
+    - target: {fileID: 2925138802098540196, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -79.84
+      objectReference: {fileID: 0}
     - target: {fileID: 3056692455662687023, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.208
