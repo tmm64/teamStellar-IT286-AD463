@@ -23986,8 +23986,7 @@ MonoBehaviour:
     requiredItems: []
     hiddenWhenFlags: []
     hiddenWhenAllFlags: []
-    hiddenWhenItems:
-    - {fileID: 11400000, guid: 2c3108b4bde04bfbb4ee3e85e0cbfe5a, type: 2}
+    hiddenWhenItems: []
     dialogueLines:
     - Hey Gummy! Sounds like'a plan!
     - 'I''reckon there''s space some''air in ma ledger for''ya. '
@@ -24044,7 +24043,7 @@ MonoBehaviour:
   - I need another clue first.
   lockedSpeakerIds: []
   flagsToSet:
-  - met-eleanor
+  - met-with-eleanor
   itemToCollect: {fileID: 0}
   alsoCollect: []
   onCompleted:
