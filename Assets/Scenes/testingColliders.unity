@@ -48344,8 +48344,7 @@ MonoBehaviour:
   rememberState: 1
   linkedDoors: []
   shareEventsWithLinkedDoors: 1
-  unlockedFlags:
-  - hidden-message
+  unlockedFlags: []
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -48373,14 +48372,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: b1d6eba88ba645d786f9ace68b29b221
+  eventId: reception door
   prompt: Open Door
   onceOnly: 0
   hideAfterCompletion: 0
-  dialogueLines:
-  - It won't budge.
+  dialogueLines: []
   dialogueSpeakerIds: []
-  silent: 0
+  silent: 1
   requiredFlags: []
   requiredItems: []
   requiredStance: 0
@@ -78057,8 +78055,7 @@ MonoBehaviour:
   rememberState: 1
   linkedDoors: []
   shareEventsWithLinkedDoors: 1
-  unlockedFlags:
-  - hidden-message
+  unlockedFlags: []
   openWhenUnlocked: 1
   openPrompt: Open Door
   closePrompt: Close Door
@@ -78090,10 +78087,9 @@ MonoBehaviour:
   prompt: Open Door
   onceOnly: 0
   hideAfterCompletion: 0
-  dialogueLines:
-  - It won't budge.
+  dialogueLines: []
   dialogueSpeakerIds: []
-  silent: 0
+  silent: 1
   requiredFlags: []
   requiredItems: []
   requiredStance: 0
