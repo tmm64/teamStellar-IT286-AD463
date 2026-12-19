@@ -100,6 +100,13 @@ using UnityEngine.InputSystem;
             if (inventory != null && inventory.menuOpened)
             { SetPrompt(""); return; }
 
+            // [Claude Code] Added: while a combination lock (padlock, suitcase, lockbox, cigar box) is open, Interact belongs
+            // to the lock (it confirms the digits), so nothing behind it is aimed at or interacted with, and no prompt
+            // shows. Also for a moment after it closes, so the press that closes it can't interact with the object
+            // (e.g. "Inspect Gramophone" after Try Padlock).
+            if (ComboLockOpen())
+            { SetPrompt(""); return; }
+
             StoryInteractable target = null;
             teleportPlayer stairs = null;
             Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
@@ -150,5 +157,23 @@ using UnityEngine.InputSystem;
         }
 
         private void SetPrompt(string value) { if (promptText != null) promptText.text = value; }
+
+        // [Claude Code] Added: the scene's combination locks (found once, including ones switched off for now), and
+        // until when Interact is still ignored after one closes.
+        private ComboLockPuzzle[] comboLocks;
+        private float comboLockBusyUntil;
+        private const float ComboLockCloseDelay = 0.3f;
+
+        private bool ComboLockOpen()
+        {
+            comboLocks ??= FindObjectsByType<ComboLockPuzzle>(FindObjectsInactive.Include);
+            foreach (ComboLockPuzzle combo in comboLocks)
+                if (combo != null && combo.IsPuzzleActive())
+                {
+                    comboLockBusyUntil = Time.unscaledTime + ComboLockCloseDelay;
+                    return true;
+                }
+            return Time.unscaledTime < comboLockBusyUntil;
+        }
     }
 
