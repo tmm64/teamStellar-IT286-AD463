@@ -1182,6 +1182,82 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6329158148709259305, guid: 4f25397c459b2d74bbbc082cbeaa2807, type: 3}
+--- !u!1 &22665648
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22665649}
+  - component: {fileID: 22665651}
+  - component: {fileID: 22665650}
+  m_Layer: 0
+  m_Name: Speakeasy Stairs (Top)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &22665649
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22665648}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.25647354, y: 4.0731897, z: -4.3725233}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 216460682}
+  m_Father: {fileID: 1797510046}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &22665650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22665648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56dd7d5fee5c674996b5339a4933e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::teleportPlayer
+  linkId: speakeasy
+  prompt: Go Down to the Speakeasy
+  requiredFlags:
+  - opened-speakeasy-door
+  landingPoint: {fileID: 216460682}
+  faceLandingDirection: 1
+  lockedPrompt: Locked
+  lockedLines: []
+  lockedSpeakerIds: []
+--- !u!65 &22665651
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22665648}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 0.12}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &23848750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6820,8 +6896,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.09008482, y: 0.2948628, z: 0.09008475}
-  m_Center: {x: 0.046163365, y: 0.14634122, z: -0.132357}
+  m_Size: {x: 0.49498513, y: 0.29486325, z: 0.090084754}
+  m_Center: {x: 0.24861339, y: 0.14634101, z: -0.132357}
 --- !u!65 &175066867
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6876,7 +6952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: Objective3-bottle1
+  eventId: Objective3-bottlebourbon
   prompt: Inspect Bottle
   onceOnly: 1
   hideAfterCompletion: 0
@@ -6893,7 +6969,7 @@ MonoBehaviour:
   silent: 0
   requiredFlags: []
   requiredItems: []
-  requiredStance: 4
+  requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
@@ -8069,6 +8145,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6009789546536948739, guid: 3c81301b60de4f84985d39c8ec156b8e, type: 3}
   m_PrefabInstance: {fileID: 214315720}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &216460681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 216460682}
+  m_Layer: 0
+  m_Name: Landing Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &216460682
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216460681}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: -0.099998474, y: -1.1067895, z: -0.7850561}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 22665649}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &220573769
 GameObject:
   m_ObjectHideFlags: 0
@@ -13558,8 +13665,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.037860453, y: 0.1482226, z: 0.13041382}
-  m_Center: {x: -0.1389044, y: 0.07199012, z: -0.10802873}
+  m_Size: {x: 0.2154133, y: 0.1482227, z: 0.19299136}
+  m_Center: {x: -0.050127264, y: 0.07199001, z: -0.07674016}
 --- !u!114 &397826803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13572,7 +13679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: Objective3-bottle1
+  eventId: Objective3-bottle3
   prompt: Inspect Bottle
   onceOnly: 1
   hideAfterCompletion: 0
@@ -13589,7 +13696,7 @@ MonoBehaviour:
   silent: 0
   requiredFlags: []
   requiredItems: []
-  requiredStance: 4
+  requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
@@ -29663,6 +29770,99 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4396058853067326619, guid: 00d8577cfce4c19499a5af3e9e9dafe3, type: 3}
+--- !u!1 &691159654 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3043518589074393153, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &691159655
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691159654}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.57827735, y: 0.67923427, z: 0.3556338}
+  m_Center: {x: 0, y: 0.08176714, z: 0.0055268556}
+--- !u!114 &691159656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691159654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
+  eventId: check-nightstand
+  prompt: Check Nightstand
+  onceOnly: 1
+  hideAfterCompletion: 0
+  dialogueLines:
+  - 'It''s a nightstand. '
+  - 'It looks like there''s something in the cabinet. '
+  - It looks like the message in the record was right.
+  - There was something here. But why?
+  dialogueSpeakerIds:
+  - 
+  - 
+  - McGruff
+  - McGruff
+  silent: 0
+  requiredFlags:
+  - record-hunt
+  - record1-message
+  requiredItems: []
+  requiredStance: 0
+  hiddenWhenFlags: []
+  hiddenWhenItems: []
+  consumeRequiredItems: 0
+  lockedLines:
+  - 'It''s a nightstand. '
+  - I shouldn't get distracted and get back to the investigation.
+  lockedSpeakerIds: []
+  flagsToSet:
+  - record2-recieved
+  itemToCollect: {fileID: 11400000, guid: 1d895e0216fd8438ca6a9ed6c788e2ca, type: 2}
+  alsoCollect: []
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  additionalEvents:
+  - eventId: empty-cabinet
+    prompt: Check Cabinet
+    onceOnly: 0
+    dialogueLines:
+    - The cabinet is now empty
+    dialogueSpeakerIds: []
+    silent: 0
+    requiredFlags:
+    - record2-recieved
+    requiredItems: []
+    requiredStance: 0
+    hiddenWhenFlags: []
+    hiddenWhenItems: []
+    consumeRequiredItems: 0
+    flagsToSet: []
+    itemToCollect: {fileID: 0}
+    alsoCollect: []
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1001 &692435948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30398,6 +30598,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6009789546536948739, guid: 3c81301b60de4f84985d39c8ec156b8e, type: 3}
   m_PrefabInstance: {fileID: 715590746}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &717844371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 717844372}
+  m_Layer: 0
+  m_Name: Landing Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &717844372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717844371}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.08, z: 1.0856361}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 978945193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &726898953 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7105684818128980751, guid: e4e624f61c64dde4f9e4b49148065e5f, type: 3}
@@ -34344,22 +34575,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1660027709}
     m_Modifications:
-    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
-      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
-      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.data[0]
-      value: You unlock the suitcase.
-      objectReference: {fileID: 0}
-    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
-      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.data[1]
-      value: There was an old paperclip inside.
-      objectReference: {fileID: 0}
-    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
-      propertyPath: additionalEvents.Array.data[1].itemToCollect
-      value: 
-      objectReference: {fileID: 11400000, guid: 21788490de59c411d9bf398c5a8e08c1, type: 2}
     - target: {fileID: 5460635667989044731, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
       propertyPath: m_Size.x
       value: 0.122120366
@@ -34429,8 +34644,24 @@ PrefabInstance:
       value: UnlockSuitcase3
       objectReference: {fileID: 0}
     - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].itemToCollect
+      value: 
+      objectReference: {fileID: 11400000, guid: 21788490de59c411d9bf398c5a8e08c1, type: 2}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
       propertyPath: additionalEvents.Array.data[0].hiddenWhenFlags.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: 'additionalEvents.Array.data[1].dialogueLines.Array.data[0]'
+      value: You unlock the suitcase.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: 'additionalEvents.Array.data[1].dialogueLines.Array.data[1]'
+      value: There was an old paperclip inside.
       objectReference: {fileID: 0}
     - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
       propertyPath: 'additionalEvents.Array.data[0].hiddenWhenFlags.Array.data[0]'
@@ -36560,7 +36791,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 572df89fc398c4149b0f416693e9b74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryInteractable
-  eventId: Objective3-bottle1
+  eventId: Objective3-bottlegin
   prompt: Inspect Bottle
   onceOnly: 1
   hideAfterCompletion: 0
@@ -36577,7 +36808,7 @@ MonoBehaviour:
   silent: 0
   requiredFlags: []
   requiredItems: []
-  requiredStance: 4
+  requiredStance: 0
   hiddenWhenFlags: []
   hiddenWhenItems: []
   consumeRequiredItems: 0
@@ -40317,6 +40548,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6009789546536948739, guid: 3c81301b60de4f84985d39c8ec156b8e, type: 3}
   m_PrefabInstance: {fileID: 656979257}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &978945192
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 978945193}
+  - component: {fileID: 978945195}
+  - component: {fileID: 978945194}
+  m_Layer: 0
+  m_Name: Speakeasy Stairs (Bottom)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &978945193
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978945192}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.25647354, y: 1.1113172, z: -3.9881601}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 717844372}
+  m_Father: {fileID: 1797510046}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &978945194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978945192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56dd7d5fee5c674996b5339a4933e4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::teleportPlayer
+  linkId: speakeasy
+  prompt: Go Up to the Lobby
+  requiredFlags:
+  - opened-speakeasy-door
+  landingPoint: {fileID: 717844372}
+  faceLandingDirection: 1
+  lockedPrompt: Locked
+  lockedLines: []
+  lockedSpeakerIds: []
+--- !u!65 &978945195
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978945192}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 0.12}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &980954716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44087,8 +44394,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.115262136, y: 0.096667364, z: 0.2305621}
-  m_Center: {x: 0.020127121, y: 0.03047484, z: 0.00077147037}
+  m_Size: {x: 0.45677587, y: 0.15683706, z: 0.91277367}
+  m_Center: {x: 0.0036212802, y: 0.056673076, z: 0.2042109}
 --- !u!114 &1070750426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60605,7 +60912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.322
+      value: -7.2
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -60625,7 +60932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -74.699
+      value: -72.83
       objectReference: {fileID: 0}
     - target: {fileID: 7919328324638847219, guid: 98c43d55203d9bb43aeb32c57a60773b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -72047,6 +72354,8 @@ Transform:
   - {fileID: 2025709420}
   - {fileID: 1133412634}
   - {fileID: 664974880}
+  - {fileID: 22665649}
+  - {fileID: 978945193}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1798243804
@@ -73495,6 +73804,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 235645030078620420, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: itemToCollect
+      value: 
+      objectReference: {fileID: 11400000, guid: 23baa9fc8b9c54c5882d8c7bf1be2c77, type: 2}
     - target: {fileID: 320501550825103280, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: broken
       value: 1
@@ -75049,6 +75362,12 @@ PrefabInstance:
       insertIndex: 7
       addedObject: {fileID: 1576404506}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3043518589074393153, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 691159656}
+    - targetCorrespondingSourceObject: {fileID: 3043518589074393153, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 691159655}
     - targetCorrespondingSourceObject: {fileID: 8340155132665614165, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1059502930}

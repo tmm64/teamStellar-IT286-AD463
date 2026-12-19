@@ -200,7 +200,7 @@ When you next travel to the **Past**, Harry and Evelyn have fled: the coat room 
 
 1. In the **Past**, go to **Harry's safe** (behind the right-hand ballroom bar). It can be opened now that Harry is gone: **Inspect Safe**, then enter **23, 13, 11** again.
 2. Choose **Take What's Inside**: the **Speakeasy Card** and the **Mysterious Key** (its insignia is shaped like a coat).
-3. In the **Present**, use the Mysterious Key on the **Speakeasy door** (by the coat room) and head down into the speakeasy.
+3. In the **Present**, use the Mysterious Key on the **Speakeasy door** (by the coat room). At the end of the landing behind it, choose **Go Down to the Speakeasy** (and **Go Up to the Lobby** to come back).
 4. *(Optional)* **Inspect Note**: Harry's note: "If you're reading this, it's too late. You failed to save her."
 5. **Inspect** Rosie, hidden in the back of the speakeasy. "Guess I'll have to let Sal know..."
 6. Go back to **Salvatore** and tell him. **The game ends** with the bad ending: "Too Late for Rosie".
@@ -276,6 +276,18 @@ These were found while putting this guide together. An object always plays the *
 These were checked by simulating the whole game, from the scene files, in 300 random play orders. Every run reaches an ending, the good and the bad one both. Backups of the scenes from before the fixes are in `SceneBackups/before-dead-end-fixes-20261219-022446/`.
 
 **Also fixed:** the four lobby suitcases now give the four grocery-list items (Wine, Toy Cheese, Paperclip, Cigar). Before, suitcases 1 and 2 said "There was some wine in there" but gave nothing, and suitcase 3 gave nothing either. Backup: `SceneBackups/before-suitcase-items-20261219-023411/`.
+
+**Fixed on submission day** (backup: `SceneBackups/before-submission-fixes-20261219-074905/`):
+
+- **Past clock:** it had the broken clock's scripts (from the second-floor prefab) as well as the working clock's, and the game only uses one story script per object. The broken clock's two scripts are removed in the Past only, so the Past clock is just the working clock (Inspect Clock, Set the Alarm). The Present clock is unchanged.
+- **Room 145 nightstand (Present):** the "Check Nightstand" script (the Rose Record) was on a nightstand shrunk to 1/125 of its size, so you couldn't see or aim at it, while the visible nightstand next to it had no script or collider. The visible nightstand now has the script and a fitted collider.
+- **Sofa record (Past):** the record's box only covered a strip at the back of the sofa, inside the sofa's own collider, so it couldn't be aimed at from the front. It now covers the whole sofa, a little larger, so it's reached from every side, standing or crawling.
+- **Suitcase 2 (Present):** the coffee table's leg collider is a solid block under the whole table, with the suitcase completely inside it. The suitcase's box now reaches just past the table's edges, under the tabletop, so crouching or crawling at the table reaches it.
+
+- **Ballroom doors and the Speakeasy door (both scenes):** the lobby's back wall and the coat room wall each had one solid box collider for the whole wall, covering the doorway, so the player was stopped even with the door open. Each wall's box is now switched off and replaced by three boxes around the doorway (left, right and above). This is in the lobby prefab, so both scenes have it. Backup: `SceneBackups/before-wall-doorway-fix-20261219-083152/`.
+- **A way into the speakeasy (both scenes):** the speakeasy is about 3 m below the landing behind the Speakeasy door, and there was no way down (in Hau's version too). There are now stairs: **Go Down to the Speakeasy** on the landing's back wall and **Go Up to the Lobby** inside the speakeasy. They work once the Speakeasy door has been opened (`opened-speakeasy-door`).
+
+Every item, person and puzzle in both scenes was then checked in Unity. Each one is switched on (or turned on by the story), visible, has a usable collider, and can be aimed at from a spot where the player fits, at the right height for crouching or crawling where needed. The whole-game simulation was also run again: all 300 runs reach an ending, and every item is obtainable.
 
 ## Story flags, for testing
 
