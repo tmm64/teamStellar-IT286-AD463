@@ -339,7 +339,36 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
 
     private static Vector3 Abs(Vector3 v) => new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
 
-    private static string PathOf(Transform t) => t.parent == null ? t.name : PathOf(t.parent) + "/" + t.name;
+    // [Claude Code] Changed: doors with the same name in the same place (e.g. three "Door Hinge (polySurface122)" at the
+    // top of the Hierarchy) used to share one remembered state, so opening one opened the others the next time the scene
+    // loaded. A name shared with a sibling now gets "#2", "#3"... (in Hierarchy order); unique names stay as they were,
+    // so saves made before this still work for them.
+    private static string PathOf(Transform t) => (t.parent == null ? "" : PathOf(t.parent) + "/") + t.name + DuplicateSuffix(t);
+
+    private static string DuplicateSuffix(Transform t)
+    {
+        int count = 0, index = 0;
+        if (t.parent != null)
+        {
+            for (int i = 0; i < t.parent.childCount; i++)
+            {
+                Transform sibling = t.parent.GetChild(i);
+                if (sibling.name != t.name) continue;
+                count++;
+                if (sibling == t) index = count;
+            }
+        }
+        else
+        {
+            foreach (GameObject root in t.gameObject.scene.GetRootGameObjects())
+            {
+                if (root.name != t.name) continue;
+                count++;
+                if (root.transform == t) index = count;
+            }
+        }
+        return count > 1 && index > 1 ? "#" + index : "";
+    }
 
     // ====================================================================================================
     // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
