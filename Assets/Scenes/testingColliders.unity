@@ -52554,6 +52554,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7645678780943943577, guid: 600ed1848551ada44ab47534f511a004, type: 3}
+--- !u!4 &1283054205 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2822357924585048870, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+  m_PrefabInstance: {fileID: 1849784833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1284646419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74752,6 +74757,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1512891255934322006, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: knob
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1512891255934322006, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: hourHand
+      value: 
+      objectReference: {fileID: 1283054205}
+    - target: {fileID: 1512891255934322006, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: handAxis.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1512891255934322006, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: handAxis.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1512891255934322006, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: minuteHand
+      value: 
+      objectReference: {fileID: 1283054205}
     - target: {fileID: 1712347776790908588, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -74883,6 +74908,10 @@ PrefabInstance:
     - target: {fileID: 2796641015407954410, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.19783019
+      objectReference: {fileID: 0}
+    - target: {fileID: 2925138802098540196, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -79.8
       objectReference: {fileID: 0}
     - target: {fileID: 3056692455662687023, guid: f428bb5c475d2f24187b1f76f40f7c07, type: 3}
       propertyPath: m_LocalPosition.y
