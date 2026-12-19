@@ -54,6 +54,8 @@ MonoBehaviour:
   mouseLook: 0
   mouseSens: 100
   mouseLimit: 200
+  stickSpeed: 180
+  invertStickY: 0
   inventoryRef: {fileID: 0}
 --- !u!143 &6817635415416743345
 CharacterController:
@@ -73,8 +75,8 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
+  m_Height: 1.7
+  m_Radius: 0.4
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -107,6 +109,11 @@ MonoBehaviour:
   standClear:
     serializedVersion: 2
     m_Bits: 4294967295
+  bobEnabled: 1
+  bobFrequency: 1
+  bobAmountY: 0.04
+  bobAmountX: 0.02
+  bobSmoothing: 10
 --- !u!114 &2498563204401967158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,7 +126,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aebcdcf2b3b07844864117fa349ff3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chronolocket
-  inventoryRef: {fileID: 0}
   sceneIndex1: 1
   sceneIndex2: 2
 --- !u!114 &1748653594271004928
@@ -142,7 +148,6 @@ MonoBehaviour:
   raycastLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  controlLabel: 'F '
 --- !u!95 &2792007047103220604
 Animator:
   serializedVersion: 7

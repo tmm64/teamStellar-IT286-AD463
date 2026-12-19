@@ -19,6 +19,8 @@
  *  - GetDescription / SetDescription: an item's description can change during play (e.g. after hearing a record's message)
  *    without changing the asset.  [Claude Code]
  *  - AddItem / TryAddItem / GetItemByID / RemoveItemByID, and the inventoryUpdate event for the UI.
+ *  - ExportItemNames / ExportDescriptions / ImportItems / ResetToStart: used by SaveSystem for saving, Continue,
+ *    Restart and New Game.  [Claude Code]
  *
  * HOW TO ADD ONTO IT
  *  - Use the static methods (Database.TryAddItem, HasItem, RemoveItem...) from other scripts.
@@ -52,6 +54,10 @@ public class Database : MonoBehaviour
             return;
         }
         Instance = this;
+        // [Claude Code] Fixed: DontDestroyOnLoad only works on a top-level object. The Database sits under a "database"
+        // parent in the scenes, so it was being destroyed on every scene change (Present <-> Past) and the inventory came
+        // back empty. Moving it to the top level first keeps it, and the items, between scenes.
+        if (transform.parent != null) transform.SetParent(null, true);
         DontDestroyOnLoad(gameObject);
         if (items == null)
         {
@@ -146,8 +152,74 @@ public class Database : MonoBehaviour
         Instance.inventoryUpdate?.Invoke();
     }
 
+    // ------------------------------------------------------------------ SAVE / LOAD  [Claude Code] Added.
+    // Used by SaveSystem. Items are saved by their asset name (e.g. "Hotel Key"), and found again through the
+    // ItemDatabase's All Items list, which the editor fills in automatically.
+
+    // The player's items as names, plus every changed description, for the save file.
+    public static List<string> ExportItemNames()
+    {
+        List<string> names = new List<string>();
+        if (Instance == null || Instance.items == null || Instance.items.playerItems == null) return names;
+        foreach (Item item in Instance.items.playerItems) if (item != null) names.Add(item.name);
+        return names;
+    }
+
+    public static Dictionary<string, string> ExportDescriptions()
+    {
+        Dictionary<string, string> result = new Dictionary<string, string>();
+        if (Instance == null) return result;
+        foreach (KeyValuePair<Item, string> pair in Instance.descriptionOverrides)
+            if (pair.Key != null) result[pair.Key.name] = pair.Value;
+        return result;
+    }
+
+    // Replaces the player's items (and changed descriptions) with the saved ones. Names that no longer match an
+    // item are skipped with a warning (e.g. an item asset that was renamed after saving).
+    public static void ImportItems(List<string> itemNames, Dictionary<string, string> descriptions)
+    {
+        if (Instance == null || Instance.items == null) return;
+        Instance.items.playerItems = new List<Item>();
+        Instance.descriptionOverrides.Clear();
+        if (itemNames != null)
+            foreach (string itemName in itemNames)
+            {
+                Item item = FindItemByName(itemName);
+                if (item == null) Debug.LogWarning($"Save: no item called '{itemName}' (is it in the ItemDatabase's All Items list?).");
+                else if (!Instance.items.playerItems.Contains(item)) Instance.items.playerItems.Add(item);
+            }
+        if (descriptions != null)
+            foreach (KeyValuePair<string, string> pair in descriptions)
+            {
+                Item item = FindItemByName(pair.Key);
+                if (item != null) Instance.descriptionOverrides[item] = pair.Value;
+            }
+        Instance.inventoryUpdate?.Invoke();
+    }
+
+    // A brand new game: only the starting items, no changed descriptions.
+    public static void ResetToStart()
+    {
+        if (Instance == null || Instance.items == null) return;
+        Instance.items.playerItems = new List<Item>();
+        Instance.descriptionOverrides.Clear();
+        Instance.GiveStartingItems(Instance.items.startingItems);
+        if (Application.isEditor) Instance.GiveStartingItems(Instance.items.editorTestItems);
+        Instance.inventoryUpdate?.Invoke();
+    }
+
+    private static Item FindItemByName(string itemName)
+    {
+        if (string.IsNullOrEmpty(itemName) || Instance == null || Instance.items == null) return null;
+        foreach (List<Item> list in new[] { Instance.items.allItems, Instance.items.startingItems, Instance.items.editorTestItems })
+            if (list != null)
+                foreach (Item item in list)
+                    if (item != null && item.name == itemName) return item;
+        return null;
+    }
+
     /**
-     * This function removes the item that matches the given ID in items. 
+     * This function removes the item that matches the given ID in items.
      * @param ID Checks against the itemID integer variable in an item container.
      * @return Item thats removed. 
      */

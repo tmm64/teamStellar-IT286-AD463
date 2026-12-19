@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: testItem1
+  m_Name: gramophoneArm
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Test Object
-  itemDescription: This is a test object, taken from the container Item.
-  itemID: 100
-  itemSprite: {fileID: 3197998635365230619, guid: 09811beb3ea8f864f9c1ac255b6e3d8e, type: 3}
+  itemName: Severed Gramophone Arm
+  itemDescription: 'This is an arm to a gramophone. '
+  itemID: 31
+  itemSprite: {fileID: 1518412555555609092, guid: bf5b4256582ad8e40957450977a475b9, type: 3}

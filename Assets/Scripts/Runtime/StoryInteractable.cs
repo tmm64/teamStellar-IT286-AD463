@@ -22,6 +22,9 @@
  *  - Required Stance (standing, crouching, crawling), Hidden When Flags, Hidden When Items, and Consume Required Items
  *    (e.g. using up a key).  [Claude Code]
  *  - Hide After Completion hides the object once every event is finished (e.g. a picked-up note).
+ *  - Also Collect: more items given by the same event, on top of Item To Collect (e.g. everything in the safe).  [Claude Code]
+ *  - On a SwingDoor with Share Events With Linked Doors on, the linked doors' Additional Events are offered here too,
+ *    after this door's own (skipping Event IDs it already has), so a double door's event is set up on one half.  [Claude Code]
  *
  * HOW TO ADD ONTO IT
  *  - Add events in the Inspector; no code needed for normal story beats.
@@ -33,6 +36,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -81,6 +85,9 @@ public interface IInteractionMenu
         public bool consumeRequiredItems;
         public string[] flagsToSet;
         public Item itemToCollect;
+        // [Claude Code] Added: more than one item from the same event.
+        [Tooltip("More items given at the same time as Item To Collect, e.g. everything inside the safe.")]
+        public Item[] alsoCollect;
         public UnityEvent onCompleted = new UnityEvent();
     }
 
@@ -113,6 +120,9 @@ public interface IInteractionMenu
         public string[] lockedSpeakerIds;
         public string[] flagsToSet;
         public Item itemToCollect;
+        // [Claude Code] Added: more than one item from the same event.
+        [Tooltip("More items given at the same time as Item To Collect, e.g. everything inside the safe.")]
+        public Item[] alsoCollect;
         public UnityEvent onCompleted = new UnityEvent();
         [Header("Additional Events")]
         [Tooltip("Extra conversations for this object, checked in order after the main event above. The first one whose required flags are set and that is not already completed is used. Leave onceOnly on to play it only once.")]
@@ -143,8 +153,12 @@ public interface IInteractionMenu
         private bool MenuReady(out IInteractionMenu menu, out StoryEvent pending)
         {
             pending = null;
-            menu = GetComponent<IInteractionMenu>();
-            if (menu == null || !menu.MenuAvailable) return false;
+            // [Claude Code] Changed: an object can have several menus (e.g. two DialogueChoices for before / after
+            // something happened); the first one (top of the Inspector) that's available right now is used.
+            menu = null;
+            foreach (IInteractionMenu candidate in GetComponents<IInteractionMenu>())
+                if (candidate != null && candidate.MenuAvailable) { menu = candidate; break; }
+            if (menu == null) return false;
             for (int i = 0; i < EventCount; i++)
             {
                 StoryEvent e = EventAt(i);
@@ -189,12 +203,52 @@ public interface IInteractionMenu
                     consumeRequiredItems = consumeRequiredItems,
                     flagsToSet = flagsToSet,
                     itemToCollect = itemToCollect,
+                    alsoCollect = alsoCollect,
                     onCompleted = onCompleted,
                 };
-            return additionalEvents[index - 1];
+            int own = additionalEvents != null ? additionalEvents.Length : 0;
+            if (index - 1 < own) return additionalEvents[index - 1];
+            return SharedEvents()[index - 1 - own]; // [Claude Code] events borrowed from a linked door
         }
 
-        private int EventCount => 1 + (additionalEvents != null ? additionalEvents.Length : 0);
+        // [Claude Code] Added: the Additional Events borrowed from linked doors (SwingDoor's Share Events With Linked
+        // Doors), skipping any whose Event ID this object already has. Rebuilt at most once per frame.
+        private readonly List<StoryEvent> shared = new List<StoryEvent>();
+        private int sharedFrame = -1;
+
+        private List<StoryEvent> SharedEvents()
+        {
+            if (sharedFrame == Time.frameCount) return shared;
+            sharedFrame = Time.frameCount;
+            shared.Clear();
+            if (!TryGetComponent(out SwingDoor door) || !door.shareEventsWithLinkedDoors || door.linkedDoors == null) return shared;
+
+            HashSet<string> ids = new HashSet<string>();
+            if (!string.IsNullOrWhiteSpace(eventId)) ids.Add(eventId.Trim());
+            if (additionalEvents != null)
+                foreach (StoryEvent e in additionalEvents)
+                    if (e != null && !string.IsNullOrWhiteSpace(e.eventId)) ids.Add(e.eventId.Trim());
+
+            foreach (SwingDoor other in door.linkedDoors)
+            {
+                if (other == null || other == door || !other.TryGetComponent(out StoryInteractable story) || story.additionalEvents == null) continue;
+                foreach (StoryEvent e in story.additionalEvents)
+                    if (e != null && !string.IsNullOrWhiteSpace(e.eventId) && ids.Add(e.eventId.Trim())) shared.Add(e);
+            }
+            return shared;
+        }
+
+        // [Claude Code] Added: whether an event gives any item (Item To Collect or Also Collect).
+        private static bool GivesItems(StoryEvent e)
+        {
+            if (e.itemToCollect != null) return true;
+            if (e.alsoCollect != null)
+                foreach (Item item in e.alsoCollect)
+                    if (item != null) return true;
+            return false;
+        }
+
+        private int EventCount => 1 + (additionalEvents != null ? additionalEvents.Length : 0) + SharedEvents().Count;
 
         private static bool IsFinished(StoryEvent e) =>
             e.onceOnly && !string.IsNullOrWhiteSpace(e.eventId) && FlagTracker.Current.IsComplete(e.eventId);
@@ -320,7 +374,7 @@ public interface IInteractionMenu
             if (gramophone != null) gramophone.PlayInspectMusic();
 
             if (locked) return dialogue.Show(lockedLines, lockedSpeakerIds, null);
-            if (e.itemToCollect != null && !(Database.Instance != null && Database.Instance.items != null))
+            if (GivesItems(e) && !(Database.Instance != null && Database.Instance.items != null))
             {
                 Debug.LogError("Cannot collect item: add an active Database component and assign its Items asset.", this);
                 return false;
@@ -352,6 +406,11 @@ public interface IInteractionMenu
         {
             if (!isActiveAndEnabled || !RequirementsMet(e)) return;
             if (e.itemToCollect != null && !Database.TryAddItem(e.itemToCollect)) return;
+            // [Claude Code] Added: the Also Collect items (the Database is known to work if the first item was added).
+            if (e.alsoCollect != null)
+                foreach (Item item in e.alsoCollect)
+                    if (item != null && !Database.TryAddItem(item))
+                        Debug.LogError($"StoryInteractable: could not give '{item.name}'. Is there an active Database?", this);
             // Record progress before callbacks, so the same event cannot award twice.
             FlagTracker.Current.Complete(e.eventId, e.flagsToSet);
             // [Claude Code] Added: use up the required items when the event completes.

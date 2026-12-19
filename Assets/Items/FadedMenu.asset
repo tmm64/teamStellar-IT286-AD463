@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
-  m_Name: WoodChunk
+  m_Name: FadedMenu
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Discarded Wood Chunk
-  itemDescription: It looks like a piece of wood with the number 81 carved into it.
-  itemID: 600
-  itemSprite: {fileID: -6118709397900277130, guid: abe81a653c3c02044939880578ad3a90, type: 3}
+  itemName: Faded Menu
+  itemDescription: 'A faded menu found under a safe. Some text is faded and not very legible. But there''s a couple drinks that stayed visible. '
+  itemID: 28
+  itemSprite: {fileID: 7482667652216324306, guid: 66e4293ac75ca4efe9e41b375dddd094, type: 3}

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be07158054cdf36428fc6f430413d8e0, type: 3}
+  m_Name: HiddenRecord
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Hidden Vinyl Record
+  itemDescription: A record that was hidden in Harry's Safe. I wonder what's on here. What could he be hiding?
+  itemID: 30
+  itemSprite: {fileID: -6036146622879419313, guid: c6a286a08aeace54eb7833fc7e2de09f, type: 3}

@@ -1283,6 +1283,9 @@ MonoBehaviour:
   - {fileID: 1610407349457915021}
   - {fileID: 8877764616867881431}
   - {fileID: 7037881705984195290}
+  swapHudSuitcaseIcon: 1
+  hudSuitcaseIcon: {fileID: 0}
+  hudSuitcaseOpenSprite: {fileID: 0}
   slotsPerPage: 12
   previousPageButton: {fileID: 6754615025613089840}
   nextPageButton: {fileID: 8751569363610226694}
@@ -2608,15 +2611,15 @@ RectTransform:
   m_GameObject: {fileID: 9189612549003647099}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.6488713, y: 0.6540339, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2922896107876112855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3, y: 36.2}
-  m_SizeDelta: {x: 700, y: 150}
+  m_AnchoredPosition: {x: 9, y: -0.1000061}
+  m_SizeDelta: {x: 194, y: 390}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1115909424577300065
 CanvasRenderer:
@@ -2649,7 +2652,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ab1bde09744344e4c99351e8215ffa3f, type: 2}
-  m_sharedMaterial: {fileID: -824423947276713736, guid: ab1bde09744344e4c99351e8215ffa3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: e7e76b31f935b404e941390f747f52a0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2673,20 +2676,20 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
+  m_fontSize: 27
   m_fontSizeBase: 30
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 27
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 0.5
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 6
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -2712,7 +2715,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 180.28374, y: -20.418999, z: 178.0345, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

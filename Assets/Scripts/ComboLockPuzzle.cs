@@ -9,8 +9,9 @@
  *    and authenticated by me, Peter, and I understand everything that was generated in it.
  *
  * WHAT THIS SCRIPT DOES
- *  A padlock with turning number cylinders. The player switches between cylinders with A/D, turns them with W/S, and
- *  submits with F; when the digits match the code, the lock is solved, a flag is set and the Puzzle Solved event runs.
+ *  A padlock with turning number cylinders. The player switches between cylinders with Left/Right, turns them with
+ *  Up/Down, and submits with Interact; when the digits match the code, the lock is solved, a flag is set and the Puzzle
+ *  Solved event runs.
  *
  * FEATURES
  *  - Virtual camera close-up while solving; player controls are paused and restored afterwards.
@@ -18,11 +19,26 @@
  *  - Locked Cylinders: ticked cylinders can't be turned and are outlined in the Locked Highlight Color.  [Claude Code]
  *  - Ignores input on the frame the puzzle opens, so the press that opened it isn't read as a submit.  [Claude Code]
  *  - Warns in the editor if a locked cylinder makes the code impossible.  [Claude Code]
+ *  - All controls come from the player's Input Actions (PlayerControls), so it works on keyboard and gamepad.  [Claude Code]
  *
  * HOW TO ADD ONTO IT
  *  - The per-cylinder lists (Starting Digits, Locked Cylinders) follow the order of Cylinders and resize automatically.
  *  - To add another per-cylinder setting, add an array next to _LockedCylinders, resize it in OnValidate(), and read it
  *    through a safe getter like IsCylinderLocked().
+ *  - New controls: add the action to the Input Actions (keyboard + gamepad binding) and read it through PlayerControls,
+ *    never by checking keyboard keys directly.
+ *
+ * HOW THE CONTROLS WORK (where the player's input is read)  [Claude Code]
+ *  Unlike the clock and the safe, this puzzle reads ALL of its controls itself, because StartPuzzle() switches off
+ *  PlayerInteractor (and movement) while the lock is open. The actions are found once in Start() through PlayerControls:
+ *     Keyboard              Gamepad              Action            What it does here
+ *     W/S or Up/Down        left stick up/down   Player/Move (y)   turn the selected cylinder one digit (one per push)
+ *     A/D or Left/Right     left stick left/right Player/Move (x)  select the previous / next cylinder
+ *     Mouse wheel           -                    UI/ScrollWheel    select the previous / next cylinder (extra)
+ *     F                     Y / north            Player/Interact   submit the code, or continue a message
+ *     Esc                   B / east             UI/Cancel         leave the puzzle
+ *  Update() checks them in that order of priority: continue a message -> submit -> leave -> turn/select
+ *  (HandleCylinderRotation()). The frame the puzzle opened on is skipped, so the press that opened it isn't a submit.
  * ====================================================================================================
  */
 
@@ -80,13 +96,17 @@ public class ComboLockPuzzle : MonoBehaviour
     private PlayerInteractor _PlayerInteractor;
     private Inventory _Inventory;
     private bool _Solved = false;
-    private InputAction _interactInput;
-    private InputAction _moveInput;
+    // [Claude Code] Changed: the player's controls, all from the project's Input Actions (see HOW THE CONTROLS WORK at the top).
+    private InputAction _interactInput; // Player/Interact: F, gamepad Y / north
+    private InputAction _moveInput;     // Player/Move: W A S D / arrows, gamepad left stick
+    private InputAction _backInput;     // UI/Cancel: Esc, gamepad B / east
+    private InputAction _scrollInput;   // UI/ScrollWheel: mouse wheel
+    // Turn Move into single steps: one cylinder turn / one cylinder switch per push (no hold-to-repeat).
+    private readonly PlayerControls.DirectionSteps _UpDownSteps = new PlayerControls.DirectionSteps();
+    private readonly PlayerControls.DirectionSteps _LeftRightSteps = new PlayerControls.DirectionSteps();
     
     private Vector3 _LastMousePos;
     private bool _WasRotatingLastFrame = false;
-    private bool _WKeyWasPressedLastFrame = false;
-    private bool _SKeyWasPressedLastFrame = false;
     
     // Track rotation amount per cylinder (in degrees) to avoid euler angle ambiguity
     private float[] _CylinderRotations; // tracks cumulative rotation for each cylinder
@@ -137,9 +157,11 @@ public class ComboLockPuzzle : MonoBehaviour
         if (_DialogueUI == null)
             _DialogueUI = _PlayerTransform.GetComponentInChildren<DialogueUI>();
         
-        // Cache input actions
-        _interactInput = InputSystem.actions.FindAction("Interact");
-        _moveInput = InputSystem.actions.FindAction("Move");
+        // INPUT SETUP: find the player's actions once (keyboard and gamepad bindings come with them).
+        _interactInput = PlayerControls.Find(PlayerControls.InteractName);
+        _moveInput = PlayerControls.Find(PlayerControls.MoveName);
+        _backInput = PlayerControls.Find(PlayerControls.BackName);
+        _scrollInput = PlayerControls.Find(PlayerControls.ScrollName);
         
         if (_MainCamera == null)
             _MainCamera = Camera.main;
@@ -154,6 +176,8 @@ public class ComboLockPuzzle : MonoBehaviour
     // until the next frame, or it would be read as a submit and show the wrong-code message right away.
     private int _StartedFrame = -1;
 
+    // INPUT: runs every frame, but only does anything while the puzzle is open.
+    // [Claude Code] Changed: reads the Input Actions (keyboard or gamepad) instead of the F/Esc/W/S/A/D keys directly.
     void Update()
     {
         if (!_IsPuzzleActive)
@@ -162,23 +186,27 @@ public class ComboLockPuzzle : MonoBehaviour
         if (Time.frameCount == _StartedFrame)
             return;
 
-        // PlayerInteractor is disabled during the puzzle, so F must also close dialogue here
+        // WasPressedThisFrame() is true only on the one frame the button goes down.
+        bool interactPressed = _interactInput != null && _interactInput.WasPressedThisFrame();
+
+        // INTERACT while a message is showing (e.g. "That's not the code"): continue it. PlayerInteractor normally does
+        // this, but it is switched off during the puzzle, so this script has to.
         if (_DialogueUI != null && _DialogueUI.IsOpen)
         {
-            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+            if (interactPressed)
                 _DialogueUI.Advance();
             return;
         }
 
-        // Check for submit code input (F key) - but only if not already processing a submit
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame && !_IsSubmitInProgress)
+        // INTERACT (F / Y): submit the code, unless a submit is already being processed.
+        if (interactPressed && !_IsSubmitInProgress)
         {
             SubmitCode();
             return;
         }
 
-        // Check for exit input
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        // BACK (Esc / B): leave the puzzle.
+        if (_backInput != null && _backInput.WasPressedThisFrame())
         {
             ExitPuzzle();
             return;
@@ -187,51 +215,31 @@ public class ComboLockPuzzle : MonoBehaviour
         HandleCylinderRotation();
     }
 
+    // UP/DOWN turns the selected cylinder, LEFT/RIGHT (or the mouse wheel) selects another cylinder.
+    // [Claude Code] Changed: reads the Move action (keyboard or gamepad) instead of the W/S/A/D/arrow keys.
     private void HandleCylinderRotation()
     {
-        Keyboard keyboard = Keyboard.current;
-        Mouse mouse = Mouse.current;
-        
-        if (keyboard == null)
-            return;
+        // Move gives the direction being pushed right now: x = left(-1)/right(+1), y = down(-1)/up(+1).
+        Vector2 move = _moveInput != null ? _moveInput.ReadValue<Vector2>() : Vector2.zero;
 
-        // Handle rotation with WASD keys - ONE STEP PER KEY PRESS
-        // W/Up = rotate up (to next digit), S/Down = rotate down (to previous digit)
-        bool wPressed = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
-        bool sPressed = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
-        
-        // Detect key press (transition from not pressed to pressed). Locked cylinders ignore W/S.
-        // [Claude Code] Changed: locked cylinders ignore W/S.
-        bool locked = IsCylinderLocked(_ActiveCylinderIndex);
-        if (wPressed && !_WKeyWasPressedLastFrame && !locked)
+        // UP/DOWN (W/S / stick): DirectionSteps returns +1 or -1 only on the frame a push starts, so holding the stick or
+        // key turns the cylinder once, not every frame. Locked cylinders ignore it.
+        int turn = _UpDownSteps.Step(move.y);
+        if (turn != 0 && !IsCylinderLocked(_ActiveCylinderIndex))
         {
-            RotateCylinder(_ActiveCylinderIndex, 36f); // One digit forward
-            Debug.Log($"[ComboLock] Cylinder {_ActiveCylinderIndex} rotated forward (W pressed)");
+            RotateCylinder(_ActiveCylinderIndex, turn * 36f); // 36 degrees = one digit (360 / 10 digits)
+            Debug.Log($"[ComboLock] Cylinder {_ActiveCylinderIndex} rotated {(turn > 0 ? "forward" : "backward")}");
         }
-        
-        if (sPressed && !_SKeyWasPressedLastFrame && !locked)
-        {
-            RotateCylinder(_ActiveCylinderIndex, -36f); // One digit backward
-            Debug.Log($"[ComboLock] Cylinder {_ActiveCylinderIndex} rotated backward (S pressed)");
-        }
-        
-        // Update last frame state for next frame's press detection
-        _WKeyWasPressedLastFrame = wPressed;
-        _SKeyWasPressedLastFrame = sPressed;
 
-        // Switch cylinders with left/right arrow keys or mouse wheel
-        if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame)
-            SelectNextCylinder();
-        if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)
-            SelectPreviousCylinder();
+        // LEFT/RIGHT (A/D / stick): select the previous or next cylinder, once per push.
+        int select = _LeftRightSteps.Step(move.x);
+        if (select > 0) SelectNextCylinder();
+        else if (select < 0) SelectPreviousCylinder();
 
-        if (mouse != null)
-        {
-            if (mouse.scroll.ReadValue().y > 0)
-                SelectNextCylinder();
-            else if (mouse.scroll.ReadValue().y < 0)
-                SelectPreviousCylinder();
-        }
+        // MOUSE WHEEL (UI/ScrollWheel action): an extra way to select cylinders on keyboard and mouse.
+        float scroll = _scrollInput != null ? _scrollInput.ReadValue<Vector2>().y : 0f;
+        if (scroll > 0f) SelectNextCylinder();
+        else if (scroll < 0f) SelectPreviousCylinder();
     }
 
     private void RotateCylinder(int cylinderIndex, float rotationAmount)
@@ -407,8 +415,21 @@ public class ComboLockPuzzle : MonoBehaviour
         return Mathf.Clamp(_StartingDigits[cylinderIndex], 0, 9);
     }
 
+    // ====================================================================================================
+    // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
+    // What #if UNITY_EDITOR means: everything between it and #endif only exists while working in the Unity Editor.
+    // When the game is built, Unity leaves this code out completely, as if it was never written. That's needed because
+    // editor-only tools (UnityEditor.*, Scene-view drawing, Inspector checks) don't exist in a built game and would
+    // otherwise stop the build from compiling. None of it affects gameplay.
+    //
+    // WHAT IT DOES: OnValidate() is called by Unity every time a value on this component is changed in the Inspector (and when the
+    //   scene loads in the editor). It keeps Starting Digits and Locked Cylinders the same length as the Cylinders list,
+    //   and checks that no cylinder is locked on a digit the Puzzle Code doesn't use, which would make the lock unsolvable.
+    // WHAT IT LOOKS LIKE: Mostly invisible: when you add or remove a cylinder, the Starting Digits and Locked Cylinders lists grow or
+    //   shrink to match by themselves. If a locked cylinder makes the code impossible, a yellow warning appears in the
+    //   Console, e.g. "[ComboLock] Cylinder 1 is locked on 3 but the code needs 7 there, so 'Lock' can never be solved."
+    // ====================================================================================================
 #if UNITY_EDITOR
-    // Keep the per-cylinder lists the same length as Cylinders, and warn if a locked cylinder makes the code unreachable.
     private void OnValidate()
     {
         int count = _Cylinders != null ? _Cylinders.Count : 0;
@@ -437,6 +458,9 @@ public class ComboLockPuzzle : MonoBehaviour
         _IsSubmitInProgress = false; // Reset flag for new attempt
         // [Claude Code] Added: remember the opening frame and highlight the first cylinder right away.
         _StartedFrame = Time.frameCount;
+        // A direction already held when the puzzle opens (e.g. still walking) is ignored until it's let go.
+        _UpDownSteps.Reset();
+        _LeftRightSteps.Reset();
 
         // Show the outline on the selected cylinder right away (red if it is locked)
         HighlightActiveCylinder();
