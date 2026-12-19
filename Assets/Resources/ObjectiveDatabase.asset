@@ -16,72 +16,218 @@ MonoBehaviour:
   - objectiveId: tutorial
     leadText: Inspect Lobby
     requiredFlags: []
-    completionFlag: tutorial-completed
+    completionFlag: objective1-complete
     finishFlag: tutorial-complete
+    hint: Look around the hotel lobby and find a way upstairs.
     tasks:
     - taskId: getting-situated
       text: Understand Your Situation
       unlockFlag: walkin-here
       completeFlag: talk-with-salvatore
+      hint: Talk to Salvatore in the lobby.
     - taskId: check-reception
-      text: 'Check Reception For Hotel Key '
+      text: Check Reception For Hotel Key
       unlockFlag: talk-with-salvatore
       completeFlag: reception-checked
+      hint: Head over to the reception desk.
     - taskId: read-note-in-reception
       text: Check Reception Area For Clues
       unlockFlag: reception-checked
       completeFlag: reception-note
+      hint: Look for a note around the reception desk.
+    - taskId: read-reception-notes
+      text: Read the Other Reception Notes
+      unlockFlag: reception-note
+      completeFlag: all-notes-read
+      hint: More notes are scattered around reception. The luggage in the lobby holds clues too.
+    - taskId: open-reception-lockbox
+      text: Open the Reception Lockbox
+      unlockFlag: unique-scent
+      completeFlag: final-lock-unlocked
+      hint: Use the clues you've found around reception to work out the lockbox's code.
     - taskId: unlock-hidden-box
       text: Find Hotel Maint. Key
-      unlockFlag: reception-note
+      unlockFlag: final-lock-unlocked
       completeFlag: tutorial-complete
-  - objectiveId: second-objective
+      hint: Check inside the lockbox.
+    restartScene: testingColliders
+    restartPosition: {x: -11.946, y: 0.062, z: -2.908}
+    restartYaw: 0
+  - objectiveId: objective2
     leadText: Investigate The Locked Room
     requiredFlags:
-    - tutorial-completed
+    - objective1-complete
     completionFlag: objective2-complete
     finishFlag: unlocked-gramophone
+    hint: Find out what happened in Room 145, in the Present and the Past.
     tasks:
     - taskId: unlock-room-145
       text: Unlock Room 145
       unlockFlag: 
       completeFlag: room145-unlocked
+      hint: Head upstairs and find the door to Room 145.
     - taskId: check-out-room
       text: Investigate Room 145
       unlockFlag: room145-unlocked
       completeFlag: room145-investigated
+      hint: Inspect the gramophone, the clock and the cigar box.
+    - taskId: travel-to-past
+      text: Travel to the Past
+      unlockFlag: chronolocket-active
+      completeFlag: past-traveled
+      hint: Use the Chronolocket to travel back in time.
     - taskId: unlock-gramophone
       text: Unlock Gramophone
       unlockFlag: gramophone-interacted
       completeFlag: unlocked-gramophone
+      hint: Solve the padlock on the gramophone, then check its compartment.
     - taskId: fix-clock
       text: Fix Alarm Clock
       unlockFlag: clock-interacted
       completeFlag: clock-compartment-open
+      hint: Fix the clock and set the right time, or set the alarm on the clock in the Past and check it in the Present.
     - taskId: investigate-cigar-box
       text: Investigate Cigar Box
       unlockFlag: cigar-box-interacted
       completeFlag: cigar-box-complete
+      hint: The cigar box has two locks. Open both, then check the hidden compartment.
     - taskId: find-records
       text: Find All 5 Records
       unlockFlag: gramophone-interacted
       completeFlag: all-records-received
+      hint: Records are hidden around the hotel in the Present and the Past. Some people might be able to help with finding them.
     - taskId: play-hidden-messages
       text: Play All Hidden Messages
       unlockFlag: gramophone-interacted
       completeFlag: all-hidden-messages
+      hint: Play every record on the gramophone. If it runs down, Eleanor can give you a winding key.
+    restartScene: testingColliders
+    restartPosition: {x: -30.157, y: 5.752, z: 5.475}
+    restartYaw: 0
   - objectiveId: objective3
     leadText: Investigate Ballroom
     requiredFlags:
-    - third-objective
-    completionFlag: beta-complete
-    finishFlag: 
+    - objective2-complete
+    completionFlag: objective3-complete
+    finishFlag: objective3-complete
+    hint: Find out what the ballroom bartenders know, and get into the safe.
     tasks:
     - taskId: enter-ballroom
-      text: Enter the Ballroom
+      text: Enter the Ballroom in the Past
       unlockFlag: 
-      completeFlag: entered-warp
-    - taskId: meet-jekyll-and-hyde
+      completeFlag: ballroom-empty
+      hint: Travel to the Past and inspect the ballroom doors.
+    - taskId: talk-to-harry
+      text: Talk to Harry the Bartender
+      unlockFlag: ballroom-empty
+      completeFlag: met-harry
+      hint: Harry is behind the bar in the Past ballroom.
+    - taskId: talk-to-jekyll-and-hyde
       text: Talk to Jekyll and Hyde
-      unlockFlag: entered-warp
-      completeFlag: bartenders-introduced
+      unlockFlag: ballroom-empty
+      completeFlag: jekyll-hyde
+      hint: The other bartenders in the Past ballroom.
+    - taskId: order-drinks
+      text: Order the Right Drinks in the Right Order
+      unlockFlag: met-harry
+      completeFlag: objective3-part2
+      hint: Inspect the liquor bottles in the Present and the Past to unlock drinks on Harry's menu, then work out the order.
+    - taskId: ask-about-code
+      text: Ask Harry About the Code
+      unlockFlag: objective3-part2
+      completeFlag: code-ready
+      hint: Talk to Harry again, ask him all three questions about the code, then tell him you've figured it out.
+    - taskId: find-old-menu
+      text: Show Jekyll and Hyde the Old Menu
+      unlockFlag: objective3-part2
+      completeFlag: discovered-menu
+      hint: The menu might be in a spot where you couldn't explore before, then bring it up with Jekyll and Hyde.
+    - taskId: uncover-secret-drink
+      text: Uncover the Secret Drink
+      unlockFlag: discovered-menu
+      completeFlag: secret-drink-uncovered
+      hint: Ask Jekyll and Hyde if there's a hidden drink.
+    - taskId: order-secret-drink
+      text: Order the Secret Drink
+      unlockFlag: secret-drink-uncovered
+      completeFlag: objective3-part3
+      hint: Order the hidden drink from Harry.
+    - taskId: open-safe
+      text: Open the Safe in the Present
+      unlockFlag: objective3-part3
+      completeFlag: safe-opened
+      hint: Use what the bartenders told you to work out the safe's code.
+    - taskId: collect-safe-contents
+      text: Take What's Inside the Safe
+      unlockFlag: safe-opened
+      completeFlag: objective3-complete
+      hint: Take what's inside the safe in the Present.
+    restartScene: testingCollidersPastUpdated
+    restartPosition: {x: -21.204, y: 5.294, z: 13.13}
+    restartYaw: 270
+  - objectiveId: objective4
+    leadText: Investigate Ballroom
+    requiredFlags:
+    - objective3-complete
+    completionFlag: game-complete
+    finishFlag: Uncovered-what-happened
+    hint: Piece together what happened to Rosie.
+    tasks:
+    - taskId: talk-to-salvatore
+      text: Talk to Salvatore
+      unlockFlag: reprise-salvatore
+      completeFlag: discuss-with-sal
+      hint: Salvatore is back in the Present.
+    - taskId: discuss-clues
+      text: Go Over the Clues with Salvatore
+      unlockFlag: discuss-with-sal
+      completeFlag: finish-sal-objective4
+      hint: Tell him the details so far, how you ended up in the ballroom, and what you found.
+    - taskId: inspect-gramophone
+      text: Check on the Gramophone
+      unlockFlag: finish-sal-objective4
+      completeFlag: fix-gramophone
+      hint: Go back to the gramophone in Room 145.
+    - taskId: find-gramophone-arm
+      text: Find the Gramophone's Missing Arm
+      unlockFlag: fix-gramophone
+      completeFlag: arm-retrieved
+      hint: The arm might be in a spot that may have been unavailable before.
+    - taskId: repair-gramophone
+      text: Repair the Gramophone
+      unlockFlag: arm-retrieved
+      completeFlag: gramophone-fixed
+      hint: Bring the arm back to the gramophone.
+    - taskId: play-new-record
+      text: Hear All of the New Record's Messages
+      unlockFlag: gramophone-fixed
+      completeFlag: traitors-fled
+      hint: Play the new record and listen to all the messages.
+    - taskId: open-past-safe
+      text: Open the Safe in the Past
+      unlockFlag: traitors-fled
+      completeFlag: past-safe-opened
+      hint: With Evelyn and Harry gone, try the safe in the Past.
+    - taskId: collect-past-safe
+      text: Take What's Inside the Safe
+      unlockFlag: past-safe-opened
+      completeFlag: Items-collected
+      hint: Take what's inside the safe in the Past.
+    - taskId: enter-speakeasy
+      text: Get Into the Speakeasy
+      unlockFlag: Items-collected
+      completeFlag: opened-speakeasy-door
+      hint: What you found in the safe gets you through the speakeasy's door.
+    - taskId: find-rosie
+      text: Find Rosie
+      unlockFlag: opened-speakeasy-door
+      completeFlag: found-rosie
+      hint: Search the speakeasy.
+    - taskId: tell-salvatore
+      text: Tell Salvatore What You Found
+      unlockFlag: found-rosie
+      completeFlag: Uncovered-what-happened
+      hint: Go back to Salvatore and tell him what you found.
+    restartScene: testingColliders
+    restartPosition: {x: -52.529, y: 1.293, z: -6.98}
+    restartYaw: 0

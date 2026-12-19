@@ -15,7 +15,8 @@
  *
  * FEATURES
  *  - Aims from the camera centre; picks the nearest solid collider, but also accepts a SwingDoor's trigger panel.  [Claude Code]
- *  - Prompt shows dialogue controls: Continue, choosing (W/S + Select), or a live puzzle's own hint.  [Claude Code]
+ *  - Prompt shows dialogue controls: Continue, choosing (Up/Down + Select), or a live puzzle's own hint.  [Claude Code]
+ *  - Prompt button names match the device in use (e.g. "F" on keyboard, "Y" on a gamepad), from PlayerControls.  [Claude Code]
  *  - Ignores the press that just closed a dialogue so it can't start a new interaction.  [Claude Code]
  *  - Stairs show a locked prompt and lines while their flags aren't set.  [Claude Code]
  *
@@ -23,6 +24,16 @@
  *  - For new interactable objects, add a StoryInteractable (and an IInteractionMenu component for custom behaviour)
  *    instead of adding new cases here.
  *  - To aim at another kind of trigger collider, add an exception in RaycastInteractable().
+ *
+ * HOW THE CONTROLS WORK: THIS IS WHERE THE INTERACT BUTTON (F / gamepad Y) IS READ FOR THE WHOLE GAME  [Claude Code]
+ *  1. Awake(): interact = PlayerControls.Find("Player/Interact") gets the Interact action from the project's Input
+ *     Actions (Assets/InputSystem_Actions.inputactions), where it's bound to F and to the gamepad's north button.
+ *  2. Update(), every frame: interact.WasPressedThisFrame() is true on the one frame the button goes down.
+ *       - Dialogue box open  -> dialogue.Advance(). This is how F/Y continues lines AND confirms the clock, the safe,
+ *                               the Gramophone menu and NPC choice menus: none of those scripts read Interact themselves.
+ *       - Aiming at stairs   -> stairs.Use() (or their locked lines).
+ *       - Aiming at an object-> target.Interact(dialogue) on its StoryInteractable, which opens doors, puzzles, menus...
+ *  The puzzles only read their own extra controls (Up/Down, Left/Right, Back), also from the Input Actions.
  * ====================================================================================================
  */
 
@@ -45,7 +56,10 @@ using UnityEngine.InputSystem;
         [Tooltip("Include walls as well as interactables, so you cannot interact through walls.")]
         public LayerMask raycastLayers = ~0;
        // public string keyboardBinding = "<Keyboard>/f";
-        public string controlLabel = "F / gamepad north";
+        // [Claude Code] Changed: the button name in prompts comes from the Interact binding of the device in use
+        // ("F" on keyboard, "Y" / "Triangle" on a gamepad) instead of a fixed "F / gamepad north" text.
+        private static string controlLabel => PlayerControls.InteractLabel;
+        // The Interact action (F / gamepad north). The ONE place in the game where Interact is read.
         private InputAction interact;
         private CharacterController body;
 
@@ -54,7 +68,8 @@ using UnityEngine.InputSystem;
             if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
             body = GetComponentInParent<CharacterController>();
             //interact = new InputAction("Mystery Interact", InputActionType.Button, keyboardBinding);
-            interact = InputSystem.actions.FindAction("Interact");
+            // INPUT SETUP: get the Interact action from the project's Input Actions (keyboard F and gamepad north).
+            interact = PlayerControls.Find(PlayerControls.InteractName);
         }
 
       //  private void OnEnable() { interact?.Enable(); }
@@ -68,17 +83,21 @@ using UnityEngine.InputSystem;
             if (dialogue.IsOpen)
             {
                 // [Claude Code] Added: the prompt shows the controls for choice menus and live puzzle boxes.
-                if (dialogue.IsChoosing) SetPrompt("W/S — Choose, " + controlLabel + " — Select");
+                if (dialogue.IsChoosing) SetPrompt(PlayerControls.UpDownLabel + " — Choose, " + controlLabel + " — Select");
                 else if (dialogue.IsLive && !string.IsNullOrEmpty(dialogue.LiveHint)) SetPrompt(dialogue.LiveHint);
                 else SetPrompt(controlLabel + " — Continue");
-                if (interact.WasPressedThisFrame()) dialogue.Advance();
+                // INTERACT WHILE THE BOX IS OPEN: next line, or confirm the menu choice / puzzle answer (see DialogueUI.Advance).
+                if (interact != null && interact.WasPressedThisFrame()) dialogue.Advance();
                 return; // The final advance never interacts with another object in this frame.
             }
             // [Claude Code] Added.
             // Briefly ignore Interact after a dialogue closes, so the closing press cannot start another interaction.
-            bool pressed = interact.WasPressedThisFrame() && !dialogue.RecentlyClosed;
-            if (inventory != null && inventory.inventoryMenu != null &&
-                inventory.inventoryMenu.activeInHierarchy)
+            // INTERACT WHILE WALKING AROUND: used below for stairs and StoryInteractables.
+            bool pressed = interact != null && interact.WasPressedThisFrame() && !dialogue.RecentlyClosed;
+            // [Claude Code] Changed: checks menuOpened (the whole inventory, including its Inspect view) instead of only the
+            // grid, because Interact (F / Y) is also the inventory's Inspect button and must never reach the world behind it.
+            if (inventory == null) inventory = FindAnyObjectByType<Inventory>(); // [Claude Code] in case it isn't assigned
+            if (inventory != null && inventory.menuOpened)
             { SetPrompt(""); return; }
 
             StoryInteractable target = null;

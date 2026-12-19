@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemName: Ballroom Calling Card
   itemDescription: 'It looks to be a calling card dated from that fateful day. The insignia on the bottom says S.T. but there''s a Rabbit''s Paw on it.  '
-  itemID: 800
-  itemSprite: {fileID: 0}
+  itemID: 23
+  itemSprite: {fileID: 7482667652216324306, guid: c107970456e1f4a7f8db4d28b83c2c0a, type: 3}

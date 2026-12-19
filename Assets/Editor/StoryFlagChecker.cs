@@ -67,7 +67,7 @@ public class StoryFlagChecker : EditorWindow
         { "solvedFlag", Use.Sets },            // ClockPuzzle
         { "_SolvedFlagName", Use.Sets },       // ComboLockPuzzle, SafeLockPuzzle
         { "unwoundFlag", Use.Sets },           // Gramophone
-        { "completionFlag", Use.Sets },        // ObjectiveDatabase (set by the HUD's ObjectiveTaskBoard)
+        { "completionFlag", Use.Sets },        // ObjectiveDatabase (set automatically when the objective completes)
         { "requiredFlags", Use.Needs },
         { "menuRequiredFlags", Use.Needs },    // Gramophone, DialogueChoices
         { "unlockedFlags", Use.Needs },        // SwingDoor
@@ -76,6 +76,10 @@ public class StoryFlagChecker : EditorWindow
         { "completeFlag", Use.Needs },         // ObjectiveDatabase task
         { "finishFlag", Use.Needs },           // ObjectiveDatabase
         { "hiddenWhenFlags", Use.HiddenWhen },
+        { "menuHiddenWhenFlags", Use.HiddenWhen }, // DialogueChoices
+        { "hiddenWhenAllFlags", Use.HiddenWhen },  // DialogueChoices options and responses
+        { "menuHiddenWhenAllFlags", Use.HiddenWhen }, // DialogueChoices (whole menu)
+        { "flagsToClear", Use.Needs },         // DialogueChoices (counted as "needs" so a misspelt flag shows up as never set)
         { "eventId", Use.EventId },
         { "hideWhenEventComplete", Use.NeedsEvent }, // FlagGate
     };

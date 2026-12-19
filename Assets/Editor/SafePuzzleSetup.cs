@@ -13,16 +13,18 @@
  *  be opened) or Past (stays locked).
  *
  * FEATURES
- *  - Adds StoryInteractable + SafeLockPuzzle to the safe and assigns the door (polySurface44).
+ *  - Adds StoryInteractable + SafeLockPuzzle to the safe and assigns the door (the part named "safe door").
  *  - Adds a BoxCollider to the door so the player can aim at the safe (it swings out of the way when opened).
  *  - Present: creates 'Safe Contents' in the empty space inside the safe body (pCube7), set up like the Reception Notes
  *    (BoxCollider, StoryInteractable that hides once picked up, particleShine). It's hidden until the safe opens.
  *  - Past: unticks Can Be Opened Here so the safe only says it's locked.
  *  - Repairs an earlier setup that wrongly treated pCube7 (the body) as the item.
+ *  - Repairs an earlier setup that used the wrong door part (polySurface44): the door swing and the aim BoxCollider
+ *    are moved to "safe door", and the BoxCollider this tool had added to polySurface44 is removed.  [Claude Code]
  *  - Keeps anything that already exists, so it's safe to run again. Everything is one undo step.
  *
  * HOW TO ADD ONTO IT
- *  - If the model is renamed, change DoorName / BodyName at the top.
+ *  - If the model is renamed, change DoorName / BodyName at the top (names are matched ignoring upper/lower case).
  *  - To set up more on the contents (e.g. a default item), add it in SetUpContents() where the StoryInteractable is created.
  *  - To change the default dialogue, edit the lines in SetUp() (safe) and SetUpContents() (contents), or just edit them in the Inspector afterwards.
  * ====================================================================================================
@@ -36,7 +38,7 @@ using UnityEngine;
 
 /**
  * Tools → Story → Set Up Safe Puzzle: select the safe (e.g. "NewSafe 1", or anything inside it) and run.
- *  - Adds SafeLockPuzzle + StoryInteractable to the safe, with the door (polySurface44) assigned.
+ *  - Adds SafeLockPuzzle + StoryInteractable to the safe, with the door ("safe door") assigned.
  *  - Adds a BoxCollider to the door so the player can aim at the safe (it swings away when opened).
  *  - Present: creates "Safe Contents" in the empty space inside the safe body (pCube7, which stays visible), set up
  *    like the Reception Notes (BoxCollider, StoryInteractable that hides after pickup, particleShine). It's hidden
@@ -48,7 +50,8 @@ using UnityEngine;
 public static class SafePuzzleSetup
 {
     // Names of the model parts this tool looks for inside the safe, and the particle prefab it adds.
-    private const string DoorName = "polySurface44";
+    private const string DoorName = "safe door";          // the part that swings open (renamed by Peter in the model)
+    private const string WrongDoorName = "polySurface44"; // the part an earlier version of this tool used by mistake
     private const string BodyName = "pCube7";
     private const string ContentsName = "Safe Contents";
     private const string ContentsEventId = "safe-contents";
@@ -99,6 +102,11 @@ public static class SafePuzzleSetup
         SafeLockPuzzle puzzle = safe.GetComponent<SafeLockPuzzle>();
         if (puzzle == null) puzzle = Undo.AddComponent<SafeLockPuzzle>(safe);
 
+        // WRONG DOOR REPAIR: an earlier setup pointed Door at another part (polySurface44). Take its aim collider off.
+        Transform oldDoor = puzzle.door != null && puzzle.door != door ? puzzle.door
+            : FindChild(safe.transform, WrongDoorName);
+        if (oldDoor != null && oldDoor != door) RemoveAddedCollider(oldDoor, report);
+
         Undo.RecordObject(puzzle, "Set Up Safe Puzzle");
         puzzle.door = door;
         puzzle.canBeOpenedHere = !past;
@@ -126,10 +134,16 @@ public static class SafePuzzleSetup
         }
         else report.Add($"Kept the existing StoryInteractable on \"{safe.name}\" (event \"{story.eventId}\").");
 
-        // Aim target: a BoxCollider on the door (auto-sized to the door mesh).
+        // Aim target: a BoxCollider on the door. Unity sizes it to the door's own mesh; if the door is a group with the
+        // mesh on its children instead, it's sized to fit around them.
         if (door.GetComponent<Collider>() == null)
         {
-            Undo.AddComponent<BoxCollider>(door.gameObject);
+            BoxCollider box = Undo.AddComponent<BoxCollider>(door.gameObject);
+            if (door.GetComponent<MeshFilter>() == null && TryLocalBounds(door, out Bounds local))
+            {
+                box.center = local.center;
+                box.size = local.size;
+            }
             report.Add($"Added a BoxCollider to \"{door.name}\" so the safe can be aimed at.");
         }
 
@@ -252,11 +266,24 @@ public static class SafePuzzleSetup
         report.Add($"Took the pickup, BoxCollider and particles back off \"{body.name}\" (from the earlier setup).");
     }
 
-    // Helper: finds a child at any depth by exact name, including inactive children.
+    // REPAIR: removes the BoxCollider this tool added to the wrong door part. Only a collider added in the scene is
+    // removed (a collider that came with the model itself is left alone).
+    private static void RemoveAddedCollider(Transform oldDoor, List<string> report)
+    {
+        BoxCollider box = oldDoor.GetComponent<BoxCollider>();
+        if (box == null) return;
+        bool addedInScene = !PrefabUtility.IsPartOfPrefabInstance(box) || PrefabUtility.IsAddedComponentOverride(box);
+        if (!addedInScene) return;
+        Undo.DestroyObjectImmediate(box);
+        report.Add($"Removed the BoxCollider from \"{oldDoor.name}\" (the wrong door part from the earlier setup). " +
+                   $"If it was left rotated by Preview Door, set its rotation back in the Inspector.");
+    }
+
+    // Helper: finds a child at any depth by name (ignoring upper/lower case and spaces at the ends), including inactive children.
     private static Transform FindChild(Transform root, string name)
     {
         foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-            if (t.name == name) return t;
+            if (string.Equals(t.name.Trim(), name, System.StringComparison.OrdinalIgnoreCase)) return t;
         return null;
     }
 

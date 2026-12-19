@@ -159,6 +159,23 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { states.Clear(); }
 
+    // [Claude Code] Added: used by SaveSystem. Every gramophone's plays left and speed, by Gramophone ID, as
+    // (plays, speedIndex), and a way to put saved ones back (New Game passes null to reset them all).
+    public static Dictionary<string, Vector2Int> ExportStates()
+    {
+        Dictionary<string, Vector2Int> result = new Dictionary<string, Vector2Int>();
+        foreach (KeyValuePair<string, State> pair in states) result[pair.Key] = new Vector2Int(pair.Value.plays, pair.Value.speedIndex);
+        return result;
+    }
+
+    public static void ImportStates(Dictionary<string, Vector2Int> saved)
+    {
+        states.Clear();
+        if (saved == null) return;
+        foreach (KeyValuePair<string, Vector2Int> pair in saved)
+            states[pair.Key] = new State { plays = pair.Value.x, speedIndex = pair.Value.y };
+    }
+
     private State Current
     {
         get
@@ -395,8 +412,21 @@ public class Gramophone : MonoBehaviour, IInteractionMenu
 
     private static string SpeedLabel(float rpm) => $"{rpm:0.#} RPM";
 
+    // ====================================================================================================
+    // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
+    // What #if UNITY_EDITOR means: everything between it and #endif only exists while working in the Unity Editor.
+    // When the game is built, Unity leaves this code out completely, as if it was never written. That's needed because
+    // editor-only tools (UnityEditor.*, Scene-view drawing, Inspector checks) don't exist in a built game and would
+    // otherwise stop the build from compiling. None of it affects gameplay.
+    //
+    // WHAT IT DOES: OnValidate() is called by Unity every time a value on this component is changed in the Inspector. It checks every
+    //   record's hidden messages against the gramophone's Speeds: a message set to an RPM that isn't one of the Speeds
+    //   could never be heard, because the player can only pick from the Speeds.
+    // WHAT IT LOOKS LIKE: Invisible unless there's a mistake. Then a yellow warning appears in the Console, e.g.
+    //   "Gramophone: 'Blue Record' has a message at 50 RPM, which is not one of the Speeds, so it can never play."
+    //   Fix it by changing the message's RPM or adding that speed.
+    // ====================================================================================================
 #if UNITY_EDITOR
-    // Editor only: warns about messages whose RPM doesn't match any speed (they could never be heard).
     private void OnValidate()
     {
         if (records == null || speeds == null) return;

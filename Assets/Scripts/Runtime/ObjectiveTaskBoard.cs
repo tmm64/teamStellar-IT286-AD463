@@ -65,6 +65,9 @@ public class ObjectiveTaskBoard : MonoBehaviour
     public string toggleActionName = "ToggleTasks";
 
     private FlagTracker tracker;
+    // [Claude Code] Added: the inventory, found when needed. ToggleTasks (RB) also turns inventory pages, so the task list
+    // ignores it while the inventory is open.
+    private Inventory inventory;
     private InputAction toggleAction;
     private bool showAll;
     private bool built;
@@ -115,7 +118,9 @@ public class ObjectiveTaskBoard : MonoBehaviour
 
     private void Update()
     {
-        if (toggleAction != null && toggleAction.WasPressedThisFrame())
+        if (inventory == null) inventory = FindAnyObjectByType<Inventory>();
+        bool inventoryOpen = inventory != null && inventory.menuOpened;
+        if (toggleAction != null && toggleAction.WasPressedThisFrame() && !inventoryOpen)
         {
             showAll = !showAll;
             Refresh();
@@ -159,14 +164,14 @@ public class ObjectiveTaskBoard : MonoBehaviour
         return null;
     }
 
-    private static string CompletionId(Objective objective) => "objective:" + objective.objectiveId;
+    private static string CompletionId(Objective objective) => objective.CompletionId;
 
     // Complete when the objective's finishFlag is set, or when at least one task is unlocked and every unlocked task
     // has its completeFlag set.
     private bool IsObjectiveDone(Objective objective)
     {
         // [Claude Code] Added: Finish Flag completes the objective even if some tasks were skipped.
-        if (!string.IsNullOrWhiteSpace(objective.finishFlag) && tracker.HasFlag(objective.finishFlag)) return true;
+        if (objective.FinishFlagSet(tracker)) return true;
         int unlocked = 0;
         foreach (ObjectiveTask task in objective.tasks ?? Array.Empty<ObjectiveTask>())
         {
@@ -197,7 +202,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
                 if (!built || builtObjectiveId != activeId) Rebuild(active);
 
                 if (active == null || !IsObjectiveDone(active)) break;
-                tracker.Complete(CompletionId(active), new[] { active.completionFlag });
+                // [Claude Code] Changed: uses the Completion Flag name (auto-filled "<id>-complete" if left blank).
+                tracker.Complete(CompletionId(active), new[] { active.CompletionFlagName });
             }
 
             UpdateRows();

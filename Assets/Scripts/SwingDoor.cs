@@ -21,6 +21,7 @@
  *  - Locking through flags (Unlocked Flags), with Open When Unlocked to swing open by itself right after unlocking.
  *  - Remember State keeps the door open/closed if the scene is loaded again in the same playthrough.
  *  - Linked Doors: double doors that open and close together (Tools > Doors > Link As Double Door sets this up).
+ *    With Share Events With Linked Doors on, each half also offers the other half's Additional Events.  [Claude Code]
  *  - Implements IInteractionMenu, which is how StoryInteractable hands interaction over to it once it's unlocked.
  *
  * HOW TO ADD ONTO IT
@@ -69,6 +70,10 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
     public bool rememberState = true;
     [Tooltip("Other doors that open and close together with this one, e.g. the other half of a double door. Set it on both halves (Tools → Doors → Link As Double Door does this).")]
     public SwingDoor[] linkedDoors;
+    // [Claude Code] Added: linked doors can use each other's Additional Events (read by StoryInteractable).
+    [Tooltip("This door also offers the Additional Events of its Linked Doors' StoryInteractables, so an event only needs " +
+             "setting up on one half of a double door. Events whose Event ID this door already has are not added twice.")]
+    public bool shareEventsWithLinkedDoors = true;
 
     [Header("Locking")]
     [Tooltip("The door can be opened and closed once all of these flags are set, e.g. room145-unlocked. Until then the StoryInteractable's events (locked lines, unlocking with a key) play as usual. Leave empty for a door that is never locked.")]
@@ -106,6 +111,15 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
     // Clears the remembered door states when the game starts (so a new playthrough starts fresh, even with fast Play mode).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { savedStates.Clear(); }
+
+    // [Claude Code] Added: used by SaveSystem. A copy of every remembered door (key = "Scene/Path/To/Door", value = open),
+    // and a way to put saved ones back (New Game passes null to forget them all).
+    public static Dictionary<string, bool> ExportStates() => new Dictionary<string, bool>(savedStates);
+    public static void ImportStates(Dictionary<string, bool> states)
+    {
+        savedStates.Clear();
+        if (states != null) foreach (KeyValuePair<string, bool> pair in states) savedStates[pair.Key] = pair.Value;
+    }
 
     private const float ToggleCooldown = 0.3f; // two interactor scripts can both fire on the same press
     private Quaternion leafBaseRotation;
@@ -327,8 +341,21 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
 
     private static string PathOf(Transform t) => t.parent == null ? t.name : PathOf(t.parent) + "/" + t.name;
 
+    // ====================================================================================================
+    // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
+    // What #if UNITY_EDITOR means: everything between it and #endif only exists while working in the Unity Editor.
+    // When the game is built, Unity leaves this code out completely, as if it was never written. That's needed because
+    // editor-only tools (UnityEditor.*, Scene-view drawing, Inspector checks) don't exist in a built game and would
+    // otherwise stop the build from compiling. None of it affects gameplay.
+    //
+    // WHAT IT DOES: OnDrawGizmosSelected() is called by Unity only in the Scene view, only while this door's hinge is selected.
+    //   It draws the doorway blocker (the invisible box that stops the player walking through a closed door) and, when
+    //   not playing, where the door will end up once it's open, so the swing direction and Open Angle can be checked.
+    // WHAT IT LOOKS LIKE: With the door's hinge selected in the Hierarchy, the Scene view shows wireframe outlines (not visible in the Game
+    //   view): a RED box filling the doorway (the blocker, or the closed door if there's no blocker) and a GREEN box
+    //   showing the door's open position, swung Open Angle degrees around the hinge. Deselect the hinge and they disappear.
+    // ====================================================================================================
 #if UNITY_EDITOR
-    // Shows the doorway blocker (red) and where the door ends up when open (green) while the hinge is selected.
     private void OnDrawGizmosSelected()
     {
         Transform leaf = doorLeaf != null ? doorLeaf : transform.childCount > 0 ? transform.GetChild(0) : null;
