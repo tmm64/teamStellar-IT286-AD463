@@ -3580,7 +3580,8 @@ MonoBehaviour:
   - objective2-complete
   requiredItems: []
   requiredStance: 0
-  hiddenWhenFlags: []
+  hiddenWhenFlags:
+  - objective3-complete
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
@@ -10754,7 +10755,8 @@ MonoBehaviour:
   - objective2-complete
   requiredItems: []
   requiredStance: 0
-  hiddenWhenFlags: []
+  hiddenWhenFlags:
+  - objective3-complete
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
@@ -12899,7 +12901,8 @@ MonoBehaviour:
     prompt: Inspect Suitcase
     onceOnly: 1
     dialogueLines:
-    - There was some wine in there.
+    - You unlock the suitcase.
+    - There was a bottle of wine inside.
     dialogueSpeakerIds: []
     silent: 0
     requiredFlags:
@@ -12910,7 +12913,7 @@ MonoBehaviour:
     hiddenWhenItems: []
     consumeRequiredItems: 0
     flagsToSet: []
-    itemToCollect: {fileID: 0}
+    itemToCollect: {fileID: 11400000, guid: b9ca4068fccbd435783a55c438a6aadf, type: 2}
     alsoCollect: []
     onCompleted:
       m_PersistentCalls:
@@ -18838,56 +18841,43 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   additionalEvents:
-  - eventId: AdditionalTalkin
-    prompt: Talk With Salvatore
-    onceOnly: 0
-    dialogueLines:
-    - 'What''em I payin'' you fou''? '
-    - Get goin' and solve this mystery!!
-    dialogueSpeakerIds:
-    - Salvatore
-    silent: 0
-    requiredFlags: []
-    requiredItems: []
-    requiredStance: 0
-    hiddenWhenFlags: []
-    hiddenWhenItems: []
-    consumeRequiredItems: 0
-    flagsToSet: []
-    itemToCollect: {fileID: 0}
-    alsoCollect: []
-    onCompleted:
-      m_PersistentCalls:
-        m_Calls: []
-  - eventId: reprise-conversation
+  - eventId: saved-rosie
     prompt: Talk With Salvatore
     onceOnly: 0
     dialogueLines:
     - 'McGruff! '
-    - Yes Sal?
-    - What's goin' on? You came out of the ballroom?
-    - How'd you get in there? It's been locked up and the key's been lost for a while.
-    - 'Don''t worry about that. I was able to find out some information on the situation. '
-    - 'But there''s still more to fully understand what happened. '
-    - 'Well don''t just stand there, spill! '
+    - 'Sal... '
+    - I listened to that record.
+    - Those bastards!!!
+    - I trusted them!!!
+    - So... What happened?
+    - I did what you said. I confronted them! And got rid of 'em!
+    - And Rosie?
+    - We're married! I don't know how to repay you!
+    - 'It''s my pleasure. No thanks necessary.  '
+    - As long as you two are happy, that's all I want.
     dialogueSpeakerIds:
     - Salvatore
-    - McGruff
-    - Salvatore
-    - Salvatore
-    - McGruff
-    - McGruff
-    - Salvatore
+    - Somber McGruff
+    - Angry Salvatore
+    - Yell Salvatore
+    - Yell Growl Salvatore
+    - Serious McGruff
+    - Threatening Salvatore
+    - Serious McGruff
+    - Jovial Salvatore
+    - Happy McGruff
+    - Happy McGruff
     silent: 0
     requiredFlags:
-    - reprise-salvatore
+    - changed-rosie-fate
     requiredItems: []
     requiredStance: 0
     hiddenWhenFlags: []
     hiddenWhenItems: []
     consumeRequiredItems: 0
     flagsToSet:
-    - discuss-with-sal
+    - Uncovered-what-happened
     itemToCollect: {fileID: 0}
     alsoCollect: []
     onCompleted:
@@ -18934,43 +18924,56 @@ MonoBehaviour:
     onCompleted:
       m_PersistentCalls:
         m_Calls: []
-  - eventId: saved-rosie
+  - eventId: reprise-conversation
     prompt: Talk With Salvatore
-    onceOnly: 0
+    onceOnly: 1
     dialogueLines:
     - 'McGruff! '
-    - 'Sal... '
-    - I listened to that record.
-    - Those bastards!!!
-    - I trusted them!!!
-    - So... What happened?
-    - I did what you said. I confronted them! And got rid of 'em!
-    - And Rosie?
-    - We're married! I don't know how to repay you!
-    - 'It''s my pleasure. No thanks necessary.  '
-    - As long as you two are happy, that's all I want.
+    - Yes Sal?
+    - What's goin' on? You came out of the ballroom?
+    - How'd you get in there? It's been locked up and the key's been lost for a while.
+    - 'Don''t worry about that. I was able to find out some information on the situation. '
+    - 'But there''s still more to fully understand what happened. '
+    - 'Well don''t just stand there, spill! '
     dialogueSpeakerIds:
     - Salvatore
-    - Somber McGruff
-    - Angry Salvatore
-    - Yell Salvatore
-    - Yell Growl Salvatore
-    - Serious McGruff
-    - Threatening Salvatore
-    - Serious McGruff
-    - Jovial Salvatore
-    - Happy McGruff
-    - Happy McGruff
+    - McGruff
+    - Salvatore
+    - Salvatore
+    - McGruff
+    - McGruff
+    - Salvatore
     silent: 0
     requiredFlags:
-    - changed-rosie-fate
+    - reprise-salvatore
     requiredItems: []
     requiredStance: 0
     hiddenWhenFlags: []
     hiddenWhenItems: []
     consumeRequiredItems: 0
     flagsToSet:
-    - Uncovered-what-happened
+    - discuss-with-sal
+    itemToCollect: {fileID: 0}
+    alsoCollect: []
+    onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+  - eventId: AdditionalTalkin
+    prompt: Talk With Salvatore
+    onceOnly: 0
+    dialogueLines:
+    - 'What''em I payin'' you fou''? '
+    - Get goin' and solve this mystery!!
+    dialogueSpeakerIds:
+    - Salvatore
+    silent: 0
+    requiredFlags: []
+    requiredItems: []
+    requiredStance: 0
+    hiddenWhenFlags: []
+    hiddenWhenItems: []
+    consumeRequiredItems: 0
+    flagsToSet: []
     itemToCollect: {fileID: 0}
     alsoCollect: []
     onCompleted:
@@ -34093,6 +34096,7 @@ MonoBehaviour:
   requiredStance: 0
   hiddenWhenFlags:
   - arm-retrieved
+  - fix-gramophone
   hiddenWhenItems: []
   consumeRequiredItems: 0
   lockedLines:
@@ -34124,7 +34128,7 @@ MonoBehaviour:
     consumeRequiredItems: 0
     flagsToSet:
     - arm-retrieved
-    itemToCollect: {fileID: 0}
+    itemToCollect: {fileID: 11400000, guid: 215d213d14a2541d98c6560e5e03d919, type: 2}
     alsoCollect: []
     onCompleted:
       m_PersistentCalls:
@@ -34340,6 +34344,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1660027709}
     m_Modifications:
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.data[0]
+      value: You unlock the suitcase.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].dialogueLines.Array.data[1]
+      value: There was an old paperclip inside.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6452314507851032430, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
+      propertyPath: additionalEvents.Array.data[1].itemToCollect
+      value: 
+      objectReference: {fileID: 11400000, guid: 21788490de59c411d9bf398c5a8e08c1, type: 2}
     - target: {fileID: 5460635667989044731, guid: 21e58459f75c02644857e9bb6400eb88, type: 3}
       propertyPath: m_Size.x
       value: 0.122120366
@@ -44147,7 +44167,8 @@ MonoBehaviour:
     prompt: Inspect Suitcase
     onceOnly: 1
     dialogueLines:
-    - There was some wine in there.
+    - You unlock the suitcase.
+    - There was a block of cheese inside. It's just a toy.
     dialogueSpeakerIds: []
     silent: 0
     requiredFlags:
@@ -44158,7 +44179,7 @@ MonoBehaviour:
     hiddenWhenItems: []
     consumeRequiredItems: 0
     flagsToSet: []
-    itemToCollect: {fileID: 0}
+    itemToCollect: {fileID: 11400000, guid: 9d46d3ea1d429429a9dd6ff817599179, type: 2}
     alsoCollect: []
     onCompleted:
       m_PersistentCalls:
@@ -64429,7 +64450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1627199079
 MonoBehaviour:
   m_ObjectHideFlags: 0
