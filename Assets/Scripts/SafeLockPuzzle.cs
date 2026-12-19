@@ -15,7 +15,9 @@
  *  object inside (Safe Contents) appears.
  *
  * FEATURES
- *  - Live code box: W/S (or Up/Down) change the number (hold to repeat), F confirms, Esc steps away.
+ *  - Live code box: Up/Down change the number (hold to repeat), Interact confirms, Back steps away.
+ *  - [Claude Code] Changed: all controls come from the player's Input Actions (PlayerControls), so the puzzle works the
+ *    same on keyboard (W/S, F, Esc) and on a gamepad (left stick, Y/north, B/east). See HOW THE CONTROLS WORK below.
  *  - Shows the numbers entered so far, the current one highlighted, and "Number X of 3".
  *  - Can Be Opened Here: untick in the Past so the safe only shows its locked lines there.
  *  - When solved: sets Solved Flag and Flags To Set, can give an item, runs On Solved, swings the door by Open Rotation
@@ -26,8 +28,20 @@
  * HOW TO ADD ONTO IT
  *  - Change the combination, range and text in the Inspector (Code, Max Number, the lines).
  *  - To add a lock with more numbers, just add entries to Code; the box and checks adapt to its length.
- *  - To change how input works, edit Update() and Change(); to change what's shown, edit BuildText().
+ *  - To change how input works, edit Update() and Change(); to change what's shown, edit BuildText(). Read new controls
+ *    through PlayerControls (Input Actions), never by checking keyboard keys directly, so gamepads keep working.
  *  - To do something extra when it opens, use On Solved in the Inspector or add it in Solve().
+ *
+ * HOW THE CONTROLS WORK (where the player's input is read)
+ *  1. Awake() looks up the Move and Back actions from the project's Input Actions through PlayerControls.Find().
+ *  2. OpenMenu() resets the code and opens a "live" dialogue box (DialogueUI.ShowLive in ShowCodeBox()), passing
+ *     OnCodeBoxClosed as the method to call when that box closes.
+ *  3. Update() runs every frame while the box is open:
+ *       - Back pressed (Esc / B)        -> dialogue.Cancel() -> the box closes -> OnCodeBoxClosed(false) -> step away.
+ *       - Move up/down (W/S / stick)    -> Change(+1 or -1), wrapping 30 -> 00 and 00 -> 30; holding repeats.
+ *  4. CONFIRMING IS NOT READ HERE. Interact (F / Y) is read once, for the whole game, by PlayerInteractor.Update(). While
+ *     the dialogue box is open it calls DialogueUI.Advance(); for a live box, Advance() closes it with "confirmed", and
+ *     DialogueUI calls this script's OnCodeBoxClosed(true), which checks the number against the code.
  * ====================================================================================================
  */
 
@@ -44,7 +58,7 @@ using UnityEngine.InputSystem;
  * right → "click" and on to the next number; wrong → back to the first number. After the last number the door
  * swings open and the Reveal Objects (e.g. "Safe Contents", the item inside) appear.
  *
- * Controls: W/S (or Up/Down) change the number (hold to repeat), F confirms, Esc steps away.
+ * Controls (keyboard / gamepad): W/S or stick change the number (hold to repeat), F or Y confirms, Esc or B steps away.
  * The StoryInteractable's own once-only events still play first (e.g. an "Inspect Safe" line), and its events are
  * used whenever the code box isn't available (e.g. the locked line in the Past, where Can Be Opened Here is off).
  */
@@ -106,7 +120,15 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
     [Tooltip("Turn off if Virtual Camera is a Cinemachine Camera, which needs the main camera left on.")]
     public bool disableMainCamera = true;
 
-    private const string Hint = "W/S — Change Number, F — Confirm, Esc — Step Away";
+    // [Claude Code] Changed: the hint is built from PlayerControls, so it names the buttons of the device being used.
+    private static string Hint =>
+        $"{PlayerControls.UpDownLabel} — Change Number, {PlayerControls.InteractLabel} — Confirm, {PlayerControls.BackLabel} — Step Away";
+
+    // [Claude Code] Added: the player's controls, from the project's Input Actions (see HOW THE CONTROLS WORK at the top).
+    private InputAction moveAction;  // Player/Move: W A S D / arrows, gamepad left stick
+    private InputAction backAction;  // UI/Cancel: Esc, gamepad B / east
+    // Turn Move's up/down into single steps; holding repeats after 0.4 s, then every 0.1 s.
+    private readonly PlayerControls.DirectionSteps upDown = new PlayerControls.DirectionSteps(0.4f, 0.1f);
 
     private int stage;       // which part of the code is being entered
     private int current;     // number currently shown
@@ -116,7 +138,6 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
     private DialogueUI dialogue;
     private Camera switchedOffCamera;
     private Quaternion doorClosed;
-    private float nextRepeat;
 
     // STATE: solved this session, or the solved flag is already set (e.g. returning to the scene).
     public bool Solved => solved || (!string.IsNullOrWhiteSpace(solvedFlag) && FlagTracker.Current.HasFlag(solvedFlag));
@@ -140,6 +161,10 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
     {
         if (door != null) doorClosed = door.localRotation;
         if (virtualCamera != null) virtualCamera.SetActive(false);
+
+        // INPUT SETUP: find the actions once, here, instead of every frame.
+        moveAction = PlayerControls.Find(PlayerControls.MoveName);
+        backAction = PlayerControls.Find(PlayerControls.BackName);
     }
 
     // If the safe was already opened, start with the door open and the contents showing; otherwise hide the contents.
@@ -177,13 +202,17 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
         entered = new int[code.Length];
     }
 
-    // Opens the live code box; OnCodeBoxClosed runs when the player confirms (F) or steps away (Esc).
+    // Opens the live code box. The last argument, OnCodeBoxClosed, is the method DialogueUI calls when the box closes:
+    // with true when the player confirms (Interact: F / Y) or false when they step away (Back: Esc / B).
     private void ShowCodeBox()
     {
+        // A direction already held when the box opens (e.g. still walking) is ignored until it's let go.
+        upDown.Reset();
         if (!dialogue.ShowLive(BuildText(), speakerId, Hint, OnCodeBoxClosed)) Exit();
     }
 
-    // Interact confirms the number (confirmed = true); Esc steps away (false).
+    // WHERE THE CONFIRM PRESS ARRIVES: PlayerInteractor reads Interact (F / Y) -> DialogueUI.Advance() closes the live box
+    // -> DialogueUI calls this with confirmed = true. Back (Esc / B) in Update() -> dialogue.Cancel() -> confirmed = false.
     private void OnCodeBoxClosed(bool confirmed)
     {
         if (!confirmed) { Exit(); return; }
@@ -266,38 +295,27 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
         ExitCamera();
     }
 
-    // INPUT: while the code box is open, Esc steps away and W/S change the number (holding repeats after a short delay).
+    // INPUT: runs every frame, but only does anything while this safe's live code box is showing.
+    // [Claude Code] Changed: reads the Input Actions (keyboard or gamepad) instead of the W/S/Esc keys directly.
     private void Update()
     {
+        // Not our box (puzzle closed, or a "click" / wrong-number message is showing instead): ignore all input.
         if (!active || dialogue == null || !dialogue.IsLive) return;
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        // BACK (Esc / B): step away. Cancel() closes the box without confirming, which calls OnCodeBoxClosed(false).
+        if (backAction != null && backAction.WasPressedThisFrame())
         {
-            dialogue.Cancel(); // closes the box, which calls OnCodeBoxClosed(false)
+            dialogue.Cancel();
             return;
         }
 
-        // W/S change the number; holding repeats.
-        bool upHeld = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
-        bool downHeld = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
-        bool upPressed = keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame;
-        bool downPressed = keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame;
-        int direction = upHeld == downHeld ? 0 : upHeld ? 1 : -1;
-        float now = Time.unscaledTime;
+        // UP/DOWN (W/S / stick): Move.y is +1 when pushed up and -1 when pushed down. DirectionSteps turns that into
+        // one step per push, plus repeated steps while it's held.
+        float upDownValue = moveAction != null ? moveAction.ReadValue<Vector2>().y : 0f;
+        int step = upDown.Step(upDownValue);
+        if (step != 0) Change(step);
 
-        if (upPressed || downPressed)
-        {
-            Change(upPressed ? 1 : -1);
-            nextRepeat = now + 0.4f;
-        }
-        else if (direction != 0 && now >= nextRepeat)
-        {
-            Change(direction);
-            nextRepeat = now + 0.1f;
-        }
+        // CONFIRM (F / Y) is handled by PlayerInteractor -> DialogueUI.Advance() -> OnCodeBoxClosed(true).
     }
 
     // Moves the number up or down, wrapping between 00 and Max Number, and refreshes the box.
@@ -351,8 +369,22 @@ public class SafeLockPuzzle : MonoBehaviour, IInteractionMenu
         for (int i = 0; i < code.Length; i++) code[i] = Mathf.Clamp(code[i], 0, maxNumber);
     }
 
+    // ====================================================================================================
+    // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
+    // What #if UNITY_EDITOR means: everything between it and #endif only exists while working in the Unity Editor.
+    // When the game is built, Unity leaves this code out completely, as if it was never written. That's needed because
+    // editor-only tools (UnityEditor.*, Scene-view drawing, Inspector checks) don't exist in a built game and would
+    // otherwise stop the build from compiling. None of it affects gameplay.
+    //
+    // WHAT IT DOES: Adds a "Preview Door Open or Closed" option to the SafeLockPuzzle component's menu. It turns the Door by
+    //   Open Rotation (or back to where it was), so you can check the door swings the right way around the right hinge
+    //   without pressing Play. It uses Undo, so Ctrl/Cmd+Z also puts the door back.
+    // WHAT IT LOOKS LIKE: Nothing appears on its own. In the Inspector, click the three dots (⋮) at the top-right of the SafeLockPuzzle
+    //   component (or right-click its title) and choose "Preview Door Open or Closed": the safe door swings open in the
+    //   Scene view. Choose it again to close it. If the Door isn't assigned, a warning appears in the Console instead.
+    //   Close the door again before saving, so the scene is saved with it shut.
+    // ====================================================================================================
 #if UNITY_EDITOR
-    // Right-click the component → Preview Door Open / Closed, to check the swing direction without playing.
     private bool previewOpen;
     private Quaternion previewClosed;
 

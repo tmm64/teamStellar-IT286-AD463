@@ -14,7 +14,10 @@
  *  (e.g. clock-fixed), interacting opens the time box instead, until it's solved.
  *
  * FEATURES
- *  - Live time box: W/S change the hour or minutes (hold to repeat), A/D switch between hour and minutes, F sets the time, Esc leaves.
+ *  - Live time box: Up/Down change the hour or minutes (hold to repeat), Left/Right switch between hour and minutes,
+ *    Interact sets the time, Back steps away.
+ *  - [Claude Code] Changed: all controls come from the player's Input Actions (PlayerControls), so the puzzle works the
+ *    same on keyboard (W/S, A/D, F, Esc) and on a gamepad (left stick, Y/north, B/east). See HOW THE CONTROLS WORK below.
  *  - Minutes carry into the hour like a real clock. Minute Step can make it faster (e.g. 5).
  *  - Wrong time shows the wrong lines and lets the player try again; the right time sets Solved Flag and Flags To Set,
  *    can give an item, runs On Solved and shows the solved lines.
@@ -23,9 +26,22 @@
  *
  * HOW TO ADD ONTO IT
  *  - Change the start time, solution and text in the Inspector.
- *  - To add more controls, add key checks in Update() and update BuildText() so the player can see the change.
+ *  - To add more controls, add an action to the Input Actions (keyboard + gamepad binding), read it in Update() through
+ *    PlayerControls, and update BuildText() so the player can see the change. Don't check keyboard keys directly.
  *  - SafeLockPuzzle follows the same pattern (IInteractionMenu + DialogueUI.ShowLive); copy this structure for new
  *    live-input puzzles.
+ *
+ * HOW THE CONTROLS WORK (where the player's input is read)
+ *  1. Awake() looks up the Move and Back actions from the project's Input Actions through PlayerControls.Find().
+ *  2. OpenMenu() opens a "live" dialogue box (DialogueUI.ShowLive) and passes OnTimeBoxClosed as the method to call
+ *     when that box closes.
+ *  3. Update() runs every frame while the box is open:
+ *       - Back pressed (Esc / B)          -> dialogue.Cancel() -> the box closes -> OnTimeBoxClosed(false) -> leave.
+ *       - Move left/right (A/D / stick)   -> switch between editing the hour and the minutes.
+ *       - Move up/down (W/S / stick)      -> Change(+1 or -1); holding repeats.
+ *  4. CONFIRMING IS NOT READ HERE. Interact (F / Y) is read once, for the whole game, by PlayerInteractor.Update(). While
+ *     the dialogue box is open it calls DialogueUI.Advance(); for a live box, Advance() closes it with "confirmed", and
+ *     DialogueUI calls this script's OnTimeBoxClosed(true), which checks the time.
  * ====================================================================================================
  */
 
@@ -37,7 +53,8 @@ using UnityEngine.InputSystem;
  * Lets the player set the time on a clock. When it matches the solution, a compartment opens.
  * Put it on the same GameObject as the clock's StoryInteractable. The StoryInteractable's events still play first
  * (inspecting and fixing the clock); once Required Flags are set (e.g. clock-fixed), interacting opens the time box
- * instead, until the puzzle is solved. Controls: W/S change, A/D switch hour/minute, F sets the time, Esc leaves.
+ * instead, until the puzzle is solved. Controls (keyboard / gamepad): W/S or stick change, A/D or stick switch
+ * hour/minute, F or Y sets the time, Esc or B leaves.
  */
 [RequireComponent(typeof(StoryInteractable))]
 public class ClockPuzzle : MonoBehaviour, IInteractionMenu
@@ -56,7 +73,7 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     [Tooltip("Time that opens the compartment.")]
     [Range(1, 12)] public int solutionHour = 12;
     [Range(0, 59)] public int solutionMinute = 0;
-    [Tooltip("Minutes added or removed per W/S press. Use 5 to make it quicker.")]
+    [Tooltip("Minutes added or removed per Up/Down step. Use 5 to make it quicker.")]
     [Range(1, 30)] public int minuteStep = 1;
 
     [Header("Text")]
@@ -97,7 +114,18 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
     [Tooltip("Turn off if Virtual Camera is a Cinemachine Camera, which needs the main camera left on.")]
     public bool disableMainCamera = true;
 
-    private const string Hint = "W/S — Change, A/D — Hour/Minute, F — Set Time, Esc — Step Away";
+    // [Claude Code] Changed: the hint is built from PlayerControls, so it names the buttons of the device being used.
+    private static string Hint =>
+        $"{PlayerControls.UpDownLabel} — Change, {PlayerControls.LeftRightLabel} — Hour/Minute, " +
+        $"{PlayerControls.InteractLabel} — Set Time, {PlayerControls.BackLabel} — Step Away";
+
+    // [Claude Code] Added: the player's controls, from the project's Input Actions (see HOW THE CONTROLS WORK at the top).
+    private InputAction moveAction;  // Player/Move: W A S D / arrows, gamepad left stick
+    private InputAction backAction;  // UI/Cancel: Esc, gamepad B / east
+    // Turn Move's up/down into single steps; holding repeats after 0.4 s, then every 0.08 s.
+    private readonly PlayerControls.DirectionSteps upDown = new PlayerControls.DirectionSteps(0.4f, 0.08f);
+    // Turn Move's left/right into single steps (no repeat: one switch per push).
+    private readonly PlayerControls.DirectionSteps leftRight = new PlayerControls.DirectionSteps();
 
     private int hour;
     private int minute;
@@ -109,7 +137,6 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
 
     private Quaternion knobBase, hourHandBase, minuteHandBase;
     private float knobAngle, knobTargetAngle;
-    private float nextRepeat;
 
     public bool Solved => solved || (!string.IsNullOrWhiteSpace(solvedFlag) && FlagTracker.Current.HasFlag(solvedFlag));
 
@@ -136,6 +163,10 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         if (minuteHand != null) minuteHandBase = minuteHand.localRotation;
         if (virtualCamera != null) virtualCamera.SetActive(false);
         UpdateHands();
+
+        // INPUT SETUP: find the actions once, here, instead of every frame.
+        moveAction = PlayerControls.Find(PlayerControls.MoveName);
+        backAction = PlayerControls.Find(PlayerControls.BackName);
     }
 
     // If the object is turned off mid-puzzle, give the camera back.
@@ -154,13 +185,18 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         ShowTimeBox();
     }
 
-    // Opens the live time box; OnTimeBoxClosed runs when the player sets the time (F) or leaves (Esc).
+    // Opens the live time box. The last argument, OnTimeBoxClosed, is the method DialogueUI calls when the box closes:
+    // with true when the player confirms (Interact: F / Y) or false when they step away (Back: Esc / B).
     private void ShowTimeBox()
     {
+        // A direction already held when the box opens (e.g. still walking) is ignored until it's let go.
+        upDown.Reset();
+        leftRight.Reset();
         if (!dialogue.ShowLive(BuildText(), speakerId, Hint, OnTimeBoxClosed)) Exit();
     }
 
-    // Interact sets the time (confirmed = true); Esc steps away (false).
+    // WHERE THE CONFIRM PRESS ARRIVES: PlayerInteractor reads Interact (F / Y) -> DialogueUI.Advance() closes the live box
+    // -> DialogueUI calls this with confirmed = true. Back (Esc / B) in Update() -> dialogue.Cancel() -> confirmed = false.
     private void OnTimeBoxClosed(bool confirmed)
     {
         if (!confirmed) { Exit(); return; }
@@ -199,46 +235,36 @@ public class ClockPuzzle : MonoBehaviour, IInteractionMenu
         ExitCamera();
     }
 
-    // INPUT: while the time box is open, Esc leaves, A/D switch hour/minutes, W/S change the time (holding repeats).
+    // INPUT: runs every frame, but only does anything while this clock's live time box is showing.
+    // [Claude Code] Changed: reads the Input Actions (keyboard or gamepad) instead of the W/S/A/D/Esc keys directly.
     private void Update()
     {
         AnimateKnob();
+        // Not our box (puzzle closed, or a message like "That's not right" is showing instead): ignore all input.
         if (!active || dialogue == null || !dialogue.IsLive) return;
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        // BACK (Esc / B): step away. Cancel() closes the box without confirming, which calls OnTimeBoxClosed(false).
+        if (backAction != null && backAction.WasPressedThisFrame())
         {
-            dialogue.Cancel(); // closes the box, which calls OnTimeBoxClosed(false)
+            dialogue.Cancel();
             return;
         }
 
-        if (keyboard.aKey.wasPressedThisFrame || keyboard.leftArrowKey.wasPressedThisFrame ||
-            keyboard.dKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame)
+        // Move gives the direction being pushed right now: x = left(-1)/right(+1), y = down(-1)/up(+1).
+        Vector2 move = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+
+        // LEFT/RIGHT (A/D / stick): switch between editing the hour and the minutes, once per push.
+        if (leftRight.Step(move.x) != 0)
         {
             editingMinutes = !editingMinutes;
             dialogue.UpdateLive(BuildText());
         }
 
-        // W/S change the time; holding repeats.
-        bool upHeld = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
-        bool downHeld = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed;
-        bool upPressed = keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame;
-        bool downPressed = keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame;
-        int direction = upHeld == downHeld ? 0 : upHeld ? 1 : -1;
-        float now = Time.unscaledTime;
+        // UP/DOWN (W/S / stick): +1 or -1 step; DirectionSteps handles the hold-to-repeat timing.
+        int step = upDown.Step(move.y);
+        if (step != 0) Change(step);
 
-        if (upPressed || downPressed)
-        {
-            Change(upPressed ? 1 : -1);
-            nextRepeat = now + 0.4f;
-        }
-        else if (direction != 0 && now >= nextRepeat)
-        {
-            Change(direction);
-            nextRepeat = now + 0.08f;
-        }
+        // CONFIRM (F / Y) is handled by PlayerInteractor -> DialogueUI.Advance() -> OnTimeBoxClosed(true).
     }
 
     // Changes the hour or minutes by one step, turns the knob and refreshes the box.

@@ -26,7 +26,7 @@ Problems it reports:
 
 Things to know when reading results:
 - **Flags are case- and space-sensitive.** `Tutorial-Complete` and `tutorial-complete` are different flags.
-- **Objectives set their own completion flag.** `tutorial-completed` and `objective2-complete` are set by the HUD (ObjectiveTaskBoard) when the objective finishes. Each objective now also has a **Finish Flag**, so it ends as soon as its last step happens, even if the player skipped a clue:
+- **Objectives set their own completion flag.** `objective1-complete` and `objective2-complete` are set automatically when the objective finishes (straight away once its Finish Flag is set). Each objective now also has a **Finish Flag**, so it ends as soon as its last step happens, even if the player skipped a clue:
   - Tutorial: `tutorial-complete` (opening the reception lockbox)
   - Objective 2: `unlocked-gramophone` (taking the card)
 - **Known leftovers:** "Nothing ever sets" errors for `lobby-luggage-1/2/3` (the unused *CheckLuggages* gate) and `entered-warp` (Objective 3, not built yet) are expected for now.
@@ -44,9 +44,9 @@ Things to know when reading results:
 | 5 | Reception Notes 2, 3, 4 | Inspect each | **Mystery Note**, **Unknown Note**, **Rosalia Poster** (Note 4 also sets `unique-scent`) |
 | 6 | Tutorial Suitcases 1–4 | Unlock Suitcase (combo lock) | `suitcase1…4-unlocked`. Suitcase 4 gives a **Cigar** |
 | 7 | Tutorial Reception Final Lock | Enter the code | `final-lock-unlocked` |
-| 8 | Tutorial Reception Lockbox | Inspect | **Hotel Maint. Key**, `tutorial-complete` → **Tutorial done** (`tutorial-completed`) |
+| 8 | Tutorial Reception Lockbox | Inspect | **Hotel Maint. Key**, `tutorial-complete` → **Tutorial done** (`objective1-complete`) |
 
-The stairs unlock at `tutorial-complete`.
+The stairs unlock at `objective1-complete` (set the moment `tutorial-complete` finishes the tutorial).
 
 ---
 

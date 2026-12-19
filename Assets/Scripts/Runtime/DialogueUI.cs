@@ -17,7 +17,12 @@
  *  - Show(lines, speakerIds, onFinished): lines read one at a time with Interact; reports whether they were read to the end.
  *  - Speaker colours and styles from the DialogueSpeakerPalette ("Thought McGruff", "Whisper Eleanor").  [Claude Code]
  *  - Speaker name box: shows who's talking (or "???" until known), coloured like the speaker; hidden for narration.  [Claude Code]
- *  - ShowChoices(): a menu chosen with W/S or arrows (or number keys 1-9) and Interact.  [Claude Code]
+ *  - Speaker pairs ("Jekyll Hyde", "Blend Jekyll Hyde"): the line flips or fades between two speakers' colours, and the
+ *    name box shows both names in their colours. The colouring itself is in DialogueSpeakerPalette.ColorPair.  [Claude Code]
+ *  - ShowChoices(): a menu moved through with Up/Down (Move action: W/S, arrows or gamepad stick) and picked with
+ *    Interact (F / gamepad Y).  [Claude Code]
+ *  - The highlighted choice is coloured, marked with ">", and (each optional) bold, underlined and on a highlighter band,
+ *    while the other choices are faded.  [Claude Code]
  *  - ShowLive() / UpdateLive() / Cancel(): a box another script updates live, with its own control hint.  [Claude Code]
  *  - Advance delay, and RecentlyClosed so a single press can't skip a line or reopen dialogue by accident.  [Claude Code]
  *  - Pauses player controls automatically (movement, mouse look, Chronolocket) in every scene.  [Claude Code]
@@ -28,6 +33,18 @@
  *  - Every way of opening the box must go through CanOpen() and Open(), and every way of closing it through Finish(), so
  *    controls are paused/resumed and callbacks run exactly once.
  *  - New text effects belong in DialogueSpeakerPalette (styles), not here.
+ *
+ * HOW THE CONTROLS WORK (where the player's input is read)  [Claude Code]
+ *  This script reads only ONE control itself: Up/Down for choice menus, in Update(), from the player's Move action
+ *  (W/S, arrow keys or gamepad left stick) through PlayerControls. It never checks keyboard keys directly.
+ *  Everything else arrives from other scripts calling its public methods:
+ *   - Interact (F / Y) is read by PlayerInteractor.Update(). While the box is open, PlayerInteractor calls Advance():
+ *       normal lines -> show the next line, or close the box after the last one (Finish(true));
+ *       a choice menu or a live box -> close it as "confirmed" (Finish(true)).
+ *   - Back (Esc / B) is read by the puzzle that opened a live box (ClockPuzzle, SafeLockPuzzle), which calls Cancel()
+ *     -> Finish(false).
+ *   - Finish() then calls the method the opener passed in (onFinished / onChosen / onClosed). That callback is how
+ *     the clock, the safe, the Gramophone and DialogueChoices find out the player confirmed, and which option they chose.
  * ====================================================================================================
  */
 
@@ -59,6 +76,15 @@ including pausing player controls while reading. */
         [Min(0f)] public float advanceDelay = 0.35f;
         [Tooltip("Color of the highlighted option in a choice menu.")]
         public Color choiceHighlightColor = new Color(1f, 0.85f, 0.2f, 1f);
+        // [Claude Code] Added: extra ways to make the highlighted choice stand out (see RenderChoices).
+        [Tooltip("A see-through band drawn behind the highlighted option's text, like a highlighter pen. Set the alpha (A) to 0 for none.")]
+        public Color choiceHighlightBand = new Color(1f, 0.85f, 0.2f, 0.18f);
+        [Tooltip("Draw the highlighted option in bold.")]
+        public bool choiceHighlightBold = true;
+        [Tooltip("Draw a line under the highlighted option.")]
+        public bool choiceHighlightUnderline = false;
+        [Tooltip("The options that are NOT highlighted are drawn this see-through (1 = normal, 0.5 = half), so the highlighted one stands out.")]
+        [Range(0.2f, 1f)] public float otherChoicesOpacity = 0.6f;
 
         // [Claude Code] Added: speaker name box settings.
         [Header("Speaker Name (optional)")]
@@ -69,9 +95,29 @@ including pausing player controls while reading. */
         [Tooltip("Color the name like the speaker's lines. Untick to keep the name text's own color.")]
         public bool colorNameLikeSpeaker = true;
         private Color defaultNameColor;
+
+        // [Claude Code] Added: the box grows taller (upward) when the text needs more than its normal space, e.g. menus.
+        [Header("Box Size")]
+        [Tooltip("Grow the dialogue box upward when the text (e.g. a menu with many options) doesn't fit, and shrink it back for short lines.")]
+        public bool growToFitText = true;
+        [Tooltip("The most the box can grow, in UI units. Longer text than this overflows past the top.")]
+        [Min(0f)] public float maxExtraHeight = 500f;
+        [Tooltip("Extra space kept between the text and the box's edges when it grows.")]
+        [Min(0f)] public float fitPadding = 12f;
+        [Tooltip("Turns the panel's image into a 9-sliced image (if its sprite has borders), so only the plain middle stretches and the fan, corners and frame keep their shape.")]
+        public bool sliceBoxImage = true;
+        [Tooltip("Other HUD objects that should move up with the top of the box when it grows. The interaction prompt is added automatically.")]
+        public RectTransform[] moveUpWithBox;
+
+        private RectTransform panelRect, textRect;
+        private float basePanelHeight;
+        private Vector2 baseTextSize, baseTextPosition;
+        private readonly List<(RectTransform rect, Vector2 position, float follow)> boxFollowers = new List<(RectTransform, Vector2, float)>();
+        private float appliedExtra;
+
         public bool IsOpen { get; private set; }
         // [Claude Code] Added: dialogue state other scripts can read.
-        // True while a choice menu is showing (W/S or arrows move, Interact picks, number keys pick directly).
+        // True while a choice menu is showing (Up/Down from the Move action moves the highlight, Interact picks).
         public bool IsChoosing { get; private set; }
         // True while a live box is showing (text updated by another script, e.g. the clock). Interact confirms.
         public bool IsLive { get; private set; }
@@ -92,8 +138,14 @@ including pausing player controls while reading. */
         private string choiceSpeakerId;
         private int choiceIndex;
 
+        // [Claude Code] Added: the player's Move action (W/S, arrows, gamepad stick), used to move through choice menus.
+        private InputAction moveAction;
+        // Turns Move's up/down into one step per push; holding repeats after 0.4 s, then every 0.15 s.
+        private readonly PlayerControls.DirectionSteps menuUpDown = new PlayerControls.DirectionSteps(0.4f, 0.15f);
+
         private void Awake()
         {
+            moveAction = PlayerControls.Find(PlayerControls.MoveName); // [Claude Code] INPUT SETUP: find the action once.
             // [Claude Code] Added: find the "speakerName" text automatically, and load the palette if none is assigned.
             if (speakerNameText == null && panel != null)
                 foreach (TMP_Text t in panel.GetComponentsInChildren<TMP_Text>(true))
@@ -102,6 +154,69 @@ including pausing player controls while reading. */
             if (panel != null) panel.SetActive(false);
             if (bodyText != null) defaultColor = bodyText.color;
             if (speakers == null) speakers = DialogueSpeakerPalette.LoadDefault();
+            CacheBoxLayout();
+        }
+
+        // [Claude Code] Added method: remembers the box's normal layout, so it can grow from it and return to it.
+        // The panel is anchored at the bottom, so making it taller grows it upward. Every other child of the panel
+        // (speaker name, portrait...) and every Move Up With Box object keeps its distance from the box's top; the
+        // body text keeps its bottom edge and grows upward with the box.
+        private void CacheBoxLayout()
+        {
+            if (panel == null || bodyText == null) return;
+            panelRect = panel.transform as RectTransform;
+            textRect = bodyText.rectTransform;
+            if (panelRect == null) return;
+            basePanelHeight = panelRect.sizeDelta.y;
+            baseTextSize = textRect.sizeDelta;
+            baseTextPosition = textRect.anchoredPosition;
+
+            if (sliceBoxImage && panel.TryGetComponent(out UnityEngine.UI.Image image) && image.sprite != null &&
+                image.sprite.border != Vector4.zero && image.type == UnityEngine.UI.Image.Type.Simple)
+                image.type = UnityEngine.UI.Image.Type.Sliced;
+
+            boxFollowers.Clear();
+            foreach (RectTransform child in panelRect)
+            {
+                // Children stretched over the panel resize by themselves; the rest keep their distance from the top.
+                if (child == textRect || !Mathf.Approximately(child.anchorMin.y, child.anchorMax.y)) continue;
+                boxFollowers.Add((child, child.anchoredPosition, 1f - child.anchorMin.y));
+            }
+            List<RectTransform> extra = new List<RectTransform>();
+            if (moveUpWithBox != null) extra.AddRange(moveUpWithBox);
+            PlayerInteractor interactor = GetComponentInParent<PlayerInteractor>();
+            if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
+            if (interactor != null && interactor.promptText != null) extra.Add(interactor.promptText.rectTransform);
+            foreach (RectTransform rect in extra)
+                if (rect != null && !rect.IsChildOf(panelRect) && !boxFollowers.Exists(f => f.rect == rect))
+                    boxFollowers.Add((rect, rect.anchoredPosition, 1f));
+        }
+
+        // [Claude Code] Added method: sizes the box to the text that's showing (called whenever the text changes).
+        private void FitBoxToText()
+        {
+            if (!growToFitText || panelRect == null) return;
+            float extra = 0f;
+            if (!string.IsNullOrEmpty(bodyText.text))
+            {
+                bodyText.ForceMeshUpdate();
+                float needed = bodyText.textBounds.size.y + bodyText.margin.y + bodyText.margin.w + fitPadding;
+                extra = Mathf.Clamp(needed - baseTextSize.y, 0f, maxExtraHeight);
+            }
+            SetExtraHeight(extra);
+        }
+
+        // [Claude Code] Added method: makes the box (and its text area) taller by extra, moving the followers up with its top.
+        private void SetExtraHeight(float extra)
+        {
+            if (panelRect == null || Mathf.Approximately(extra, appliedExtra)) return;
+            appliedExtra = extra;
+            panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, basePanelHeight + extra);
+            textRect.sizeDelta = new Vector2(baseTextSize.x, baseTextSize.y + extra);
+            // The text grows upward from its bottom edge (its pivot moves up by half the growth).
+            textRect.anchoredPosition = baseTextPosition + new Vector2(0f, extra * textRect.pivot.y);
+            foreach ((RectTransform rect, Vector2 position, float follow) in boxFollowers)
+                if (rect != null) rect.anchoredPosition = position + new Vector2(0f, extra * follow);
         }
 
         // Fills in (or hides) the speaker name for a line.
@@ -121,8 +236,17 @@ including pausing player controls while reading. */
             Color color = defaultNameColor;
             if (colorNameLikeSpeaker && speakers != null)
             {
-                string id = speakers.ParseSpeakerId(rawSpeakerId, null, out _);
+                string id = speakers.ParseSpeakerId(rawSpeakerId, null, out bool hide);
                 if (speakers.TryGetColor(id, out Color c)) color = c;
+                // [Claude Code] Added: a speaker pair's names each get their own colour ("Jekyll / Hyde").
+                else if (speakers.TryGetPair(rawSpeakerId, out DialogueSpeaker first, out DialogueSpeaker second))
+                {
+                    color = first.textColor;
+                    string a = speakers.NameOf(first, id, false), b = speakers.NameOf(second, id, false);
+                    if (!hide && a != null && b != null)
+                        speakerNameText.text = $"{a}{speakers.pairNameSeparator}<color=#{ColorUtility.ToHtmlStringRGBA(second.textColor)}>{b}</color>";
+                    else if (!hide && a == null) color = second.textColor;
+                }
             }
             speakerNameText.color = color;
         }
@@ -156,6 +280,9 @@ including pausing player controls while reading. */
             choiceSpeakerId = speakerId;
             choiceIndex = 0;
             IsChoosing = true;
+            menuUpDown.Reset(); // a direction already held when the menu opens is ignored until it's let go
+            // When the menu closes, Finish(readToEnd) runs this: confirmed with Interact (true) -> tell the opener which
+            // option is highlighted (choiceIndex); closed any other way (false) -> tell it -1 (nothing chosen).
             Open(readToEnd => onChosen?.Invoke(readToEnd ? choiceIndex : -1));
             lineShownAt = Time.unscaledTime;
             Styled("", choiceSpeakerId, out Color color);
@@ -181,15 +308,19 @@ including pausing player controls while reading. */
             bodyText.color = color;
             ShowName(speakerId);
             bodyText.text = text;
+            FitBoxToText(); // [Claude Code] grow the box if the text needs it
             return true;
         }
 
         public void UpdateLive(string text)
         {
-            if (IsOpen && IsLive) bodyText.text = text;
+            if (!IsOpen || !IsLive) return;
+            bodyText.text = text;
+            FitBoxToText(); // [Claude Code] grow the box if the text needs it
         }
 
-        // Closes whatever is showing without confirming (choices report -1, lines report not read to the end).
+        // BACK: closes whatever is showing without confirming (choices report -1, lines report not read to the end).
+        // Called by ClockPuzzle / SafeLockPuzzle when the player presses Back (Esc / B).
         public void Cancel() { Finish(false); }
 
         // [Claude Code] Added: shared opening checks and setup used by Show, ShowChoices and ShowLive.
@@ -221,34 +352,27 @@ including pausing player controls while reading. */
             panel.SetActive(true);
         }
 
-        // [Claude Code] Added: choice menu input (W/S or arrows, D-pad, number keys).
+        // [Claude Code] Added: choice menu input. Changed: reads the player's Move action (keyboard or gamepad) instead of
+        // checking the W/S/arrow keys, the D-pad and the number keys directly.
+        // INPUT: runs every frame, but only does anything while a choice menu is showing.
         private void Update()
         {
             if (!IsOpen || !IsChoosing) return;
-            Keyboard keyboard = Keyboard.current;
-            Gamepad gamepad = Gamepad.current;
 
-            int move = 0;
-            if (keyboard != null && (keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame)) move = -1;
-            if (keyboard != null && (keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame)) move = 1;
-            if (gamepad != null && gamepad.dpad.up.wasPressedThisFrame) move = -1;
-            if (gamepad != null && gamepad.dpad.down.wasPressedThisFrame) move = 1;
-            if (move != 0)
+            // Move.y is +1 while pushed up (W / up arrow / stick up) and -1 while pushed down (S / down arrow / stick down).
+            // DirectionSteps turns that into one step per push (plus repeats while held).
+            float upDownValue = moveAction != null ? moveAction.ReadValue<Vector2>().y : 0f;
+            int step = menuUpDown.Step(upDownValue);
+            if (step != 0)
             {
-                choiceIndex = (choiceIndex + move + choiceOptions.Length) % choiceOptions.Length;
+                // Pushing UP moves the highlight to the option ABOVE (a lower index), so the step is subtracted.
+                // Adding choiceOptions.Length before % wraps around: up from the first option goes to the last.
+                choiceIndex = (choiceIndex - step + choiceOptions.Length) % choiceOptions.Length;
                 RenderChoices();
             }
 
-            // Number keys 1-9 pick an option directly.
-            if (keyboard != null)
-                for (int i = 0; i < Mathf.Min(9, choiceOptions.Length); i++)
-                    if (keyboard[Key.Digit1 + i].wasPressedThisFrame || keyboard[Key.Numpad1 + i].wasPressedThisFrame)
-                    {
-                        choiceIndex = i;
-                        RenderChoices();
-                        Advance();
-                        return;
-                    }
+            // PICKING the highlighted option is not read here: PlayerInteractor reads Interact (F / Y) and calls Advance(),
+            // which calls Finish(true); ShowChoices() turned that into onChosen(choiceIndex).
         }
 
         // [Claude Code] Added: draws the menu with the selected option highlighted.
@@ -257,13 +381,26 @@ including pausing player controls while reading. */
             StringBuilder text = new StringBuilder();
             if (!string.IsNullOrWhiteSpace(choicePrompt)) text.Append(choicePrompt).Append('\n');
             string highlight = ColorUtility.ToHtmlStringRGBA(choiceHighlightColor);
+            // [Claude Code] Changed: the highlighted option can also get a highlighter band (<mark>), bold (<b>) and an
+            // underline (<u>); the other options can be faded (<alpha>). These are TextMeshPro rich-text tags: they style
+            // part of the text without needing a separate text object per option.
+            string band = ColorUtility.ToHtmlStringRGBA(choiceHighlightBand);
+            string faded = Mathf.RoundToInt(Mathf.Clamp01(otherChoicesOpacity) * 255f).ToString("X2");
             for (int i = 0; i < choiceOptions.Length; i++)
             {
-                if (i == choiceIndex) text.Append($"<color=#{highlight}>> {i + 1}. {choiceOptions[i]}</color>");
-                else text.Append($"   {i + 1}. {choiceOptions[i]}");
+                if (i == choiceIndex)
+                {
+                    string option = $"> {i + 1}. {choiceOptions[i]}";
+                    if (choiceHighlightBold) option = $"<b>{option}</b>";
+                    if (choiceHighlightUnderline) option = $"<u>{option}</u>";
+                    if (choiceHighlightBand.a > 0f) option = $"<mark=#{band}>{option}</mark>";
+                    text.Append($"<color=#{highlight}>{option}</color>");
+                }
+                else text.Append($"<alpha=#{faded}>   {i + 1}. {choiceOptions[i]}<alpha=#FF>");
                 if (i < choiceOptions.Length - 1) text.Append('\n');
             }
             bodyText.text = text.ToString();
+            FitBoxToText(); // [Claude Code] grow the box if the menu needs it
         }
 
         private void ShowLine(int index)
@@ -273,6 +410,7 @@ including pausing player controls while reading. */
             if (speakerIds != null && speakerIds.Length == 1) speakerId = speakerIds[0];
             else if (speakerIds != null && index < speakerIds.Length) speakerId = speakerIds[index];
             bodyText.text = Styled(lines[index], speakerId, out Color color);
+            FitBoxToText(); // [Claude Code] grow the box if the line needs it
             bodyText.color = color;
             ShowName(speakerId);
         }
@@ -293,22 +431,69 @@ including pausing player controls while reading. */
             }
 
             string speakerId = speakers.ParseSpeakerId(rawSpeakerId, foundStyles);
+            DialogueSpeaker pairFirst = null, pairSecond = null;
+            bool splitStyles = false;
             if (speakerId != null)
             {
                 if (speakers.TryGetColor(speakerId, out Color speakerColor)) color = speakerColor;
+                // [Claude Code] Added: a speaker pair ("Jekyll Hyde") starts in the first speaker's colour.
+                else if (speakers.TryGetPair(rawSpeakerId, out pairFirst, out pairSecond, firstSideStyles, secondSideStyles, out splitStyles))
+                    color = pairFirst.textColor;
                 else Debug.LogWarning($"DialogueUI: no speaker with ID '{speakerId}' in the DialogueSpeakerPalette (from Speaker ID '{rawSpeakerId}'). Using the default color.", this);
             }
 
+            // [Claude Code] Added: each side of a pair has its own styles ("Jovial Hyde Sarcastic Jekyll"): each part of the
+            // line gets its own speaker's styles and colour (a side's Override Color / opacity only affect that side).
+            if (pairFirst != null && splitStyles)
+            {
+                Color a = SideColor(pairFirst.textColor, firstSideStyles), b = SideColor(pairSecond.textColor, secondSideStyles);
+                color = a;
+                color.a = Mathf.Max(a.a, b.a); // the text's own alpha caps the tags' alpha, so keep it at the higher side
+                return DialogueSpeakerPalette.ColorPair(text, a, b, speakers.WantsBlend(rawSpeakerId),
+                    (side, part) =>
+                    {
+                        foreach (DialogueStyle style in side == 0 ? firstSideStyles : secondSideStyles) part = style.Apply(part);
+                        return part;
+                    });
+            }
+
+            // [Claude Code] Changed: colours/opacity are worked out first, then a speaker pair's colours are written into
+            // the text, then the style tags wrap it (so "Angry Jekyll Hyde" is angry on both sides).
+            float opacity = 1f;
+            bool colorOverridden = false;
             foreach (DialogueStyle style in foundStyles)
             {
-                if (style.overrideColor) color = style.color;
+                if (style.overrideColor) { color = style.color; colorOverridden = true; }
                 color.a *= style.opacity;
-                text = style.Apply(text);
+                opacity *= style.opacity;
             }
+            if (pairFirst != null && !colorOverridden)
+            {
+                Color a = pairFirst.textColor, b = pairSecond.textColor;
+                a.a *= opacity;
+                b.a *= opacity;
+                color.a = Mathf.Max(a.a, b.a);
+                text = DialogueSpeakerPalette.ColorPair(text, a, b, speakers.WantsBlend(rawSpeakerId));
+            }
+            foreach (DialogueStyle style in foundStyles) text = style.Apply(text);
             return text;
         }
 
+        // [Claude Code] Added: a pair side's colour after its own styles (Override Color, opacity).
+        private static Color SideColor(Color speakerColor, List<DialogueStyle> styles)
+        {
+            Color color = speakerColor;
+            foreach (DialogueStyle style in styles)
+            {
+                if (style.overrideColor) color = style.color;
+                color.a *= style.opacity;
+            }
+            return color;
+        }
+
         private readonly List<DialogueStyle> foundStyles = new List<DialogueStyle>();
+        private readonly List<DialogueStyle> firstSideStyles = new List<DialogueStyle>();
+        private readonly List<DialogueStyle> secondSideStyles = new List<DialogueStyle>();
 
         private void Pause(Behaviour behaviour)
         {
@@ -317,6 +502,7 @@ including pausing player controls while reading. */
             behaviour.enabled = false;
         }
 
+        // CONFIRM / NEXT LINE: called by PlayerInteractor when the player presses Interact (F / Y) while the box is open.
         public void Advance()
         {
             if (!IsOpen) return;
@@ -338,6 +524,7 @@ including pausing player controls while reading. */
             // [Claude Code] Added: clear the choice/live state (lines above) and remember when it closed, for RecentlyClosed.
             closedAt = Time.unscaledTime;
             if (panel != null) panel.SetActive(false);
+            SetExtraHeight(0f); // [Claude Code] back to the normal box size
             foreach (Behaviour behaviour in paused)
                 if (behaviour != null) behaviour.enabled = true;
             paused.Clear();
