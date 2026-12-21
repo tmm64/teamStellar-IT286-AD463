@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: HallWay_LongWall
+    second: {fileID: 2100000, guid: 2e2e1ba961befd542a83b27a4b5deddc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Lobby_columns
     second: {fileID: 2100000, guid: 3567e55124d59f44492ad8e262094436, type: 2}
   - first:

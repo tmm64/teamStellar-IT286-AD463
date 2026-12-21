@@ -1,3 +1,32 @@
+/*
+ * ====================================================================================================
+ * FlagTracker.cs  (session-only story progress)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter Balasis (generated with ChatGPT) for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Remembers the story progress for the current playthrough: which flags are set (e.g. "reception-note") and which
+ *  events are complete. It survives scene changes (Present <-> Past). It isn't written to disk itself: SaveSystem copies
+ *  it into the save file and puts it back with LoadProgress() (Continue, Restart, New Game).  [Claude Code]
+ *  Every story script (StoryInteractable, FlagGate, SwingDoor, puzzles, objectives) reads and writes through FlagTracker.Current.
+ *
+ * FEATURES
+ *  - SetFlag / HasFlag / HasAll: set and check flags. Complete / IsComplete: record and check finished events.
+ *  - ClearFlags: removes flags again (used by DialogueChoices to reset an order puzzle).  [Claude Code]
+ *  - Changed event: lets other scripts react the moment progress changes.
+ *  - Flags / CompletedEvents: read-only lists used by the Flag Checker's Live tab.  [Claude Code]
+ *  - HasAll ignores empty slots in a required-flags list, so a blank entry never blocks progress.  [Claude Code]
+ *
+ * HOW TO ADD ONTO IT
+ *  - Always go through FlagTracker.Current; never create a second FlagTracker.
+ *  - Saving to disk is done by SaveSystem (Flags / CompletedEvents out, LoadProgress in); nothing to add here.  [Claude Code]
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,6 +66,7 @@ and it persists across scene changes without saving to disk. */
         }
 
         // Read-only views, used by the Flag Checker window (Tools > Story > Flag Checker) while playing.
+        // [Claude Code] Added: read-only views of the progress, for the Flag Checker window (Tools > Story > Flag Checker).
         public IEnumerable<string> Flags => flags;
         public IEnumerable<string> CompletedEvents => completed;
 
@@ -47,6 +77,7 @@ and it persists across scene changes without saving to disk. */
         {
             if (required == null) return true;
             foreach (string flag in required)
+                // [Claude Code] Changed: empty entries in a required-flags list are skipped instead of blocking forever.
                 if (!string.IsNullOrWhiteSpace(flag) && !HasFlag(flag)) return false; // an empty slot is ignored
             return true;
         }
@@ -57,12 +88,33 @@ and it persists across scene changes without saving to disk. */
             if (!string.IsNullOrWhiteSpace(flag) && flags.Add(flag)) Changed?.Invoke();
         }
 
+        // [Claude Code] Added: removes flags again, e.g. DialogueChoices resetting an order puzzle after a wrong pick.
+        public void ClearFlags(string[] flagsToClear)
+        {
+            if (flagsToClear == null) return;
+            bool changed = false;
+            foreach (string flag in flagsToClear)
+                if (!string.IsNullOrWhiteSpace(flag) && flags.Remove(flag.Trim())) changed = true;
+            if (changed) Changed?.Invoke();
+        }
+
         public void Complete(string eventId, string[] grantedFlags)
         {
             if (!string.IsNullOrWhiteSpace(eventId)) completed.Add(eventId);
             if (grantedFlags != null)
                 foreach (string flag in grantedFlags)
                     if (!string.IsNullOrWhiteSpace(flag)) flags.Add(flag);
+            Changed?.Invoke();
+        }
+
+        // [Claude Code] Added: used by SaveSystem for New Game, Continue and Restart. Replaces ALL progress with the given
+        // lists (empty lists = a fresh game), then tells every listener once, so HUDs and doors update.
+        public void LoadProgress(IEnumerable<string> newFlags, IEnumerable<string> newCompleted)
+        {
+            flags.Clear();
+            completed.Clear();
+            if (newFlags != null) foreach (string flag in newFlags) if (!string.IsNullOrWhiteSpace(flag)) flags.Add(flag);
+            if (newCompleted != null) foreach (string id in newCompleted) if (!string.IsNullOrWhiteSpace(id)) completed.Add(id);
             Changed?.Invoke();
         }
     }

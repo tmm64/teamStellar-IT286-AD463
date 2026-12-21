@@ -1,3 +1,40 @@
+/*
+ * ====================================================================================================
+ * SwingDoor.cs  (component on a door's hinge)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Created by Peter using Claude Code (Anthropic's AI coding assistant), then edited, updated and iterated
+ *    on with Claude Code over several rounds of testing and feedback.
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  A hinged door the player opens and closes by interacting with any part of it. It sits on the hinge object together
+ *  with the door's StoryInteractable. While the door is locked, the StoryInteractable's events play as usual (locked lines,
+ *  unlocking with a key); once its Unlocked Flags are set, interacting opens or closes the door instead.
+ *
+ * FEATURES
+ *  - Smooth swing around the hinge's up axis (Open Angle; negative swings the other way), with optional sounds and events.
+ *  - The swinging part only has trigger colliders, so it can be aimed at but can never push or trap the player. A separate
+ *    invisible Doorway Blocker that never moves stops the player while it's closed; if the door closes on the player, the
+ *    blocker waits until they step out.
+ *  - Locking through flags (Unlocked Flags), with Open When Unlocked to swing open by itself right after unlocking.
+ *  - Remember State keeps the door open/closed if the scene is loaded again in the same playthrough.
+ *  - Linked Doors: double doors that open and close together (Tools > Doors > Link As Double Door sets this up).
+ *    With Share Events With Linked Doors on, each half also offers the other half's Additional Events.  [Claude Code]
+ *  - Implements IInteractionMenu, which is how StoryInteractable hands interaction over to it once it's unlocked.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Setup tools: Tools > Doors > Make Swing Door From Selected Model(s) (new doors), Convert Old doorOpening Door,
+ *    Add Mirrored Back Side, Flip Hinge Side, Fit Door To Wall, and Copy Door Setups To Another Scene.
+ *  - To react when the door opens/closes (e.g. play a cutscene), use the On Opened / On Closed events in the Inspector
+ *    rather than changing this script.
+ *  - To change how it moves (e.g. sliding doors), change ApplyAngle() and the angle maths in Update(); the rest (locking,
+ *    blocker, linking) can stay the same.
+ *  - Any new way to open the door should go through SetOpen(open) so linked doors, sounds, events and saved state stay in sync.
+ * ====================================================================================================
+ */
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,7 +50,7 @@ using UnityEngine.SceneManagement;
  * - Until Unlocked Flags are set, the StoryInteractable's events play as usual (locked lines, unlocking with a key).
  *   After that, interacting opens or closes the door.
  *
- * Tools → Doors → Set Up Swing Door converts an existing doorOpening door.
+ * Tools → Doors → Convert Old doorOpening Door converts an existing doorOpening door.
  * Tools → Doors → Make Swing Door From Selected Model(s) makes one from a plain door model (e.g. ReceptionCoat_Door).
  * Tools → Doors → Add Mirrored Back Side gives a one-sided door model a back with the handle on the correct edge.
  */
@@ -33,6 +70,10 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
     public bool rememberState = true;
     [Tooltip("Other doors that open and close together with this one, e.g. the other half of a double door. Set it on both halves (Tools → Doors → Link As Double Door does this).")]
     public SwingDoor[] linkedDoors;
+    // [Claude Code] Added: linked doors can use each other's Additional Events (read by StoryInteractable).
+    [Tooltip("This door also offers the Additional Events of its Linked Doors' StoryInteractables, so an event only needs " +
+             "setting up on one half of a double door. Events whose Event ID this door already has are not added twice.")]
+    public bool shareEventsWithLinkedDoors = true;
 
     [Header("Locking")]
     [Tooltip("The door can be opened and closed once all of these flags are set, e.g. room145-unlocked. Until then the StoryInteractable's events (locked lines, unlocking with a key) play as usual. Leave empty for a door that is never locked.")]
@@ -67,8 +108,18 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
     // Session-only, like FlagTracker: survives scene loads, resets each time the game starts.
     private static readonly Dictionary<string, bool> savedStates = new Dictionary<string, bool>();
 
+    // Clears the remembered door states when the game starts (so a new playthrough starts fresh, even with fast Play mode).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { savedStates.Clear(); }
+
+    // [Claude Code] Added: used by SaveSystem. A copy of every remembered door (key = "Scene/Path/To/Door", value = open),
+    // and a way to put saved ones back (New Game passes null to forget them all).
+    public static Dictionary<string, bool> ExportStates() => new Dictionary<string, bool>(savedStates);
+    public static void ImportStates(Dictionary<string, bool> states)
+    {
+        savedStates.Clear();
+        if (states != null) foreach (KeyValuePair<string, bool> pair in states) savedStates[pair.Key] = pair.Value;
+    }
 
     private const float ToggleCooldown = 0.3f; // two interactor scripts can both fire on the same press
     private Quaternion leafBaseRotation;
@@ -81,6 +132,8 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
 
     private string StateKey => SceneManager.GetActiveScene().name + "/" + PathOf(transform);
 
+    // SETUP: finds the swinging part, adds its trigger colliders and the doorway blocker, then starts open or closed
+    // (from Start Open, or the remembered state).
     private void Awake()
     {
         if (doorLeaf == null && transform.childCount > 0) doorLeaf = transform.GetChild(0);
@@ -105,6 +158,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         doorwayBlocker.enabled = !open;
     }
 
+    // FLAG LISTENING: watch FlagTracker so the door can react the moment it becomes unlocked.
     private void OnEnable()
     {
         tracker = FlagTracker.Current;
@@ -117,6 +171,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         if (tracker != null) tracker.Changed -= OnFlagsChanged;
     }
 
+    // Opens the door automatically the moment it becomes unlocked (if Open When Unlocked is ticked).
     private void OnFlagsChanged()
     {
         bool unlocked = IsUnlocked;
@@ -124,11 +179,13 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         wasUnlocked = unlocked;
     }
 
+    // IInteractionMenu: called by StoryInteractable when the player interacts with an unlocked door.
     public void OpenMenu(DialogueUI dialogue)
     {
         Toggle();
     }
 
+    // PUBLIC CONTROLS: can be called from UnityEvents or other scripts.
     public void Open() => SetOpen(true);
     public void Close() => SetOpen(false);
 
@@ -168,6 +225,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
                 if (other != null && other != this && other.IsOpen != open && other.isActiveAndEnabled) other.SetOpen(open, false);
     }
 
+    // MOVEMENT: turns the door toward its target angle each frame, and re-enables the blocker once the doorway is clear.
     private void Update()
     {
         float target = IsOpen ? openAngle : 0f;
@@ -192,6 +250,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         doorLeaf.localRotation = swing * leafBaseRotation;
     }
 
+    // True while the player (a CharacterController) overlaps the doorway, so the blocker doesn't trap them.
     private bool SomeoneInDoorway()
     {
         Transform t = doorwayBlocker.transform;
@@ -222,6 +281,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         aim.size = local.size;
     }
 
+    // Builds the invisible doorway blocker from the door panel's size when none is assigned.
     private void CreateBlocker()
     {
         if (!TryGetBounds(transform, doorLeaf, out Bounds closed))
@@ -263,6 +323,7 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
         return any;
     }
 
+    // Small helpers: play a sound, check flags, absolute vector, and the hierarchy path used as the saved-state key.
     private void Play(AudioClip clip)
     {
         if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
@@ -278,10 +339,52 @@ public class SwingDoor : MonoBehaviour, IInteractionMenu
 
     private static Vector3 Abs(Vector3 v) => new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
 
-    private static string PathOf(Transform t) => t.parent == null ? t.name : PathOf(t.parent) + "/" + t.name;
+    // [Claude Code] Changed: doors with the same name in the same place (e.g. three "Door Hinge (polySurface122)" at the
+    // top of the Hierarchy) used to share one remembered state, so opening one opened the others the next time the scene
+    // loaded. A name shared with a sibling now gets "#2", "#3"... (in Hierarchy order); unique names stay as they were,
+    // so saves made before this still work for them.
+    private static string PathOf(Transform t) => (t.parent == null ? "" : PathOf(t.parent) + "/") + t.name + DuplicateSuffix(t);
 
+    private static string DuplicateSuffix(Transform t)
+    {
+        int count = 0, index = 0;
+        if (t.parent != null)
+        {
+            for (int i = 0; i < t.parent.childCount; i++)
+            {
+                Transform sibling = t.parent.GetChild(i);
+                if (sibling.name != t.name) continue;
+                count++;
+                if (sibling == t) index = count;
+            }
+        }
+        else
+        {
+            foreach (GameObject root in t.gameObject.scene.GetRootGameObjects())
+            {
+                if (root.name != t.name) continue;
+                count++;
+                if (root.transform == t) index = count;
+            }
+        }
+        return count > 1 && index > 1 ? "#" + index : "";
+    }
+
+    // ====================================================================================================
+    // EDITOR-ONLY SECTION (#if UNITY_EDITOR ... #endif)
+    // What #if UNITY_EDITOR means: everything between it and #endif only exists while working in the Unity Editor.
+    // When the game is built, Unity leaves this code out completely, as if it was never written. That's needed because
+    // editor-only tools (UnityEditor.*, Scene-view drawing, Inspector checks) don't exist in a built game and would
+    // otherwise stop the build from compiling. None of it affects gameplay.
+    //
+    // WHAT IT DOES: OnDrawGizmosSelected() is called by Unity only in the Scene view, only while this door's hinge is selected.
+    //   It draws the doorway blocker (the invisible box that stops the player walking through a closed door) and, when
+    //   not playing, where the door will end up once it's open, so the swing direction and Open Angle can be checked.
+    // WHAT IT LOOKS LIKE: With the door's hinge selected in the Hierarchy, the Scene view shows wireframe outlines (not visible in the Game
+    //   view): a RED box filling the doorway (the blocker, or the closed door if there's no blocker) and a GREEN box
+    //   showing the door's open position, swung Open Angle degrees around the hinge. Deselect the hinge and they disappear.
+    // ====================================================================================================
 #if UNITY_EDITOR
-    // Shows the doorway blocker (red) and where the door ends up when open (green) while the hinge is selected.
     private void OnDrawGizmosSelected()
     {
         Transform leaf = doorLeaf != null ? doorLeaf : transform.childCount > 0 ? transform.GetChild(0) : null;

@@ -1,3 +1,30 @@
+/*
+ * ====================================================================================================
+ * ObjectiveTaskBoard.cs  (HUD: "Current Lead" and its task list)
+ * ====================================================================================================
+ * AUTHORSHIP & VERIFICATION
+ *  - Originally written by Peter for the team. Edited, updated and iterated on by Peter using Claude Code
+ *    (Anthropic's AI coding assistant). Sections added or changed with Claude Code are marked "[Claude Code]".
+ *  - Checked and authenticated by Peter: I have checked this script's functionality, its functionality was checked
+ *    and authenticated by me, Peter, and I understand everything that was generated in it.
+ *
+ * WHAT THIS SCRIPT DOES
+ *  Shows the active objective ("Current Lead : ...") and its tasks on the HUD. It picks the first objective in the
+ *  ObjectiveDatabase whose required flags are set and that isn't complete, shows its unlocked tasks, checks them off as
+ *  their flags are set, and sets the objective's Completion Flag when it's done.
+ *
+ * FEATURES
+ *  - Reads objectives from the shared ObjectiveDatabase asset (loads Resources/ObjectiveDatabase if none is assigned), so
+ *    both scenes always agree.  [Claude Code]
+ *  - An objective completes when every unlocked task is done, or straight away when its Finish Flag is set.  [Claude Code]
+ *  - Completed tasks are checked off, struck through and greyed out, then hidden after a delay; a key can show all tasks.
+ *
+ * HOW TO ADD ONTO IT
+ *  - Edit objectives and tasks in the ObjectiveDatabase asset, not here.
+ *  - To change how a task looks when done, edit ApplyStyle(); to change when an objective counts as done, edit IsObjectiveDone().
+ * ====================================================================================================
+ */
+
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -8,6 +35,7 @@ using UnityEngine.UI;
 // Drives the tasksCurrent HUD for the active objective. Objectives and tasks come from the shared ObjectiveDatabase asset.
 public class ObjectiveTaskBoard : MonoBehaviour
 {
+    // [Claude Code] Changed: objectives moved out of this component into the shared ObjectiveDatabase asset.
     [Header("Objectives")]
     [Tooltip("Shared asset holding every objective and task. Leave empty to load Resources/ObjectiveDatabase.")]
     public ObjectiveDatabase objectiveDatabase;
@@ -37,6 +65,9 @@ public class ObjectiveTaskBoard : MonoBehaviour
     public string toggleActionName = "ToggleTasks";
 
     private FlagTracker tracker;
+    // [Claude Code] Added: the inventory, found when needed. ToggleTasks (RB) also turns inventory pages, so the task list
+    // ignores it while the inventory is open.
+    private Inventory inventory;
     private InputAction toggleAction;
     private bool showAll;
     private bool built;
@@ -64,6 +95,7 @@ public class ObjectiveTaskBoard : MonoBehaviour
         tracker = FlagTracker.Current;
         tracker.Changed += Refresh;
 
+        // [Claude Code] Added: fall back to Resources/ObjectiveDatabase, and report if it's missing.
         if (objectiveDatabase == null) objectiveDatabase = ObjectiveDatabase.LoadDefault();
         if (objectiveDatabase == null)
             Debug.LogError($"ObjectiveTaskBoard: no ObjectiveDatabase assigned and none found at Resources/{ObjectiveDatabase.ResourcesName}.", this);
@@ -86,7 +118,9 @@ public class ObjectiveTaskBoard : MonoBehaviour
 
     private void Update()
     {
-        if (toggleAction != null && toggleAction.WasPressedThisFrame())
+        if (inventory == null) inventory = FindAnyObjectByType<Inventory>();
+        bool inventoryOpen = inventory != null && inventory.menuOpened;
+        if (toggleAction != null && toggleAction.WasPressedThisFrame() && !inventoryOpen)
         {
             showAll = !showAll;
             Refresh();
@@ -130,13 +164,14 @@ public class ObjectiveTaskBoard : MonoBehaviour
         return null;
     }
 
-    private static string CompletionId(Objective objective) => "objective:" + objective.objectiveId;
+    private static string CompletionId(Objective objective) => objective.CompletionId;
 
     // Complete when the objective's finishFlag is set, or when at least one task is unlocked and every unlocked task
     // has its completeFlag set.
     private bool IsObjectiveDone(Objective objective)
     {
-        if (!string.IsNullOrWhiteSpace(objective.finishFlag) && tracker.HasFlag(objective.finishFlag)) return true;
+        // [Claude Code] Added: Finish Flag completes the objective even if some tasks were skipped.
+        if (objective.FinishFlagSet(tracker)) return true;
         int unlocked = 0;
         foreach (ObjectiveTask task in objective.tasks ?? Array.Empty<ObjectiveTask>())
         {
@@ -167,7 +202,8 @@ public class ObjectiveTaskBoard : MonoBehaviour
                 if (!built || builtObjectiveId != activeId) Rebuild(active);
 
                 if (active == null || !IsObjectiveDone(active)) break;
-                tracker.Complete(CompletionId(active), new[] { active.completionFlag });
+                // [Claude Code] Changed: uses the Completion Flag name (auto-filled "<id>-complete" if left blank).
+                tracker.Complete(CompletionId(active), new[] { active.CompletionFlagName });
             }
 
             UpdateRows();

@@ -32,7 +32,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/PeterTestScene2.unity
     guid: 23f51fb8f63574dea8d76d81e0d3423f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TempTesting.unity
     guid: 30a5a41b4c2eb45afa6e53e887ef0209
   m_configObjects:

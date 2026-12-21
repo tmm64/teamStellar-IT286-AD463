@@ -57,7 +57,6 @@ public class TurtleAnimationController : MonoBehaviour
             raycastLayers,
             QueryTriggerInteraction.Ignore))
         {
-            // Is whatever we hit part of THIS turtle?
             if (hit.collider.transform.IsChildOf(transform) &&
                 interact.WasPressedThisFrame())
             {

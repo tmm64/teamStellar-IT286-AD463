@@ -61,6 +61,18 @@ MonoBehaviour:
     knownWhenFlag: met-rosalia
     unknownName: 
     noNameBox: 0
+  - id: Jekyll
+    textColor: {r: 0.11372548, g: 1, b: 0.47081628, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 0
+  - id: Hyde
+    textColor: {r: 0, g: 0.47899655, b: 0.5660378, a: 1}
+    displayName: 
+    knownWhenFlag: 
+    unknownName: 
+    noNameBox: 0
   styles:
   - keywords: Thought, Think, Thinking
     bold: 0
@@ -114,6 +126,20 @@ MonoBehaviour:
     sizePercent: 100
     opacity: 1
     letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Annoyed, Irritated, Impatient, Exasperated
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 98
+    opacity: 1
+    letterSpacing: -0.03
     before: 
     after: 
     overrideColor: 0
@@ -398,6 +424,216 @@ MonoBehaviour:
     after: 
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Serious, Firm, Flat
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0.03
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Earnest, Sincere, Heartfelt
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 102
+    opacity: 1
+    letterSpacing: 0.02
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Confident, Assured, Determined, Proud
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 105
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Commanding, Order, Authoritative
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 1
+    sizePercent: 110
+    opacity: 1
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Urgent, Hurried, Alarmed
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 108
+    opacity: 1
+    letterSpacing: -0.02
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Threatening, Threat, Intimidating
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 1
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0.12
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Growl, Growling, Snarl, Seething
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 92
+    opacity: 1
+    letterSpacing: 0.08
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Cold, Icy, Chilling
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 0.85
+    letterSpacing: 0.15
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Hiss, Hissing, Venomous
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 88
+    opacity: 0.8
+    letterSpacing: 0.18
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Surprised, Shocked, Gasp, Gasping
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 115
+    opacity: 1
+    letterSpacing: 0.02
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Startled, Flustered, Caught, Stammer, Stammering
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 95
+    opacity: 0.9
+    letterSpacing: 0.07
+    before: "\u2014 "
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Lying, Lie, Deceptive
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 97
+    opacity: 0.9
+    letterSpacing: 0
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Evasive, Dodging, Hedging
+    bold: 0
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 93
+    opacity: 0.85
+    letterSpacing: 0
+    before: 
+    after: ...
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Bluffing, Bluff, Overconfident
+    bold: 1
+    italic: 0
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 108
+    opacity: 1
+    letterSpacing: 0.02
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - keywords: Smooth, Slick, Charming
+    bold: 0
+    italic: 1
+    underline: 0
+    strikethrough: 0
+    uppercase: 0
+    smallCaps: 0
+    sizePercent: 100
+    opacity: 1
+    letterSpacing: 0.04
+    before: 
+    after: 
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
   - keywords: Memory, Flashback
     bold: 0
     italic: 1
@@ -524,3 +760,4 @@ MonoBehaviour:
     after: 
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+  pairNameSeparator: ' / '
